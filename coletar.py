@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 # Para mudar um nome ou incluir alguém, edite só esta lista.
 # ---------------------------------------------------------------------------
 JOGADORES = [
-    {"nome": "João", "contas": [("lebr0nj4mesz", "james"), ("Zowick4", "zowk")]},
+    {"nome": "Zowick", "contas": [("lebr0nj4mesz", "james"), ("Zowick4", "zowk")]},
     {"nome": "Dioninha", "contas": [("Zonik44", "Zok44")]},
     {"nome": "Jamal", "contas": [("JAMAL", "7109")]},
     {"nome": "Penhoto", "contas": [("Penhonho", "1227")]},
@@ -30,9 +30,12 @@ REGIAO = "br"
 PLATAFORMA = "pc"
 MODO = "competitive"
 TAMANHO_PAGINA = 10             # a API limita em 10 por página
-MINIMO_DA_ARCA = 2              # só guarda partidas com pelo menos 2 jogadores da Arca
+MINIMO_DA_ARCA = 5              # só guarda partidas com os 5 da Arca juntos (use 2 para aceitar grupos menores)
 JANELA_TRADE_MS = 5000          # morte vingada em até 5 s conta como trade
 VERSAO_RESUMO = 2               # sobe quando o formato do resumo muda (força recalcular)
+
+# Nomes antigos que devem ser trocados nas partidas já guardadas
+RENOMEAR = {"João": "Zowick"}
 
 BASE = "https://api.henrikdev.xyz/valorant/v4/matches"
 ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "partidas.json")
@@ -105,7 +108,7 @@ def resumir(partida):
         if quem:
             nome_de[p.get("puuid")] = quem
 
-    if len(nome_de) < MINIMO_DA_ARCA:
+    if len(set(nome_de.values())) < MINIMO_DA_ARCA:
         return None
     contagem = defaultdict(int)
     for pid in nome_de:
@@ -285,6 +288,17 @@ def main():
     except (FileNotFoundError, json.JSONDecodeError):
         dados = {}
     partidas = dados.get("partidas") or {}
+    for _p in partidas.values():
+        js = (_p or {}).get("jogadores") or {}
+        for velho, novo in RENOMEAR.items():
+            if velho in js and novo not in js:
+                js[novo] = js.pop(velho)
+            if (_p or {}).get("mvp") == velho:
+                _p["mvp"] = novo
+    antes = len(partidas)
+    partidas = {k: v for k, v in partidas.items() if len((v or {}).get("jogadores") or {}) >= MINIMO_DA_ARCA}
+    if len(partidas) < antes:
+        print("Removidas %d partidas sem o time completo." % (antes - len(partidas)))
 
     novas, atualizadas, falhas, contas = 0, 0, 0, 0
     for j in JOGADORES:
