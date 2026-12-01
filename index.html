@@ -210,10 +210,11 @@ body.recolhido #main{margin-left:64px}
 .sec-tit span{font-size:12.5px;color:var(--muted);font-weight:600}
 .lideres{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .lider{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
-.lider .rot-l{font-size:12.5px;color:var(--muted);font-weight:600}
-.lider .quem{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 10px}
-.lider .quem b{font-size:19px;font-weight:800;overflow-wrap:anywhere}
-.lider .quem .val{font:800 26px 'Archivo',sans-serif;color:var(--area);white-space:nowrap}
+.lider .rot-l{font-size:19px;font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1.2;padding-left:10px;border-left:3px solid var(--area)}
+.lider .quem{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.lider .quem b{font-size:13.5px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.lider .quem b::before{content:'Líder: '}
+.lider .quem .val{font:800 22px 'Archivo',sans-serif;color:var(--area);white-space:nowrap}
 .barras{display:flex;flex-direction:column;gap:5px}
 .barra-l{display:grid;grid-template-columns:76px 1fr 54px;align-items:center;gap:8px;font-size:12.5px}
 .barra-l .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
@@ -745,6 +746,7 @@ function renderDestaques() {
   var h = seletorPeriodo() + '<div class="lideres">' + METRICAS.map(function (m) {
     var lista = agg.filter(function (a) { return isFinite(m.f(a)); }).sort(function (x, y) { return m.f(y) - m.f(x); });
     if (!lista.length) return '';
+    if (lista.length > 1 && lista.every(function (a) { return m.fmt(m.f(a)) === m.fmt(m.f(lista[0])); })) return '';
     var max = Math.max.apply(null, lista.map(function (a) { return Math.abs(m.f(a)); })) || 1;
     var lid = lista[0];
     return '<div class="lider"><div class="rot-l">' + esc(m.nome) + '</div>' +
