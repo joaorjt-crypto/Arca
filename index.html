@@ -205,16 +205,20 @@ body.recolhido #main{margin-left:64px}
 .ml-pe b{color:var(--text)}
 .ml-barra{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--card2);margin:5px 0}
 .ml-barra .vv{background:var(--vit)} .ml-barra .dd{background:var(--der);opacity:.85}
-.top-ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.top-ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.painel.ta{padding:18px 18px 12px}
 .ta-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.ta-top b{font-size:16px}
+.ta-top b{font-size:18px}
+.ta-top .avatar{width:38px;height:38px;font-size:17px}
 .ta-n{margin-left:auto;font-size:12px;color:var(--muted)}
-.ta-l{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--border)}
+.ta-l{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--border)}
+.ta-l .ta-ag{font-size:15px}
+.ta-l:nth-of-type(2) .ta-pos{color:var(--area)}
 .ta-pos{font-weight:800;color:var(--muted)}
 .ta-ag{font-weight:700}
 .ta-s{display:flex;gap:4px;white-space:nowrap}
-.ta-c{font:600 11.5px 'JetBrains Mono',monospace;border-radius:999px;padding:2px 7px;background:var(--card2);color:var(--muted)}
-.ta-c.bom{color:var(--vit)} .ta-c.ruim{color:var(--der)} .ta-c.nota{color:var(--area)}
+.ta-c{font:600 12.5px 'JetBrains Mono',monospace;border-radius:999px;padding:3px 9px;background:var(--card2);color:var(--muted)}
+.ta-c.bom{color:var(--vit)} .ta-c.ruim{color:var(--der)} .ta-c.nota{color:#fff;background:var(--area);font-weight:700}
 .barras.largas .barra-l{grid-template-columns:84px 1fr 86px}
 .painel.graf h3{margin-bottom:6px}
 .graf .rot-bar{fill:var(--text);font:700 12px 'JetBrains Mono',monospace}
@@ -1378,8 +1382,12 @@ function renderPartidas() {
 
   // top agentes de cada jogador
   var agg = agregar(ps);
-  h += '<div class="sec-tit">Top agentes de cada jogador<span>Os 3 mais jogados no período</span></div><div class="top-ag">' + agg.map(function (a) {
-    var lista = Object.keys(a.agentes).map(function (k) { return derivar(a.agentes[k]); }).sort(function (x, y) { return y.jogos - x.jogos || y.v - x.v; }).slice(0, 3);
+  h += '<div class="sec-tit">Top agentes de cada jogador<span>Os 3 com melhor nota no período (agentes com 2 ou mais partidas vêm primeiro)</span></div><div class="top-ag">' + agg.map(function (a) {
+    var todos = Object.keys(a.agentes).map(function (k) { return derivar(a.agentes[k]); });
+    function porNota(x, y) { return (isFinite(y.nota) ? y.nota : -9) - (isFinite(x.nota) ? x.nota : -9) || y.jogos - x.jogos; }
+    var lista = todos.filter(function (g) { return g.jogos >= 2; }).sort(porNota);
+    if (lista.length < 3) lista = lista.concat(todos.filter(function (g) { return g.jogos < 2; }).sort(porNota));
+    lista = lista.slice(0, 3).sort(porNota);
     return '<div class="painel ta"><div class="ta-top"><span class="avatar">' + esc(a.nome.charAt(0)) + '</span><b>' + esc(a.nome) + '</b><span class="ta-n">' + a.jogos + ' partidas</span></div>' +
       lista.map(function (g, i) {
         return '<div class="ta-l"><span class="ta-pos">' + (i + 1) + '</span><span class="ta-ag">' + esc(g.nome) + '</span>' +
