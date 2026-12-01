@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#1a1a1a; --superficie:#222222; --borda:#4a4a4a; --texto:#f2f2f2; --suave:#9a9a9a;
+  --azul:#6aa7e8; --ambar:#e8a33a; --vitoria:#5fbf8f; --derrota:#e0605a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--texto)}
+body{font-family:'Barlow',system-ui,sans-serif;font-size:15px;line-height:1.45;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.pagina{max-width:1000px;margin:0 auto;padding:24px 20px 48px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56px;line-height:.9;margin:0;letter-spacing:.5px}
+.atualizado{color:var(--suave);font-size:13px;margin-top:6px}
+.abas{display:flex;border:1px solid var(--borda)}
+.abas button{background:none;border:0;color:var(--suave);font:600 15px 'Barlow',sans-serif;padding:8px 18px;cursor:pointer}
+.abas button[aria-pressed="true"]{background:var(--texto);color:var(--fundo)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+
+.navdia{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.navdia .seta{background:none;border:1px solid var(--borda);color:var(--texto);width:38px;height:38px;font-size:18px;cursor:pointer}
+.navdia .seta:disabled{opacity:.3;cursor:default}
+.navdia select{background:var(--superficie);color:var(--texto);border:1px solid var(--borda);font:600 16px 'Barlow',sans-serif;padding:7px 10px;height:38px}
+.acao{margin-left:auto;background:var(--ambar);color:#1a1a1a;border:0;font:600 15px 'Barlow',sans-serif;padding:0 16px;height:38px;cursor:pointer}
+
+.partidas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.partida{border:1px solid var(--borda);padding:6px 12px;display:flex;gap:10px;align-items:baseline;font-size:14px}
+.partida .hora{color:var(--suave)}
+.partida .placar{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.partida.V .placar{color:var(--vitoria)} .partida.D .placar{color:var(--derrota)}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 36px}
+.tab{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+.tab td{border:1px solid var(--borda);padding:6px 9px;text-align:right}
+.tab col.c1{width:46%}
+.tab .h td{font-weight:600;vertical-align:top}
+.tab .h td:first-child{text-align:left;overflow-wrap:anywhere}
+.tab .h .pts{color:var(--ambar);font-weight:400;text-align:left}
+.tab .r td{color:var(--azul)}
+.tab .t td{font-weight:600}
+.tab .f td{font-weight:600}
+.tab .f td:first-child{border:0}
+
+.ranking{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.ranking th,.ranking td{border-bottom:1px solid var(--borda);padding:10px 12px;text-align:right;white-space:nowrap}
+.ranking th{color:var(--suave);font-weight:400;font-size:13px}
+.ranking th:first-child,.ranking td:first-child{text-align:left}
+.ranking td:first-child{font-weight:600}
+.ranking td.kd{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--ambar)}
+.rolagem{overflow-x:auto}
+.legenda{color:var(--suave);font-size:13px;margin-top:14px;max-width:70ch}
+
+.vazio{border:1px solid var(--borda);padding:28px;max-width:60ch}
+.vazio p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <div>
+      <h1>Arca</h1>
+      <div class="atualizado" id="atualizado">Carregando partidas…</div>
+    </div>
+    <div class="abas" role="group" aria-label="Visão">
+      <button id="abaDia" aria-pressed="true">Por dia</button>
+      <button id="abaGeral" aria-pressed="false">Geral</button>
+    </div>
+  </header>
+  <main id="conteudo"></main>
+</div>
+
+<script>
+var DADOS = null;
+var DIAS = [];
+var diaAtual = null;
+var aba = 'dia';
+var FUSO = 'America/Sao_Paulo';
+var CORTE_HORAS = 6; // partidas antes das 6h contam para a noite anterior
+
+var fmtDia = new Intl.DateTimeFormat('en-CA', {timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit'});
+var fmtHora = new Intl.DateTimeFormat('pt-BR', {timeZone: FUSO, hour: '2-digit', minute: '2-digit'});
+var fmtCompleto = new Intl.DateTimeFormat('pt-BR', {timeZone: FUSO, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+
+document.getElementById('abaDia').addEventListener('click', function () { trocarAba('dia'); });
+document.getElementById('abaGeral').addEventListener('click', function () { trocarAba('geral'); });
+carregar();
+
+function carregar() {
+  fetch('data/partidas.json?t=' + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) { DADOS = d; prepararDias(); render(); })
+    .catch(function (e) {
+      document.getElementById('atualizado').textContent = '';
+      document.getElementById('conteudo').innerHTML =
+        '<div class="vazio"><p>Não foi possível ler o arquivo de partidas (' + esc(e.message) + ').</p>' +
+        '<p>Confira se o robô já rodou pelo menos uma vez na aba Actions do repositório.</p></div>';
+    });
+}
+
+function diaDeJogo(iso) {
+  var t = new Date(iso).getTime() - CORTE_HORAS * 3600000;
+  return fmtDia.format(new Date(t));
+}
+
+function diaBR(chave) {
+  var p = chave.split('-');
+  return p[2] + '/' + p[1] + '/' + p[0];
+}
+
+function listaPartidas() {
+  var lista = [];
+  var ps = (DADOS && DADOS.partidas) || {};
+  Object.keys(ps).forEach(function (id) {
+    var p = ps[id];
+    if (p && p.inicio) { p.id = id; lista.push(p); }
+  });
+  lista.sort(function (a, b) { return a.inicio < b.inicio ? -1 : 1; });
+  return lista;
+}
+
+function prepararDias() {
+  var vistos = {};
+  DIAS = [];
+  listaPartidas().forEach(function (p) {
+    var k = diaDeJogo(p.inicio);
+    if (!vistos[k]) { vistos[k] = true; DIAS.push(k); }
+  });
+  diaAtual = DIAS.length ? DIAS[DIAS.length - 1] : null;
+  var at = DADOS.atualizado_em;
+  document.getElementById('atualizado').textContent = at
+    ? 'Atualizado em ' + fmtCompleto.format(new Date(at))
+    : 'Aguardando a primeira coleta do robô';
+}
+
+function trocarAba(nova) {
+  aba = nova;
+  document.getElementById('abaDia').setAttribute('aria-pressed', nova === 'dia');
+  document.getElementById('abaGeral').setAttribute('aria-pressed', nova === 'geral');
+  render();
+}
+
+function render() {
+  if (!DADOS) return;
+  if (!DIAS.length) {
+    document.getElementById('conteudo').innerHTML =
+      '<div class="vazio"><p>Nenhuma partida do time ainda.</p>' +
+      '<p>O robô busca as partidas competitivas a cada hora e guarda as que tiverem pelo menos dois jogadores da Arca. ' +
+      'Para rodar agora, abra Actions no GitHub, escolha "Coletar partidas" e clique em Run workflow.</p></div>';
+    return;
+  }
+  if (aba === 'dia') renderDia(); else renderGeral();
+}
+
+/* ---------- visão por dia ---------- */
+
+function partidasDoDia(dia) {
+  return listaPartidas().filter(function (p) { return diaDeJogo(p.inicio) === dia; });
+}
+
+function tabelasDoDia(partidas) {
+  var ordem = (DADOS.jogadores || []).slice();
+  partidas.forEach(function (p) {
+    Object.keys(p.jogadores || {}).forEach(function (n) { if (ordem.indexOf(n) < 0) ordem.push(n); });
+  });
+  var tabelas = [];
+  ordem.forEach(function (nome) {
+    var linhas = [];
+    partidas.forEach(function (p) {
+      var j = p.jogadores && p.jogadores[nome];
+      if (j) linhas.push([j.k, j.d, j.acs]);
+    });
+    if (!linhas.length) return;
+    var k = 0, d = 0, s = 0;
+    linhas.forEach(function (l) { k += l[0]; d += l[1]; s += l[2]; });
+    tabelas.push({
+      nome: nome, linhas: linhas, k: k, d: d, s: s,
+      kd: d ? (k / d).toFixed(2).replace('.', ',') : '–',
+      media: Math.round(s / linhas.length)
+    });
+  });
+  return tabelas;
+}
+
+function renderDia() {
+  var idx = DIAS.indexOf(diaAtual);
+  var partidas = partidasDoDia(diaAtual);
+  var tabelas = tabelasDoDia(partidas);
+
+  var opcoes = DIAS.slice().reverse().map(function (k) {
+    return '<option value="' + k + '"' + (k === diaAtual ? ' selected' : '') + '>' + diaBR(k) + '</option>';
+  }).join('');
+
+  var h = '<div class="navdia">' +
+    '<button class="seta" id="ant" aria-label="Dia anterior"' + (idx <= 0 ? ' disabled' : '') + '>‹</button>' +
+    '<select id="seletorDia" aria-label="Escolher dia">' + opcoes + '</select>' +
+    '<button class="seta" id="prox" aria-label="Próximo dia"' + (idx >= DIAS.length - 1 ? ' disabled' : '') + '>›</button>' +
+    '<button class="acao" id="btnImagem">Compartilhar imagem</button>' +
+    '</div>';
+
+  h += '<div class="partidas">' + partidas.map(function (p) {
+    return '<div class="partida ' + esc(p.resultado || '') + '">' +
+      '<span class="hora">' + fmtHora.format(new Date(p.inicio)) + '</span>' +
+      '<span>' + esc(p.mapa || '?') + '</span>' +
+      '<span class="placar">' + (p.placar ? p.placar[0] + ' × ' + p.placar[1] : '') + '</span></div>';
+  }).join('') + '</div>';
+
+  h += '<div class="grade">' + tabelas.map(tabelaHTML).join('') + '</div>';
+  h += '<p class="legenda">Cada linha é uma partida da noite, na ordem em que foram jogadas: abates, mortes e pontos (ACS, a pontuação média por round). ' +
+       'Embaixo, o total, o K/D e a média de pontos.</p>';
+
+  document.getElementById('conteudo').innerHTML = h;
+  document.getElementById('ant').addEventListener('click', function () { mudarDia(-1); });
+  document.getElementById('prox').addEventListener('click', function () { mudarDia(1); });
+  document.getElementById('seletorDia').addEventListener('change', function (e) { diaAtual = e.target.value; render(); });
+  document.getElementById('btnImagem').addEventListener('click', function () { compartilharImagem(tabelas, diaAtual); });
+}
+
+function mudarDia(passo) {
+  var i = DIAS.indexOf(diaAtual) + passo;
+  if (i >= 0 && i < DIAS.length) { diaAtual = DIAS[i]; render(); }
+}
+
+function tabelaHTML(t) {
+  var linhas = t.linhas.map(function (l) {
+    return '<tr class="r"><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td></tr>';
+  }).join('');
+  return '<table class="tab"><colgroup><col class="c1"><col><col></colgroup>' +
+    '<tr class="h"><td>' + esc(t.nome) + '</td><td></td><td class="pts">Pts</td></tr>' + linhas +
+    '<tr class="t"><td>' + t.k + '</td><td>' + t.d + '</td><td>' + t.s + '</td></tr>' +
+    '<tr class="f"><td></td><td>' + t.kd + '</td><td>' + t.media + '</td></tr></table>';
+}
+
+/* ---------- visão geral ---------- */
+
+function renderGeral() {
+  var acc = {};
+  var partidas = listaPartidas();
+  partidas.forEach(function (p) {
+    Object.keys(p.jogadores || {}).forEach(function (n) {
+      var j = p.jogadores[n];
+      var a = acc[n] || (acc[n] = {nome: n, jogos: 0, v: 0, k: 0, d: 0, as: 0, s: 0, hs: 0, tiros: 0});
+      a.jogos++; if (p.resultado === 'V') a.v++;
+      a.k += j.k; a.d += j.d; a.as += j.a || 0; a.s += j.acs; a.hs += j.hs || 0; a.tiros += j.tiros || 0;
+    });
+  });
+  var lista = Object.keys(acc).map(function (n) { return acc[n]; });
+  lista.sort(function (x, y) { return (y.k / (y.d || 1)) - (x.k / (x.d || 1)); });
+
+  var linhas = lista.map(function (a) {
+    return '<tr><td>' + esc(a.nome) + '</td>' +
+      '<td class="kd">' + (a.d ? (a.k / a.d).toFixed(2).replace('.', ',') : '–') + '</td>' +
+      '<td>' + Math.round(a.s / a.jogos) + '</td>' +
+      '<td>' + a.k + ' / ' + a.d + ' / ' + a.as + '</td>' +
+      '<td>' + (a.tiros ? Math.round(100 * a.hs / a.tiros) + '%' : '–') + '</td>' +
+      '<td>' + a.jogos + '</td>' +
+      '<td>' + Math.round(100 * a.v / a.jogos) + '%</td></tr>';
+  }).join('');
+
+  document.getElementById('conteudo').innerHTML =
+    '<div class="rolagem"><table class="ranking"><thead><tr>' +
+    '<th>Jogador</th><th>K/D</th><th>Pts médio</th><th>K / D / A</th><th>HS%</th><th>Partidas</th><th>Vitórias</th>' +
+    '</tr></thead><tbody>' + linhas + '</tbody></table></div>' +
+    '<p class="legenda">Soma de todas as partidas competitivas do time desde que o robô começou a coletar (' +
+    partidas.length + ' partidas, de ' + diaBR(DIAS[0]) + ' a ' + diaBR(DIAS[DIAS.length - 1]) + ').</p>';
+}
+
+/* ---------- imagem para o grupo ---------- */
+
+function compartilharImagem(tabelas, dia) {
+  var btn = document.getElementById('btnImagem');
+  btn.disabled = true;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    var canvas = desenharImagem(tabelas, dia);
+    canvas.toBlob(function (blob) {
+      btn.disabled = false;
+      if (!blob) { alert('Não foi possível gerar a imagem.'); return; }
+      var nome = 'arca_' + dia + '.png';
+      var arquivo = new File([blob], nome, {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [arquivo]})) {
+        navigator.share({files: [arquivo], title: 'Arca ' + diaBR(dia)}).catch(function (e) {
+          if (e && e.name !== 'AbortError') baixar(blob, nome);
+        });
+      } else {
+        baixar(blob, nome);
+      }
+    }, 'image/png');
+  });
+}
+
+function baixar(blob, nome) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+}
+
+function desenharImagem(tabelas, dia) {
+  var S = 2, cw = [130, 75, 75], rh = 34, gx = 36, gy = 40, m = 30, topo = 44;
+  var tw = cw[0] + cw[1] + cw[2];
+  var maxLinhas = 0;
+  tabelas.forEach(function (t) { if (t.linhas.length > maxLinhas) maxLinhas = t.linhas.length; });
+  var th = rh * (maxLinhas + 3);
+  var cols = Math.min(3, tabelas.length), filas = Math.ceil(tabelas.length / 3);
+  var W = m * 2 + tw * cols + gx * (cols - 1);
+  var H = m * 2 + topo + th * filas + gy * (filas - 1);
+
+  var c = document.createElement('canvas');
+  c.width = W * S; c.height = H * S;
+  var g = c.getContext('2d');
+  g.scale(S, S);
+  g.fillStyle = '#1a1a1a'; g.fillRect(0, 0, W, H);
+  g.textBaseline = 'middle';
+
+  g.fillStyle = '#f2f2f2';
+  g.font = '700 28px "Barlow Condensed", sans-serif';
+  g.textAlign = 'left';
+  g.fillText('Arca  ' + diaBR(dia), m, m + 12);
+
+  function cel(x, y, w, txt, fonte, cor, alinhar, borda) {
+    if (borda !== false) {
+      g.strokeStyle = '#4a4a4a'; g.lineWidth = 1;
+      g.strokeRect(x + 0.5, y + 0.5, w, rh);
+    }
+    if (txt === '' || txt === undefined) return;
+    g.font = fonte; g.fillStyle = cor;
+    if (alinhar === 'l') { g.textAlign = 'left'; g.fillText(String(txt), x + 9, y + rh / 2 + 1); }
+    else { g.textAlign = 'right'; g.fillText(String(txt), x + w - 9, y + rh / 2 + 1); }
+  }
+
+  var forte = '600 15px Barlow, sans-serif', normal = '400 15px Barlow, sans-serif';
+  tabelas.forEach(function (t, i) {
+    var x0 = m + (i % 3) * (tw + gx);
+    var y0 = m + topo + Math.floor(i / 3) * (th + gy);
+    var xs = [x0, x0 + cw[0], x0 + cw[0] + cw[1]];
+    cel(xs[0], y0, cw[0], t.nome, forte, '#f2f2f2', 'l');
+    cel(xs[1], y0, cw[1], '', normal, '#f2f2f2');
+    cel(xs[2], y0, cw[2], 'Pts', normal, '#e8a33a', 'l');
+    t.linhas.forEach(function (l, j) {
+      var y = y0 + rh * (j + 1);
+      for (var k = 0; k < 3; k++) cel(xs[k], y, cw[k], l[k], normal, '#6aa7e8');
+    });
+    var yt = y0 + rh * (t.linhas.length + 1);
+    cel(xs[0], yt, cw[0], t.k, forte, '#f2f2f2');
+    cel(xs[1], yt, cw[1], t.d, forte, '#f2f2f2');
+    cel(xs[2], yt, cw[2], t.s, forte, '#f2f2f2');
+    var yf = yt + rh;
+    cel(xs[1], yf, cw[1], t.kd, forte, '#f2f2f2');
+    cel(xs[2], yf, cw[2], t.media, forte, '#f2f2f2');
+  });
+  return c;
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+  });
+}
+</script>
+</body>
+</html>
