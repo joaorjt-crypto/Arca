@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      paginas:
+        description: "Páginas de histórico por conta (1 = últimas 10 partidas; use 2 ou 3 para buscar partidas mais antigas)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -25,6 +30,7 @@ jobs:
       - name: Buscar partidas na HenrikDev
         env:
           HENRIK_API_KEY: ${{ secrets.HENRIK_API_KEY }}
+          PAGINAS: ${{ github.event.inputs.paginas || '1' }}
         run: python robo/coletar.py
 
       - name: Salvar no repositório
@@ -36,5 +42,6 @@ jobs:
             echo "Nada novo."
           else
             git commit -m "Partidas atualizadas"
+            git pull --rebase --autostash
             git push
           fi
