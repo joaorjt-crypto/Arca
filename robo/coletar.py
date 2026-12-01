@@ -31,7 +31,12 @@ PLATAFORMA = "pc"
 MODO = "competitive"
 TAMANHO_PAGINA = 10             # a API limita em 10 por página
 MINIMO_DA_ARCA = 5              # só guarda partidas com os 5 da Arca juntos (use 2 para aceitar grupos menores)
-CONTA_FUNDO = ("Zonik44", "Zok44")  # conta usada para ir fundo no histórico
+CONTA_FUNDO = ("JAMAL", "7109")  # conta usada para ir fundo no histórico (o Jamal está em toda partida do time)
+
+# Contas conhecidas só pelo nome (sem a tag), valendo para quem está no mesmo time
+CONTAS_SO_NOME = {"zonik77": "Dioninha"}
+# Troca de contas: quando o Zonik77 aparece junto, o Dioninha está nele e o Zowick está no Zonik44
+TROCAS = [{"se_aparecer": "zonik77", "conta": "zonik44#zok44", "passa_a_ser": "Zowick"}]
 JANELA_TRADE_MS = 5000          # morte vingada em até 5 s conta como trade
 VERSAO_RESUMO = 2               # sobe quando o formato do resumo muda (força recalcular)
 
@@ -126,18 +131,30 @@ def resumir(partida):
 
     time_de = {}
     nome_de = {}       # puuid -> nome na Arca
+    chave_de = {}
     for p in jogadores:
         time_de[p.get("puuid")] = p.get("team_id")
-        quem = MAPA_CONTAS.get(chave_conta(p.get("name"), p.get("tag")))
+        chave = chave_conta(p.get("name"), p.get("tag"))
+        chave_de[p.get("puuid")] = chave
+        quem = MAPA_CONTAS.get(chave) or CONTAS_SO_NOME.get((p.get("name") or "").strip().lower())
         if quem:
             nome_de[p.get("puuid")] = quem
+    for t in TROCAS:
+        times_gatilho = {time_de.get(p.get("puuid")) for p in jogadores
+                         if (p.get("name") or "").strip().lower() == t["se_aparecer"]}
+        for pid, chave in chave_de.items():
+            if chave == t["conta"] and time_de.get(pid) in times_gatilho:
+                nome_de[pid] = t["passa_a_ser"]
 
-    if len(set(nome_de.values())) < MINIMO_DA_ARCA:
+    if not nome_de:
         return None
     contagem = defaultdict(int)
     for pid in nome_de:
         contagem[time_de.get(pid)] += 1
     time_arca = max(contagem, key=contagem.get)
+    nome_de = {pid: n for pid, n in nome_de.items() if time_de.get(pid) == time_arca}
+    if len(set(nome_de.values())) < MINIMO_DA_ARCA:
+        return None
 
     # --- estatísticas por round, a partir dos eventos de abate ---
     por_round = defaultdict(list)
