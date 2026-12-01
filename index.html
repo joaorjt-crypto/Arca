@@ -201,6 +201,86 @@ body.recolhido #main{margin-left:64px}
 @media (max-width:380px){ .grade{grid-template-columns:1fr} }
 @media (min-width:2400px){ #main{max-width:2100px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+/* ---------- v2: painéis ---------- */
+.periodo{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.periodo button{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;color:var(--muted)}
+.periodo button[aria-pressed="true"]{background:var(--area);border-color:var(--area);color:var(--area-txt)}
+.sec-tit{font-size:17px;font-weight:800;margin:28px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec-tit span{font-size:12.5px;color:var(--muted);font-weight:600}
+.lideres{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lider{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
+.lider .rot-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.lider .quem{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 10px}
+.lider .quem b{font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.lider .quem .val{font:800 26px 'Archivo',sans-serif;color:var(--area);white-space:nowrap}
+.barras{display:flex;flex-direction:column;gap:5px}
+.barra-l{display:grid;grid-template-columns:76px 1fr 54px;align-items:center;gap:8px;font-size:12.5px}
+.barra-l .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.barra-l .trilho{height:7px;border-radius:99px;background:var(--card2);overflow:hidden}
+.barra-l .trilho i{display:block;height:100%;border-radius:99px;background:rgba(var(--area-rgb),.55)}
+.barra-l.top .trilho i{background:var(--area)}
+.barra-l .v{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px}
+.lider .desc{font-size:11.5px;color:var(--muted);margin-top:8px}
+
+.momentos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:22px}
+.momento{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 14px}
+.momento .t{font-size:12px;color:var(--muted);font-weight:600}
+.momento .q{font-weight:800;font-size:15px}
+.momento .d{font-size:12.5px;color:var(--muted)}
+
+.jog-pe.tres div:nth-child(2){text-align:center}
+.jog-pe.tres div:last-child{text-align:right}
+
+.jogs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.jogs button{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:700}
+.jogs button[aria-pressed="true"]{background:var(--area);border-color:var(--area);color:var(--area-txt)}
+.perfil-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 16px}
+.perfil-top h2{margin:0;font-size:30px;font-weight:800}
+.perfil-top div{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
+.tile .l{font-size:12px;color:var(--muted);font-weight:600}
+.tile .v{font:800 24px 'Archivo',sans-serif;letter-spacing:-.01em}
+.tile .s{font-size:11.5px;color:var(--muted)}
+.tile.forte .v{color:var(--area)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.painel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
+.painel h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.mini{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mini th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1px solid var(--border)}
+.mini td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:13px}
+.mini tr:last-child td{border-bottom:0}
+.mini th:first-child,.mini td:first-child{text-align:left;font-family:'Archivo',sans-serif;font-weight:700}
+.mini td.forte{color:var(--area);font-weight:700}
+.graf svg{width:100%;height:auto;display:block}
+.graf .eixo{stroke:var(--border);stroke-width:1}
+.graf .linha{fill:none;stroke:var(--area);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.graf .media{fill:none;stroke:var(--pts);stroke-width:1.5;stroke-dasharray:5 5}
+.graf .ponto{fill:var(--area)}
+.graf text{fill:var(--muted);font:500 11px 'Archivo',sans-serif}
+.leg-graf{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.leg-graf i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.vazio-p{color:var(--muted);font-size:13px}
+
+.rk-largo td{font-size:13px;padding:10px 10px}
+.rk-largo th{padding:10px 10px}
+.rk th button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.rk th button[aria-sort]{color:var(--text)}
+details.como{margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 16px;max-width:80ch}
+details.como summary{cursor:pointer;font-weight:700}
+details.como p{color:var(--muted);margin:8px 0}
+details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text)}
+
+@media (max-width:900px){
+  .lideres{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .duas{grid-template-columns:1fr}
+  .perfil-top h2{font-size:27px}
+  .periodo,.jogs{justify-content:center}
+  .b-item{padding:7px 10px}
+  .mini td,.mini th{padding-left:4px;padding-right:4px}
+}
 </style>
 </head>
 <body>
@@ -213,8 +293,11 @@ body.recolhido #main{margin-left:64px}
   </button>
   <div class="m-sec">Time</div>
   <button class="m-item" data-tela="noite" onclick="irPara('noite')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="m-txt">Noite</span></button>
-  <button class="m-item" data-tela="ranking" onclick="irPara('ranking')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span class="m-txt">Ranking</span></button>
   <button class="m-item" data-tela="partidas" onclick="irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="m-txt">Partidas</span></button>
+  <div class="m-sec">Estatísticas</div>
+  <button class="m-item" data-tela="destaques" onclick="irPara('destaques')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span class="m-txt">Destaques</span></button>
+  <button class="m-item" data-tela="jogador" onclick="irPara('jogador')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="m-txt">Jogador</span></button>
+  <button class="m-item" data-tela="analises" onclick="irPara('analises')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="m-txt">Análises</span></button>
   <div class="m-rodape">
     <div class="m-dados" id="mDados">Carregando…</div>
     <button class="m-recolher" id="btnRecolher" onclick="alternarMenu()" title="Encolher menu" aria-label="Encolher menu">⇤</button>
@@ -247,15 +330,21 @@ body.recolhido #main{margin-left:64px}
 <!-- barra de baixo do celular -->
 <nav id="barra" aria-label="Telas">
   <button class="b-item" data-tela="noite" onclick="irPara('noite')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Noite</span></button>
-  <button class="b-item" data-tela="ranking" onclick="irPara('ranking')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Ranking</span></button>
+  <button class="b-item" data-tela="destaques" onclick="irPara('destaques')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Destaq.</span></button>
+  <button class="b-item" data-tela="jogador" onclick="irPara('jogador')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Jogador</span></button>
+  <button class="b-item" data-tela="analises" onclick="irPara('analises')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Análises</span></button>
   <button class="b-item" data-tela="partidas" onclick="irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Partidas</span></button>
 </nav>
-
 <script>
 var DADOS = null;
 var DIAS = [];
 var diaAtual = null;
 var tela = 'noite';
+var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas'];
+var periodo = '30';
+var jogadorSel = null;
+var NOMES_J = [];
+var ordemTabela = 'nota';
 var noitesVisiveis = 8;
 var FUSO = 'America/Sao_Paulo';
 var CORTE_HORAS = 6;              // partidas até as 6h contam para a noite anterior
@@ -267,6 +356,22 @@ var fmtDia = new Intl.DateTimeFormat('en-CA', {timeZone: FUSO, year: 'numeric', 
 var fmtHora = new Intl.DateTimeFormat('pt-BR', {timeZone: FUSO, hour: '2-digit', minute: '2-digit'});
 var fmtHoraNum = new Intl.DateTimeFormat('en-US', {timeZone: FUSO, hour: 'numeric', hour12: false});
 
+/* Métricas mostradas nos painéis: rótulo, explicação, como calcular e formato */
+var METRICAS = [
+  {id: 'nota', nome: 'Nota', desc: 'Nota geral por round (1,00 = jogador médio)', f: function (a) { return a.nota; }, fmt: dec2, adv: true},
+  {id: 'impacto', nome: 'Impacto', desc: 'Abates, assistências, aberturas, multi-kills e clutches por round', f: function (a) { return a.impacto; }, fmt: dec2, adv: true},
+  {id: 'kd', nome: 'K/D', desc: 'Abates divididos por mortes', f: function (a) { return a.d ? a.k / a.d : a.k; }, fmt: dec2},
+  {id: 'acs', nome: 'Pts (ACS)', desc: 'Pontuação média por round', f: function (a) { return a.score / a.rounds; }, fmt: int0},
+  {id: 'adr', nome: 'Dano por round', desc: 'Dano causado por round (ADR)', f: function (a) { return a.dano / a.rounds; }, fmt: int0},
+  {id: 'fk', nome: 'First kills', desc: 'Quem abriu o round com o primeiro abate', f: function (a) { return a.fk; }, fmt: int0, adv: true, sub: function (a) { return 'saldo ' + sinal(a.fk - a.fd) + ', ' + pct(a.fk, a.fk + a.fd) + ' dos duelos'; }},
+  {id: 'clutch', nome: 'Clutches', desc: 'Rounds ganhos sozinho contra um ou mais inimigos', f: function (a) { return a.cl_v; }, fmt: int0, adv: true, sub: function (a) { return a.cl_v + ' de ' + a.cl_t + (a.cl_max ? ', melhor 1v' + a.cl_max : ''); }},
+  {id: 'kast', nome: 'KAST', desc: 'Rounds com abate, assistência, sobrevivência ou trade', f: function (a) { return a.kastPct; }, fmt: pct1, adv: true},
+  {id: 'hs', nome: 'Headshot', desc: 'Tiros que acertaram a cabeça', f: function (a) { return a.hsPct; }, fmt: pct1},
+  {id: 'mk', nome: 'Multi-kills', desc: 'Rounds com 3 ou mais abates (aces contam em dobro)', f: function (a) { return a.mk3 + a.mk4 + 2 * a.mk5; }, fmt: int0, adv: true, sub: function (a) { return a.mk3 + ' triplos, ' + a.mk4 + ' quádruplos, ' + a.mk5 + ' aces'; }},
+  {id: 'trade', nome: 'Trades', desc: 'Vingou um colega em até 5 segundos', f: function (a) { return a.trade_k; }, fmt: int0, adv: true},
+  {id: 'vit', nome: 'Vitórias', desc: 'Porcentagem de partidas ganhas', f: function (a) { return a.jogos ? a.v / a.jogos : 0; }, fmt: pct1}
+];
+
 iniciar();
 
 function iniciar() {
@@ -276,13 +381,28 @@ function iniciar() {
   atualizarBotaoMenu();
   atualizarIconeTema();
   var h = (location.hash || '').replace('#', '');
-  if (h === 'ranking' || h === 'partidas') tela = h;
+  if (TELAS.indexOf(h) >= 0) tela = h;
   window.addEventListener('hashchange', function () {
     var x = (location.hash || '').replace('#', '');
-    if (x === 'ranking' || x === 'partidas' || x === 'noite') { tela = x; render(); }
+    if (TELAS.indexOf(x) >= 0) { tela = x; render(); }
   });
   marcarAtivo();
   carregar();
+}
+
+/* ---------- formatação ---------- */
+
+function dec2(x) { return isFinite(x) ? x.toFixed(2).replace('.', ',') : '–'; }
+function int0(x) { return isFinite(x) ? String(Math.round(x)) : '–'; }
+function pct1(x) { return isFinite(x) ? Math.round(x * 100) + '%' : '–'; }
+function pct(a, b) { return b ? Math.round(100 * a / b) + '%' : '–'; }
+function sinal(n) { return (n > 0 ? '+' : '') + n; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+  });
 }
 
 /* ---------- dados ---------- */
@@ -321,20 +441,21 @@ function prepararDias() {
   document.getElementById('horaDados').title = txt;
 }
 
+var _cacheLista = null, _cacheRef = null;
 function listaPartidas() {
+  if (_cacheRef === DADOS && _cacheLista) return _cacheLista;
   var lista = [];
   var ps = (DADOS && DADOS.partidas) || {};
   Object.keys(ps).forEach(function (id) {
     var p = ps[id];
-    if (p && p.inicio) { p.id = id; lista.push(p); }
+    if (p && p.inicio) { p.id = id; p.noite = diaDeJogo(p.inicio); lista.push(p); }
   });
   lista.sort(function (a, b) { return a.inicio < b.inicio ? -1 : 1; });
+  _cacheLista = lista; _cacheRef = DADOS;
   return lista;
 }
 
-function diaDeJogo(iso) {
-  return fmtDia.format(new Date(new Date(iso).getTime() - CORTE_HORAS * 3600000));
-}
+function diaDeJogo(iso) { return fmtDia.format(new Date(new Date(iso).getTime() - CORTE_HORAS * 3600000)); }
 function partes(chave) { var p = chave.split('-'); return {a: +p[0], m: +p[1], d: +p[2]}; }
 function diaBR(chave) { var p = partes(chave); return pad(p.d) + '/' + pad(p.m) + '/' + p.a; }
 function diaCurto(chave) { var p = partes(chave); return pad(p.d) + '/' + pad(p.m); }
@@ -343,8 +464,82 @@ function diaExtenso(chave) {
   var dt = new Date(Date.UTC(p.a, p.m - 1, p.d, 12));
   return SEMANA[dt.getUTCDay()] + ', ' + p.d + ' de ' + MESES[p.m - 1];
 }
-function pad(n) { return (n < 10 ? '0' : '') + n; }
 function kdTxt(k, d) { return d ? (k / d).toFixed(2).replace('.', ',') : '–'; }
+
+function partidasDoPeriodo() {
+  var lista = listaPartidas();
+  if (periodo === 'tudo') return lista;
+  var dias = +periodo;
+  var corte = fmtDia.format(new Date(Date.now() - CORTE_HORAS * 3600000 - (dias - 1) * 86400000));
+  return lista.filter(function (p) { return p.noite >= corte; });
+}
+
+/* ---------- agregação e fórmulas ---------- */
+
+var CAMPOS = ['k', 'd', 'a', 'score', 'dano', 'hs', 'corpo', 'perna'];
+var CAMPOS_ADV = ['fk', 'fd', 'mk2', 'mk3', 'mk4', 'mk5', 'cl_t', 'cl_v', 'kast', 'trade_k', 'trocado', 'plant', 'defuse', 'habil'];
+
+function novoAcc(nome) {
+  var a = {nome: nome, jogos: 0, v: 0, rounds: 0, radv: 0, cl_max: 0, armas: {}, agentes: {}, mapas: {}, rank: null};
+  CAMPOS.concat(CAMPOS_ADV).forEach(function (c) { a[c] = 0; });
+  return a;
+}
+
+function somar(a, j, p) {
+  a.jogos++;
+  if (p.resultado === 'V') a.v++;
+  a.rounds += p.rounds || 0;
+  CAMPOS.forEach(function (c) { a[c] += +j[c] || 0; });
+  if (j.kast !== undefined) {
+    a.radv += p.rounds || 0;
+    CAMPOS_ADV.forEach(function (c) { a[c] += +j[c] || 0; });
+    if ((j.cl_max || 0) > a.cl_max) a.cl_max = j.cl_max;
+  }
+  if (j.rank) a.rank = j.rank;
+  var arm = j.armas || {};
+  Object.keys(arm).forEach(function (w) { a.armas[w] = (a.armas[w] || 0) + arm[w]; });
+  [['agentes', j.agente], ['mapas', p.mapa]].forEach(function (par) {
+    if (!par[1]) return;
+    var g = a[par[0]][par[1]] || (a[par[0]][par[1]] = novoAcc(par[1]));
+    g.jogos++; if (p.resultado === 'V') g.v++;
+    g.rounds += p.rounds || 0;
+    CAMPOS.forEach(function (c) { g[c] += +j[c] || 0; });
+    if (j.kast !== undefined) { g.radv += p.rounds || 0; CAMPOS_ADV.forEach(function (c) { g[c] += +j[c] || 0; }); }
+  });
+}
+
+/* Fórmulas inspiradas no Rating 2.0 do HLTV, com o dano ajustado à escala do Valorant */
+function derivar(a) {
+  var R = a.rounds || 1, Ra = a.radv || 0;
+  a.kpr = a.k / R; a.dpr = a.d / R; a.apr = a.a / R;
+  a.acs = a.score / R; a.adr = a.dano / R;
+  var tiros = a.hs + a.corpo + a.perna;
+  a.hsPct = tiros ? a.hs / tiros : NaN;
+  if (Ra) {
+    a.kastPct = a.kast / Ra;
+    a.impacto = 2.13 * a.kpr + 0.42 * a.apr - 0.41 + 0.8 * (a.fk - a.fd) / Ra + 0.5 * (a.mk3 + a.mk4 + a.mk5) / Ra + 1.5 * a.cl_v / Ra;
+    a.nota = 0.0073 * (a.kastPct * 100) + 0.3591 * a.kpr - 0.5329 * a.dpr + 0.2372 * a.impacto + 0.0032 * (a.adr * 0.55) + 0.1587;
+  } else {
+    a.kastPct = NaN; a.impacto = NaN; a.nota = NaN;
+  }
+  return a;
+}
+
+function agregar(partidas) {
+  var acc = {};
+  partidas.forEach(function (p) {
+    Object.keys(p.jogadores || {}).forEach(function (n) {
+      somar(acc[n] || (acc[n] = novoAcc(n)), p.jogadores[n], p);
+    });
+  });
+  var ordem = (DADOS.jogadores || []).slice();
+  Object.keys(acc).forEach(function (n) { if (ordem.indexOf(n) < 0) ordem.push(n); });
+  return ordem.filter(function (n) { return acc[n]; }).map(function (n) { return derivar(acc[n]); });
+}
+
+function notaPartida(j, p) {
+  var a = novoAcc('x'); somar(a, j, p); return derivar(a);
+}
 
 /* ---------- navegação, tema, menu ---------- */
 
@@ -354,7 +549,6 @@ function irPara(t) {
   render();
   window.scrollTo(0, 0);
 }
-
 function alternarTema() {
   var novo = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', novo);
@@ -366,7 +560,6 @@ function atualizarIconeTema() {
   var els = document.querySelectorAll('.iconeTema');
   for (var i = 0; i < els.length; i++) els[i].textContent = claro ? '☾' : '☀';
 }
-
 function alternarMenu() {
   var rec = document.body.classList.toggle('recolhido');
   try { localStorage.setItem('arca-menu', rec ? 'recolhido' : 'aberto'); } catch (e) {}
@@ -379,7 +572,6 @@ function atualizarBotaoMenu() {
   b.title = rec ? 'Abrir menu' : 'Encolher menu';
   b.setAttribute('aria-label', b.title);
 }
-
 function marcarAtivo() {
   var els = document.querySelectorAll('[data-tela]');
   for (var i = 0; i < els.length; i++) {
@@ -388,49 +580,54 @@ function marcarAtivo() {
     if (on) els[i].setAttribute('aria-current', 'page'); else els[i].removeAttribute('aria-current');
   }
 }
+function titulo(t, s) {
+  document.getElementById('titulo').textContent = t;
+  document.getElementById('subtitulo').textContent = s;
+}
 
 function render() {
   marcarAtivo();
   document.body.classList.toggle('tela-noite', tela === 'noite');
   if (!DADOS) return;
   if (!DIAS.length) {
-    document.getElementById('titulo').textContent = 'Arca';
-    document.getElementById('subtitulo').textContent = 'Nenhuma partida coletada ainda';
+    titulo('Arca', 'Nenhuma partida coletada ainda');
     document.getElementById('conteudo').innerHTML =
       '<div class="vazio"><h3>Nenhuma partida do time ainda</h3>' +
       '<p>O robô busca as partidas competitivas a cada hora e guarda as que tiverem pelo menos dois jogadores da Arca.</p>' +
       '<p>Para rodar agora: no GitHub, abra Actions, escolha "Coletar partidas" e clique em Run workflow.</p></div>';
     return;
   }
-  if (tela === 'ranking') renderRanking();
+  if (tela === 'destaques') renderDestaques();
+  else if (tela === 'jogador') renderJogador();
+  else if (tela === 'analises') renderAnalises();
   else if (tela === 'partidas') renderPartidas();
   else renderNoite();
 }
 
-/* ---------- tela Noite ---------- */
+function seletorPeriodo() {
+  var ops = [['7', '7 dias'], ['30', '30 dias'], ['tudo', 'Tudo']];
+  return '<div class="periodo" role="group" aria-label="Período">' + ops.map(function (o) {
+    return '<button aria-pressed="' + (periodo === o[0]) + '" onclick="mudarPeriodo(\'' + o[0] + '\')">' + o[1] + '</button>';
+  }).join('') + '</div>';
+}
+function mudarPeriodo(p) { periodo = p; render(); }
 
-function partidasDoDia(dia) {
-  return listaPartidas().filter(function (p) { return diaDeJogo(p.inicio) === dia; });
+function semDadosPeriodo() {
+  return seletorPeriodo() + '<div class="vazio"><h3>Nenhuma partida neste período</h3><p>Escolha um período maior acima.</p></div>';
 }
 
+/* ---------- tela Noite ---------- */
+
+function partidasDoDia(dia) { return listaPartidas().filter(function (p) { return p.noite === dia; }); }
+
 function tabelasDoDia(partidas) {
-  var ordem = (DADOS.jogadores || []).slice();
-  partidas.forEach(function (p) {
-    Object.keys(p.jogadores || {}).forEach(function (n) { if (ordem.indexOf(n) < 0) ordem.push(n); });
-  });
-  var tabelas = [];
-  ordem.forEach(function (nome) {
+  var agg = agregar(partidas);
+  return agg.map(function (a) {
     var linhas = [];
-    partidas.forEach(function (p) {
-      var j = p.jogadores && p.jogadores[nome];
-      if (j) linhas.push([j.k || 0, j.d || 0, j.acs || 0]);
-    });
-    if (!linhas.length) return;
-    var k = 0, d = 0, s = 0;
-    linhas.forEach(function (l) { k += l[0]; d += l[1]; s += l[2]; });
-    tabelas.push({nome: nome, linhas: linhas, k: k, d: d, s: s, kd: kdTxt(k, d), kdNum: d ? k / d : k, media: Math.round(s / linhas.length)});
+    partidas.forEach(function (p) { var j = p.jogadores && p.jogadores[a.nome]; if (j) linhas.push([j.k || 0, j.d || 0, j.acs || 0]); });
+    var s = 0; linhas.forEach(function (l) { s += l[2]; });
+    return {nome: a.nome, linhas: linhas, k: a.k, d: a.d, s: s, kd: kdTxt(a.k, a.d), media: Math.round(s / linhas.length), nota: a.nota, agg: a};
   });
-  return tabelas;
 }
 
 function placarResumo(partidas) {
@@ -441,21 +638,46 @@ function placarResumo(partidas) {
   if (e) t += ' e ' + e + (e === 1 ? ' empate' : ' empates');
   return t;
 }
-
 function saudacao() {
   var h = +fmtHoraNum.format(new Date());
   return h >= 5 && h < 12 ? 'Bom dia' : (h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite');
+}
+
+function momentosDaNoite(partidas, tabelas) {
+  var m = [];
+  function melhor(f) { var b = null; tabelas.forEach(function (t) { var v = f(t.agg); if (isFinite(v) && v > 0 && (!b || v > b.v)) b = {t: t, v: v}; }); return b; }
+  var n = melhor(function (a) { return a.nota; });
+  if (n) m.push({t: 'Melhor nota', q: n.t.nome, d: dec2(n.v) + ' na noite'});
+  var fk = melhor(function (a) { return a.fk; });
+  if (fk) m.push({t: 'Mais first kills', q: fk.t.nome, d: fk.v + ' aberturas, saldo ' + sinal(fk.t.agg.fk - fk.t.agg.fd)});
+  var cl = null;
+  partidas.forEach(function (p) {
+    Object.keys(p.jogadores || {}).forEach(function (nm) {
+      var j = p.jogadores[nm];
+      if (j.cl_max && (!cl || j.cl_max > cl.n)) cl = {q: nm, n: j.cl_max, mapa: p.mapa};
+    });
+  });
+  if (cl) m.push({t: 'Maior clutch', q: cl.q, d: '1v' + cl.n + ' na ' + cl.mapa});
+  var ace = [];
+  partidas.forEach(function (p) {
+    Object.keys(p.jogadores || {}).forEach(function (nm) { var j = p.jogadores[nm]; if (j.mk5) ace.push(nm + ' na ' + p.mapa); });
+  });
+  if (ace.length) m.push({t: ace.length === 1 ? 'Ace' : 'Aces', q: ace[0].split(' na ')[0], d: ace.join(', ')});
+  else {
+    var mk = melhor(function (a) { return a.mk3 + a.mk4; });
+    if (mk) m.push({t: 'Multi-kills', q: mk.t.nome, d: mk.v + ' rounds com 3+ abates'});
+  }
+  return m;
 }
 
 function renderNoite() {
   var idx = DIAS.indexOf(diaAtual);
   var partidas = partidasDoDia(diaAtual);
   var tabelas = tabelasDoDia(partidas);
-  var melhor = null;
-  tabelas.forEach(function (t) { if (!melhor || t.kdNum > melhor.kdNum) melhor = t; });
+  var top = null;
+  tabelas.forEach(function (t) { var v = isFinite(t.nota) ? t.nota : (t.d ? t.k / t.d : t.k); if (!top || v > top.v) top = {t: t, v: v}; });
 
-  document.getElementById('titulo').textContent = 'Noite de ' + diaCurto(diaAtual);
-  document.getElementById('subtitulo').textContent = placarResumo(partidas);
+  titulo('Noite de ' + diaCurto(diaAtual), placarResumo(partidas));
 
   var opcoes = DIAS.slice().reverse().map(function (k) {
     return '<option value="' + k + '"' + (k === diaAtual ? ' selected' : '') + '>' + diaBR(k) + '</option>';
@@ -467,8 +689,8 @@ function renderNoite() {
     '<div class="ac-lista">' +
       '<button class="ac-b prim" onclick="compartilharNoite()"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></span>Compartilhar</button>' +
       '<button class="ac-b" onclick="mudarDia(-1)"' + (idx <= 0 ? ' disabled' : '') + '><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>Noite anterior</button>' +
-      '<button class="ac-b" onclick="irPara(\'ranking\')"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg></span>Ranking</button>' +
-      '<button class="ac-b" onclick="irPara(\'partidas\')"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Partidas</button>' +
+      '<button class="ac-b" onclick="irPara(\'destaques\')"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg></span>Destaques</button>' +
+      '<button class="ac-b" onclick="irPara(\'analises\')"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Análises</button>' +
     '</div></div></section>';
 
   h += '<div class="navnoite">' +
@@ -482,73 +704,308 @@ function renderNoite() {
       '<span class="placar mono">' + (p.placar ? p.placar[0] + '–' + p.placar[1] : '') + '</span>' + rotulo(p.resultado) + '</div>';
   }).join('') + '</div>';
 
-  h += '<div class="grade">' + tabelas.map(function (t) { return cartaoJogador(t, melhor && t === melhor && tabelas.length > 1); }).join('') + '</div>';
+  var mom = momentosDaNoite(partidas, tabelas);
+  if (mom.length) h += '<div class="momentos">' + mom.map(function (m) {
+    return '<div class="momento"><div class="t">' + esc(m.t) + '</div><div class="q">' + esc(m.q) + '</div><div class="d">' + esc(m.d) + '</div></div>';
+  }).join('') + '</div>';
+
+  h += '<div class="grade">' + tabelas.map(function (t) { return cartaoJogador(t, top && t === top.t && tabelas.length > 1); }).join('') + '</div>';
   h += '<p class="legenda">Cada linha é uma partida da noite, na ordem em que foram jogadas: abates (K), mortes (D) e pontos (ACS, a pontuação média por round). ' +
-    'O destaque vai para o melhor K/D da noite.</p>';
+    'O destaque vai para a melhor nota da noite.</p>';
   document.getElementById('conteudo').innerHTML = h;
 }
 
 function cartaoJogador(t, destaque) {
-  var linhas = t.linhas.map(function (l) {
-    return '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td></tr>';
-  }).join('');
+  var linhas = t.linhas.map(function (l) { return '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td></tr>'; }).join('');
   return '<article class="jog"><div class="jog-top"><span class="jog-nome">' + esc(t.nome) + '</span>' +
     (destaque ? '<span class="destaque">Destaque</span>' : '') + '</div>' +
     '<table class="tk"><thead><tr><th>K</th><th>D</th><th class="pts">Pts</th></tr></thead><tbody>' + linhas +
     '<tr class="tot"><td>' + t.k + '</td><td>' + t.d + '</td><td>' + t.s + '</td></tr></tbody></table>' +
-    '<div class="jog-pe"><div><span class="v">' + t.kd + '</span><span class="l">K/D</span></div>' +
-    '<div><span class="v">' + t.media + '</span><span class="l">Pts médio</span></div></div></article>';
+    '<div class="jog-pe tres"><div><span class="v">' + t.kd + '</span><span class="l">K/D</span></div>' +
+    '<div><span class="v">' + t.media + '</span><span class="l">Pts médio</span></div>' +
+    '<div><span class="v">' + dec2(t.nota) + '</span><span class="l">Nota</span></div></div></article>';
 }
 
 function rotulo(r) {
   var nomes = {V: 'Vitória', D: 'Derrota', E: 'Empate'};
   return r && nomes[r] ? '<span class="rot ' + r + '">' + nomes[r] + '</span>' : '';
 }
-
-function mudarDia(passo) {
-  var i = DIAS.indexOf(diaAtual) + passo;
-  if (i >= 0 && i < DIAS.length) { diaAtual = DIAS[i]; render(); }
-}
+function mudarDia(passo) { var i = DIAS.indexOf(diaAtual) + passo; if (i >= 0 && i < DIAS.length) { diaAtual = DIAS[i]; render(); } }
 function escolherDia(v) { diaAtual = v; render(); }
 
-/* ---------- tela Ranking ---------- */
+/* ---------- tela Destaques ---------- */
 
-function renderRanking() {
-  var acc = {};
-  var partidas = listaPartidas();
-  partidas.forEach(function (p) {
-    Object.keys(p.jogadores || {}).forEach(function (n) {
-      var j = p.jogadores[n];
-      var a = acc[n] || (acc[n] = {nome: n, jogos: 0, v: 0, k: 0, d: 0, as: 0, s: 0, hs: 0, tiros: 0});
-      a.jogos++; if (p.resultado === 'V') a.v++;
-      a.k += j.k || 0; a.d += j.d || 0; a.as += j.a || 0; a.s += j.acs || 0; a.hs += j.hs || 0; a.tiros += j.tiros || 0;
-    });
-  });
-  var lista = Object.keys(acc).map(function (n) { return acc[n]; });
-  lista.sort(function (x, y) { return (y.k / (y.d || 1)) - (x.k / (x.d || 1)); });
+function renderDestaques() {
+  var ps = partidasDoPeriodo();
+  titulo('Destaques', ps.length + ' partidas no período');
+  if (!ps.length) { document.getElementById('conteudo').innerHTML = semDadosPeriodo(); return; }
+  var agg = agregar(ps);
 
-  document.getElementById('titulo').textContent = 'Ranking';
-  document.getElementById('subtitulo').textContent = partidas.length + ' partidas, de ' + diaBR(DIAS[0]) + ' a ' + diaBR(DIAS[DIAS.length - 1]);
-
-  function hs(a) { return a.tiros ? Math.round(100 * a.hs / a.tiros) + '%' : '–'; }
-  function vit(a) { return Math.round(100 * a.v / a.jogos) + '%'; }
-
-  var tabela = '<table class="rk"><thead><tr><th>#</th><th>Jogador</th><th>K/D</th><th>Pts médio</th><th>K / D / A</th><th>HS%</th><th>Partidas</th><th>Vitórias</th></tr></thead><tbody>' +
-    lista.map(function (a, i) {
-      return '<tr><td class="pos">' + (i + 1) + '</td><td class="nome">' + esc(a.nome) + '</td>' +
-        '<td class="kd">' + kdTxt(a.k, a.d) + '</td><td>' + Math.round(a.s / a.jogos) + '</td>' +
-        '<td>' + a.k + ' / ' + a.d + ' / ' + a.as + '</td><td>' + hs(a) + '</td><td>' + a.jogos + '</td><td>' + vit(a) + '</td></tr>';
-    }).join('') + '</tbody></table>';
-
-  var cards = '<div class="rk-cards">' + lista.map(function (a, i) {
-    return '<div class="rkc"><span class="pos">' + (i + 1) + '</span><div class="meio"><div class="nome">' + esc(a.nome) + '</div>' +
-      '<div class="det">' + Math.round(a.s / a.jogos) + ' pts, ' + a.k + '/' + a.d + '/' + a.as + ', HS ' + hs(a) + '<br>' +
-      a.jogos + ' partidas, ' + vit(a) + ' de vitórias</div></div>' +
-      '<div class="kd">' + kdTxt(a.k, a.d) + '<small>K/D</small></div></div>';
+  var h = seletorPeriodo() + '<div class="lideres">' + METRICAS.map(function (m) {
+    var lista = agg.filter(function (a) { return isFinite(m.f(a)); }).sort(function (x, y) { return m.f(y) - m.f(x); });
+    if (!lista.length) return '';
+    var max = Math.max.apply(null, lista.map(function (a) { return Math.abs(m.f(a)); })) || 1;
+    var lid = lista[0];
+    return '<div class="lider"><div class="rot-l">' + esc(m.nome) + '</div>' +
+      '<div class="quem"><b>' + esc(lid.nome) + '</b><span class="val">' + m.fmt(m.f(lid)) + '</span></div>' +
+      '<div class="barras">' + lista.map(function (a, i) {
+        var w = Math.max(2, Math.round(100 * Math.max(0, m.f(a)) / max));
+        return '<div class="barra-l' + (i === 0 ? ' top' : '') + '"><span class="n">' + esc(a.nome) + '</span><span class="trilho"><i style="width:' + w + '%"></i></span><span class="v">' + m.fmt(m.f(a)) + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="desc">' + esc(m.desc) + (m.sub ? '. Líder: ' + esc(m.sub(lid)) : '') + '</div></div>';
   }).join('') + '</div>';
 
-  document.getElementById('conteudo').innerHTML = tabela + cards +
-    '<p class="legenda">Soma de todas as partidas competitivas do time desde que o robô começou a coletar, ordenada pelo K/D.</p>';
+  h += '<div class="sec-tit">Tabela completa<span>Toque no título de uma coluna para ordenar</span></div>' + tabelaCompleta(agg);
+  h += explicacaoFormulas();
+  document.getElementById('conteudo').innerHTML = h;
+}
+
+var COLUNAS = [
+  ['nota', 'Nota', function (a) { return a.nota; }, dec2],
+  ['impacto', 'Impacto', function (a) { return a.impacto; }, dec2],
+  ['kd', 'K/D', function (a) { return a.d ? a.k / a.d : a.k; }, dec2],
+  ['acs', 'Pts', function (a) { return a.acs; }, int0],
+  ['adr', 'ADR', function (a) { return a.adr; }, int0],
+  ['kast', 'KAST', function (a) { return a.kastPct; }, pct1],
+  ['hs', 'HS%', function (a) { return a.hsPct; }, pct1],
+  ['fk', 'FK', function (a) { return a.fk; }, int0],
+  ['fd', 'FD', function (a) { return a.fd; }, int0],
+  ['clutch', 'Clutch', function (a) { return a.cl_v; }, int0],
+  ['mk', '3K+', function (a) { return a.mk3 + a.mk4 + a.mk5; }, int0],
+  ['jogos', 'Partidas', function (a) { return a.jogos; }, int0],
+  ['vit', 'Vitórias', function (a) { return a.jogos ? a.v / a.jogos : 0; }, pct1]
+];
+
+function tabelaCompleta(agg) {
+  var col = COLUNAS.filter(function (c) { return c[0] === ordemTabela; })[0] || COLUNAS[0];
+  var lista = agg.slice().sort(function (x, y) {
+    var a = col[2](x), b = col[2](y);
+    return (isFinite(b) ? b : -1e9) - (isFinite(a) ? a : -1e9);
+  });
+  var t = '<table class="rk rk-largo"><thead><tr><th>#</th><th>Jogador</th>' + COLUNAS.map(function (c) {
+    return '<th><button onclick="ordenar(\'' + c[0] + '\')"' + (c[0] === col[0] ? ' aria-sort="descending"' : '') + '>' + c[1] + (c[0] === col[0] ? ' ↓' : '') + '</button></th>';
+  }).join('') + '</tr></thead><tbody>' + lista.map(function (a, i) {
+    return '<tr><td class="pos">' + (i + 1) + '</td><td class="nome">' + esc(a.nome) + '</td>' + COLUNAS.map(function (c) {
+      return '<td' + (c[0] === col[0] ? ' class="kd"' : '') + '>' + c[3](c[2](a)) + '</td>';
+    }).join('') + '</tr>';
+  }).join('') + '</tbody></table>';
+  var cards = '<div class="rk-cards">' + lista.map(function (a, i) {
+    return '<div class="rkc"><span class="pos">' + (i + 1) + '</span><div class="meio"><div class="nome">' + esc(a.nome) + '</div>' +
+      '<div class="det">K/D ' + dec2(a.d ? a.k / a.d : a.k) + ', ' + int0(a.acs) + ' pts, ADR ' + int0(a.adr) + '<br>' +
+      'FK ' + a.fk + '/' + a.fd + ', ' + a.cl_v + ' clutches, KAST ' + pct1(a.kastPct) + '<br>' + a.jogos + ' partidas, ' + pct(a.v, a.jogos) + ' de vitórias</div></div>' +
+      '<div class="kd">' + col[3](col[2](a)) + '<small>' + col[1] + '</small></div></div>';
+  }).join('') + '</div>';
+  return t + cards;
+}
+function ordenar(c) { ordemTabela = c; render(); }
+
+function explicacaoFormulas() {
+  return '<details class="como"><summary>Como a Nota e o Impacto são calculados</summary>' +
+    '<p>As duas seguem a ideia do Rating 2.0 do HLTV, adaptada ao Valorant. Tudo é calculado por round, então quem jogou mais partidas não leva vantagem.</p>' +
+    '<p><b>Impacto</b> = <code>2,13 × abates/round + 0,42 × assistências/round − 0,41 + 0,8 × (first kills − first deaths)/round + 0,5 × rounds com 3+ abates/round + 1,5 × clutches ganhos/round</code></p>' +
+    '<p><b>Nota</b> = <code>0,0073 × KAST% + 0,3591 × abates/round − 0,5329 × mortes/round + 0,2372 × Impacto + 0,0032 × ADR ajustado + 0,1587</code>, com o ADR multiplicado por 0,55 para ficar na escala do CS.</p>' +
+    '<p>Perto de 1,00 é um jogador médio; acima de 1,20 é uma noite muito boa. First kill é o primeiro abate do round; clutch é ganhar o round sendo o último vivo do time; trade é matar quem acabou de matar um colega, em até 5 segundos.</p></details>';
+}
+
+/* ---------- tela Jogador ---------- */
+
+function renderJogador() {
+  var ps = partidasDoPeriodo();
+  var nomes = (DADOS.jogadores || []).slice();
+  listaPartidas().forEach(function (p) { Object.keys(p.jogadores || {}).forEach(function (n) { if (nomes.indexOf(n) < 0) nomes.push(n); }); });
+  if (!jogadorSel || nomes.indexOf(jogadorSel) < 0) jogadorSel = nomes[0];
+  var minhas = ps.filter(function (p) { return p.jogadores && p.jogadores[jogadorSel]; });
+  titulo('Jogador', minhas.length + ' partidas de ' + jogadorSel + ' no período');
+
+  NOMES_J = nomes;
+  var h = '<div class="jogs" role="group" aria-label="Escolher jogador">' + nomes.map(function (n, i) {
+    return '<button aria-pressed="' + (n === jogadorSel) + '" onclick="escolherJogador(' + i + ')">' + esc(n) + '</button>';
+  }).join('') + '</div>' + seletorPeriodo();
+
+  if (!minhas.length) {
+    document.getElementById('conteudo').innerHTML = h + '<div class="vazio"><h3>' + esc(jogadorSel) + ' não jogou neste período</h3><p>Escolha um período maior acima.</p></div>';
+    return;
+  }
+  var a = derivar((function () { var x = novoAcc(jogadorSel); minhas.forEach(function (p) { somar(x, p.jogadores[jogadorSel], p); }); return x; })());
+  var time = agregar(ps);
+  var mediaTime = {};
+  ['nota', 'kpr', 'acs', 'adr'].forEach(function (c) {
+    var vs = time.map(function (t) { return t[c]; }).filter(isFinite);
+    mediaTime[c] = vs.length ? vs.reduce(function (s, v) { return s + v; }, 0) / vs.length : NaN;
+  });
+
+  h += '<div class="perfil-top"><h2>' + esc(jogadorSel) + '</h2><div>' + (a.rank ? esc(a.rank) + ', ' : '') + a.jogos + ' partidas, ' + pct(a.v, a.jogos) + ' de vitórias</div></div>';
+  h += '<div class="tiles">' + [
+    ['Nota', dec2(a.nota), 'time: ' + dec2(mediaTime.nota), true],
+    ['Impacto', dec2(a.impacto), ''],
+    ['K/D', kdTxt(a.k, a.d), a.k + ' abates, ' + a.d + ' mortes'],
+    ['Pts (ACS)', int0(a.acs), 'time: ' + int0(mediaTime.acs)],
+    ['Dano por round', int0(a.adr), 'time: ' + int0(mediaTime.adr)],
+    ['KAST', pct1(a.kastPct), ''],
+    ['Headshot', pct1(a.hsPct), ''],
+    ['First kills', a.fk + ' / ' + a.fd, 'saldo ' + sinal(a.fk - a.fd)],
+    ['Clutches', a.cl_v + ' de ' + a.cl_t, a.cl_max ? 'melhor 1v' + a.cl_max : ''],
+    ['Multi-kills', String(a.mk3 + a.mk4 + a.mk5), a.mk3 + ' triplos, ' + a.mk4 + ' quádr., ' + a.mk5 + ' aces'],
+    ['Trades', String(a.trade_k), a.trocado + ' vezes vingado'],
+    ['Plantas e defuses', a.plant + ' / ' + a.defuse, '']
+  ].map(function (t) {
+    return '<div class="tile' + (t[3] ? ' forte' : '') + '"><div class="l">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="s">' + esc(t[2]) + '</div></div>';
+  }).join('') + '</div>';
+
+  // evolução por noite
+  var porNoite = {}, ordemN = [];
+  minhas.forEach(function (p) { if (!porNoite[p.noite]) { porNoite[p.noite] = []; ordemN.push(p.noite); } porNoite[p.noite].push(p); });
+  var serie = ordemN.map(function (n) {
+    var x = novoAcc(''); porNoite[n].forEach(function (p) { somar(x, p.jogadores[jogadorSel], p); }); derivar(x);
+    var tm = agregar(porNoite[n]), vs = tm.map(function (t) { return t.nota; }).filter(isFinite);
+    return {rot: diaCurto(n), y: isFinite(x.nota) ? x.nota : x.kpr, media: vs.length ? vs.reduce(function (s, v) { return s + v; }, 0) / vs.length : NaN};
+  });
+  h += '<div class="sec-tit">Evolução por noite<span>Nota de ' + esc(jogadorSel) + ' e média do time</span></div>' +
+    '<div class="painel graf">' + (serie.length > 1 ? grafLinha(serie) : '<p class="vazio-p">O gráfico aparece a partir de duas noites no período.</p>') +
+    '<div class="leg-graf"><span><i style="background:var(--area)"></i>' + esc(jogadorSel) + '</span><span><i style="background:var(--pts)"></i>Média do time</span></div></div>';
+
+  h += '<div class="sec-tit">Detalhes</div><div class="duas">';
+  h += painelGrupos('Agentes', a.agentes);
+  h += painelGrupos('Mapas', a.mapas);
+  var armas = Object.keys(a.armas).map(function (w) { return [w, a.armas[w]]; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 8);
+  var totA = armas.reduce(function (s, w) { return s + w[1]; }, 0) || 1;
+  h += '<div class="painel"><h3>Armas</h3>' + (armas.length ? '<table class="mini"><thead><tr><th>Arma</th><th>Abates</th><th>% dos abates</th></tr></thead><tbody>' +
+    armas.map(function (w) { return '<tr><td>' + esc(w[0]) + '</td><td>' + w[1] + '</td><td>' + Math.round(100 * w[1] / totA) + '%</td></tr>'; }).join('') + '</tbody></table>' : '<p class="vazio-p">Sem dados de armas ainda.</p>') + '</div>';
+
+  var melhor = null;
+  minhas.forEach(function (p) { var n = notaPartida(p.jogadores[jogadorSel], p); var v = isFinite(n.nota) ? n.nota : n.kpr; if (!melhor || v > melhor.v) melhor = {p: p, v: v, j: p.jogadores[jogadorSel]}; });
+  h += '<div class="painel"><h3>Melhor partida</h3>' + (melhor ?
+    '<table class="mini"><tbody>' +
+    '<tr><td>Quando</td><td>' + diaBR(melhor.p.noite) + ', ' + fmtHora.format(new Date(melhor.p.inicio)) + '</td></tr>' +
+    '<tr><td>Mapa e agente</td><td>' + esc(melhor.p.mapa || '?') + ', ' + esc(melhor.j.agente || '?') + '</td></tr>' +
+    '<tr><td>Placar</td><td>' + (melhor.p.placar ? melhor.p.placar.join('–') : '') + ' ' + (melhor.p.resultado === 'V' ? 'vitória' : 'derrota') + '</td></tr>' +
+    '<tr><td>K / D / A</td><td>' + melhor.j.k + ' / ' + melhor.j.d + ' / ' + melhor.j.a + '</td></tr>' +
+    '<tr><td>Pts e nota</td><td class="forte">' + melhor.j.acs + ' pts, nota ' + dec2(melhor.v) + '</td></tr>' +
+    '</tbody></table>' : '') + '</div>';
+  h += '</div>';
+  document.getElementById('conteudo').innerHTML = h;
+}
+function escolherJogador(i) { jogadorSel = NOMES_J[i]; render(); }
+
+function painelGrupos(tit, grupos) {
+  var lista = Object.keys(grupos).map(function (k) { return derivar(grupos[k]); }).sort(function (x, y) { return y.jogos - x.jogos; });
+  if (!lista.length) return '<div class="painel"><h3>' + tit + '</h3><p class="vazio-p">Sem dados.</p></div>';
+  return '<div class="painel"><h3>' + tit + '</h3><table class="mini"><thead><tr><th>' + tit.slice(0, -1) + '</th><th>Jogos</th><th>Vitórias</th><th>K/D</th><th>Pts</th><th>Nota</th></tr></thead><tbody>' +
+    lista.map(function (g) {
+      return '<tr><td>' + esc(g.nome) + '</td><td>' + g.jogos + '</td><td>' + pct(g.v, g.jogos) + '</td><td>' + kdTxt(g.k, g.d) + '</td><td>' + int0(g.acs) + '</td><td class="forte">' + dec2(g.nota) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+function grafLinha(serie) {
+  var larg = (document.getElementById('conteudo').clientWidth || 640) - 34;
+  var W = Math.max(300, Math.min(1600, larg)), H = W < 500 ? 200 : 250, ml = 38, mr = 14, mt = 14, mb = 28;
+  var vals = [];
+  serie.forEach(function (s) { if (isFinite(s.y)) vals.push(s.y); if (isFinite(s.media)) vals.push(s.media); });
+  var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  if (max - min < 0.2) { var c = (max + min) / 2; min = c - 0.1; max = c + 0.1; }
+  var pad0 = (max - min) * 0.12; min -= pad0; max += pad0;
+  function x(i) { return ml + (serie.length === 1 ? 0 : i * (W - ml - mr) / (serie.length - 1)); }
+  function y(v) { return mt + (1 - (v - min) / (max - min)) * (H - mt - mb); }
+  var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico da nota por noite">';
+  for (var k = 0; k <= 3; k++) {
+    var v = min + k * (max - min) / 3;
+    g += '<line class="eixo" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + dec2(v) + '</text>';
+  }
+  var passo = Math.ceil(serie.length / 8);
+  serie.forEach(function (s, i) { if (i % passo === 0 || i === serie.length - 1) g += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + s.rot + '</text>'; });
+  var med = serie.filter(function (s) { return isFinite(s.media); });
+  if (med.length > 1) g += '<polyline class="media" points="' + serie.map(function (s, i) { return isFinite(s.media) ? x(i) + ',' + y(s.media) : ''; }).join(' ') + '"/>';
+  g += '<polyline class="linha" points="' + serie.map(function (s, i) { return x(i) + ',' + y(s.y); }).join(' ') + '"/>';
+  serie.forEach(function (s, i) { g += '<circle class="ponto" cx="' + x(i) + '" cy="' + y(s.y) + '" r="3.5"><title>' + s.rot + ': ' + dec2(s.y) + '</title></circle>'; });
+  return g + '</svg>';
+}
+
+/* ---------- tela Análises ---------- */
+
+function renderAnalises() {
+  var ps = partidasDoPeriodo();
+  titulo('Análises', ps.length + ' partidas no período');
+  if (!ps.length) { document.getElementById('conteudo').innerHTML = semDadosPeriodo(); return; }
+
+  var v = 0; ps.forEach(function (p) { if (p.resultado === 'V') v++; });
+  var t = {ataque_v: 0, ataque_t: 0, defesa_v: 0, defesa_t: 0, pistola_v: 0, pistola_t: 0};
+  ps.forEach(function (p) { var x = p.time || {}; Object.keys(t).forEach(function (c) { t[c] += x[c] || 0; }); });
+  var seq = sequencia();
+
+  var h = seletorPeriodo() + '<div class="tiles">' + [
+    ['Vitórias', pct(v, ps.length), v + ' de ' + ps.length + ' partidas', true],
+    ['Rounds no ataque', pct(t.ataque_v, t.ataque_t), t.ataque_v + ' de ' + t.ataque_t],
+    ['Rounds na defesa', pct(t.defesa_v, t.defesa_t), t.defesa_v + ' de ' + t.defesa_t],
+    ['Pistolas', pct(t.pistola_v, t.pistola_t), t.pistola_v + ' de ' + t.pistola_t],
+    ['Sequência atual', seq.txt, seq.sub]
+  ].map(function (x) {
+    return '<div class="tile' + (x[3] ? ' forte' : '') + '"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="s">' + esc(x[2]) + '</div></div>';
+  }).join('') + '</div>';
+
+  // mapas
+  var mapas = {};
+  ps.forEach(function (p) {
+    var m = mapas[p.mapa || '?'] || (mapas[p.mapa || '?'] = {nome: p.mapa || '?', jogos: 0, v: 0, at_v: 0, at_t: 0, df_v: 0, df_t: 0, ps: []});
+    m.jogos++; if (p.resultado === 'V') m.v++;
+    var x = p.time || {}; m.at_v += x.ataque_v || 0; m.at_t += x.ataque_t || 0; m.df_v += x.defesa_v || 0; m.df_t += x.defesa_t || 0;
+    m.ps.push(p);
+  });
+  var lm = Object.keys(mapas).map(function (k) { return mapas[k]; }).sort(function (a, b) { return b.jogos - a.jogos; });
+  h += '<div class="sec-tit">Por mapa<span>Quem tem a melhor nota em cada mapa</span></div><div class="painel"><table class="mini"><thead><tr><th>Mapa</th><th>Jogos</th><th>Vitórias</th><th>Ataque</th><th>Defesa</th><th>Melhor jogador</th></tr></thead><tbody>' +
+    lm.map(function (m) {
+      var ag = agregar(m.ps).filter(function (a) { return isFinite(a.nota); }).sort(function (a, b) { return b.nota - a.nota; });
+      return '<tr><td>' + esc(m.nome) + '</td><td>' + m.jogos + '</td><td class="forte">' + pct(m.v, m.jogos) + '</td><td>' + pct(m.at_v, m.at_t) + '</td><td>' + pct(m.df_v, m.df_t) + '</td><td style="font-family:Archivo,sans-serif">' + (ag[0] ? esc(ag[0].nome) + ' (' + dec2(ag[0].nota) + ')' : '–') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  h += '<div class="duas">';
+  // com e sem cada jogador
+  var nomes = agregar(ps).map(function (a) { return a.nome; });
+  h += '<div class="painel"><h3>Com e sem cada jogador</h3><table class="mini"><thead><tr><th>Jogador</th><th>Vitórias com</th><th>Jogos</th><th>Sem</th><th>Jogos</th></tr></thead><tbody>' +
+    nomes.map(function (n) {
+      var com = ps.filter(function (p) { return p.jogadores[n]; }), sem = ps.filter(function (p) { return !p.jogadores[n]; });
+      function vv(l) { return l.filter(function (p) { return p.resultado === 'V'; }).length; }
+      return '<tr><td>' + esc(n) + '</td><td class="forte">' + pct(vv(com), com.length) + '</td><td>' + com.length + '</td><td>' + pct(vv(sem), sem.length) + '</td><td>' + sem.length + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  // duplas
+  var duplas = [];
+  for (var i = 0; i < nomes.length; i++) for (var j = i + 1; j < nomes.length; j++) {
+    var juntos = ps.filter(function (p) { return p.jogadores[nomes[i]] && p.jogadores[nomes[j]]; });
+    if (juntos.length >= 2) duplas.push({a: nomes[i], b: nomes[j], n: juntos.length, v: juntos.filter(function (p) { return p.resultado === 'V'; }).length});
+  }
+  duplas.sort(function (x, y) { return (y.v / y.n) - (x.v / x.n) || y.n - x.n; });
+  h += '<div class="painel"><h3>Duplas</h3>' + (duplas.length ? '<table class="mini"><thead><tr><th>Dupla</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody>' +
+    duplas.slice(0, 10).map(function (d) { return '<tr><td>' + esc(d.a) + ' e ' + esc(d.b) + '</td><td>' + d.n + '</td><td class="forte">' + pct(d.v, d.n) + '</td></tr>'; }).join('') +
+    '</tbody></table>' : '<p class="vazio-p">Aparece quando uma dupla tiver jogado junta pelo menos 2 vezes.</p>') + '</div>';
+
+  // ordem da partida na noite (cansaço)
+  var ordem = {};
+  DIAS.forEach(function (d) {
+    var pd = ps.filter(function (p) { return p.noite === d; });
+    pd.forEach(function (p, k) { var c = Math.min(k + 1, 4); var o = ordem[c] || (ordem[c] = {n: 0, v: 0}); o.n++; if (p.resultado === 'V') o.v++; });
+  });
+  h += '<div class="painel"><h3>Ordem da partida na noite</h3><table class="mini"><thead><tr><th>Partida</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody>' +
+    [1, 2, 3, 4].filter(function (c) { return ordem[c]; }).map(function (c) {
+      return '<tr><td>' + (c < 4 ? c + 'ª da noite' : '4ª em diante') + '</td><td>' + ordem[c].n + '</td><td class="forte">' + pct(ordem[c].v, ordem[c].n) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  // tamanho do grupo
+  var tam = {};
+  ps.forEach(function (p) { var n = Object.keys(p.jogadores || {}).length; var o = tam[n] || (tam[n] = {n: 0, v: 0}); o.n++; if (p.resultado === 'V') o.v++; });
+  h += '<div class="painel"><h3>Quantos da Arca na partida</h3><table class="mini"><thead><tr><th>Jogadores</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody>' +
+    Object.keys(tam).sort().map(function (n) { return '<tr><td>' + n + ' da Arca</td><td>' + tam[n].n + '</td><td class="forte">' + pct(tam[n].v, tam[n].n) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>';
+  h += '</div>';
+  document.getElementById('conteudo').innerHTML = h;
+}
+
+function sequencia() {
+  var l = listaPartidas();
+  if (!l.length) return {txt: '–', sub: ''};
+  var ult = l[l.length - 1].resultado, n = 0;
+  for (var i = l.length - 1; i >= 0 && l[i].resultado === ult; i--) n++;
+  var nome = ult === 'V' ? (n === 1 ? 'vitória' : 'vitórias') : (ult === 'D' ? (n === 1 ? 'derrota' : 'derrotas') : (n === 1 ? 'empate' : 'empates'));
+  return {txt: n + ' ' + nome, sub: 'considerando todas as partidas'};
 }
 
 /* ---------- tela Partidas ---------- */
@@ -556,20 +1013,18 @@ function renderRanking() {
 function renderPartidas() {
   var todas = listaPartidas();
   var porDia = {};
-  todas.forEach(function (p) { var k = diaDeJogo(p.inicio); (porDia[k] = porDia[k] || []).push(p); });
+  todas.forEach(function (p) { (porDia[p.noite] = porDia[p.noite] || []).push(p); });
   var dias = DIAS.slice().reverse();
   var mostrar = dias.slice(0, noitesVisiveis);
-
-  document.getElementById('titulo').textContent = 'Partidas';
-  document.getElementById('subtitulo').textContent = todas.length + ' partidas em ' + DIAS.length + (DIAS.length === 1 ? ' noite' : ' noites');
+  titulo('Partidas', todas.length + ' partidas em ' + DIAS.length + (DIAS.length === 1 ? ' noite' : ' noites'));
 
   var h = mostrar.map(function (dia) {
     var ps = porDia[dia] || [];
     return '<section class="grupo"><div class="grupo-tit">' + cap(diaExtenso(dia)) + '<span>' + placarResumo(ps) + '</span></div>' +
       ps.map(function (p) {
         var jog = Object.keys(p.jogadores || {}).map(function (n) {
-          var j = p.jogadores[n];
-          return '<div class="pt-j"><b>' + esc(n) + '</b><span class="mono">' + (j.k || 0) + '/' + (j.d || 0) + '/' + (j.a || 0) + '  ' + (j.acs || 0) + ' pts</span></div>';
+          var j = p.jogadores[n], np = notaPartida(j, p);
+          return '<div class="pt-j"><b>' + esc(n) + (p.mvp === n ? ' ★' : '') + '</b><span class="mono">' + (j.k || 0) + '/' + (j.d || 0) + '/' + (j.a || 0) + '  ' + (j.acs || 0) + ' pts' + (isFinite(np.nota) ? '  ' + dec2(np.nota) : '') + '</span></div>';
         }).join('');
         return '<article class="pt"><div class="pt-top"><span class="hora mono">' + fmtHora.format(new Date(p.inicio)) + '</span>' +
           '<span class="mapa">' + esc(p.mapa || '?') + '</span>' + rotulo(p.resultado) +
@@ -577,13 +1032,11 @@ function renderPartidas() {
           '<div class="pt-jog">' + jog + '</div></article>';
       }).join('') + '</section>';
   }).join('');
-
   var resto = dias.length - mostrar.length;
   if (resto > 0) h += '<button class="mais" onclick="mostrarMais()">Mostrar mais (' + resto + (resto === 1 ? ' noite' : ' noites') + ')</button>';
   document.getElementById('conteudo').innerHTML = h +
-    '<p class="legenda">Em cada jogador: abates, mortes e assistências, seguidos dos pontos (ACS).</p>';
+    '<p class="legenda">Em cada jogador: abates, mortes e assistências, os pontos (ACS) e a nota da partida. A estrela marca o MVP da partida.</p>';
 }
-
 function mostrarMais() { noitesVisiveis += 8; render(); }
 
 /* ---------- imagem para o grupo ---------- */
@@ -610,9 +1063,7 @@ function compartilharNoite() {
       var arquivo = null;
       try { arquivo = new File([blob], nome, {type: 'image/png'}); } catch (e) {}
       if (arquivo && navigator.canShare && navigator.canShare({files: [arquivo]})) {
-        navigator.share({files: [arquivo], title: 'Arca ' + diaBR(dia)}).catch(function (e) {
-          if (e && e.name !== 'AbortError') baixar(blob, nome);
-        });
+        navigator.share({files: [arquivo], title: 'Arca ' + diaBR(dia)}).catch(function (e) { if (e && e.name !== 'AbortError') baixar(blob, nome); });
       } else {
         baixar(blob, nome);
       }
@@ -637,7 +1088,6 @@ function desenharImagem(tabelas, dia, logo) {
   var cols = Math.max(1, Math.min(3, tabelas.length)), filas = Math.max(1, Math.ceil(tabelas.length / 3));
   var W = m * 2 + tw * cols + gx * (cols - 1);
   var H = m * 2 + topo + th * filas + gy * (filas - 1);
-
   var c = document.createElement('canvas');
   c.width = W * S; c.height = H * S;
   var g = c.getContext('2d');
@@ -646,22 +1096,14 @@ function desenharImagem(tabelas, dia, logo) {
   var grad = g.createRadialGradient(W * 0.6, -40, 10, W * 0.6, -40, W * 0.7);
   grad.addColorStop(0, 'rgba(139,92,246,0.30)'); grad.addColorStop(1, 'rgba(139,92,246,0)');
   g.fillStyle = grad; g.fillRect(0, 0, W, H);
-
   var tx = m;
-  if (logo) {
-    g.save(); arredondado(g, m, m, 52, 52, 12); g.clip();
-    g.drawImage(logo, m, m, 52, 52); g.restore();
-    tx = m + 66;
-  }
+  if (logo) { g.save(); arredondado(g, m, m, 52, 52, 12); g.clip(); g.drawImage(logo, m, m, 52, 52); g.restore(); tx = m + 66; }
   g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-  g.fillStyle = '#e9ebf2'; g.font = '800 26px Archivo, sans-serif';
-  g.fillText('Arca', tx, m + 24);
-  g.fillStyle = '#8a91a6'; g.font = '600 15px Archivo, sans-serif';
-  g.fillText('Noite de ' + diaBR(dia), tx, m + 46);
-
+  g.fillStyle = '#e9ebf2'; g.font = '800 26px Archivo, sans-serif'; g.fillText('Arca', tx, m + 24);
+  g.fillStyle = '#8a91a6'; g.font = '600 15px Archivo, sans-serif'; g.fillText('Noite de ' + diaBR(dia), tx, m + 46);
   g.textBaseline = 'middle';
-  function cel(x, y, w, txt, fonte, cor, alinhar, borda) {
-    if (borda !== false) { g.strokeStyle = '#2a3142'; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, w, rh); }
+  function cel(x, y, w, txt, fonte, cor, alinhar) {
+    g.strokeStyle = '#2a3142'; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, w, rh);
     if (txt === '' || txt === undefined || txt === null) return;
     g.font = fonte; g.fillStyle = cor;
     if (alinhar === 'l') { g.textAlign = 'left'; g.fillText(String(txt), x + 10, y + rh / 2 + 1); }
@@ -677,10 +1119,7 @@ function desenharImagem(tabelas, dia, logo) {
     cel(xs[0], y0, cw[0], t.nome, nomeF, '#e9ebf2', 'l');
     cel(xs[1], y0, cw[1], '', rot, '#8a91a6');
     cel(xs[2], y0, cw[2], 'Pts', rot, '#2dd4bf', 'l');
-    t.linhas.forEach(function (l, j) {
-      var y = y0 + rh * (j + 1);
-      for (var k = 0; k < 3; k++) cel(xs[k], y, cw[k], l[k], num, '#c4b5fd');
-    });
+    t.linhas.forEach(function (l, j) { var y = y0 + rh * (j + 1); for (var k = 0; k < 3; k++) cel(xs[k], y, cw[k], l[k], num, '#c4b5fd'); });
     var yt = y0 + rh * (t.linhas.length + 1);
     cel(xs[0], yt, cw[0], t.k, numF, '#e9ebf2'); cel(xs[1], yt, cw[1], t.d, numF, '#e9ebf2'); cel(xs[2], yt, cw[2], t.s, numF, '#e9ebf2');
     var yf = yt + rh;
@@ -688,18 +1127,10 @@ function desenharImagem(tabelas, dia, logo) {
   });
   return c;
 }
-
 function arredondado(g, x, y, w, h, r) {
   g.beginPath();
   g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
   g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
-}
-
-function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-    return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
-  });
 }
 </script>
 </body>
