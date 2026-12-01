@@ -30,7 +30,7 @@ REGIAO = "br"
 PLATAFORMA = "pc"
 MODO = "competitive"
 TAMANHO_PAGINA = 10             # a API limita em 10 por página
-MINIMO_DA_ARCA = 5              # só guarda partidas com os 5 da Arca juntos (use 2 para aceitar grupos menores)
+MINIMO_DA_ARCA = 4              # guarda partidas com 4 ou 5 da Arca (o app separa a Arca completa da incompleta)
 CONTA_FUNDO = ("JAMAL", "7109")  # conta usada para ir fundo no histórico (o Jamal está em toda partida do time)
 
 # Contas conhecidas só pelo nome (sem a tag), valendo para quem está no mesmo time
@@ -300,6 +300,8 @@ def resumir(partida):
         resultado = "V" if nosso.get("won") or ganhos > perdidos else "D"
 
     mvp = nome_de.get(_pid(meta.get("mvp")))
+    convidados = ["%s#%s" % (p.get("name"), p.get("tag")) for p in jogadores
+                  if p.get("team_id") == time_arca and p.get("puuid") not in nome_de]
     return {
         "v": VERSAO_RESUMO,
         "inicio": meta.get("started_at"),
@@ -311,6 +313,7 @@ def resumir(partida):
         "resultado": resultado,
         "mvp": mvp,
         "time": time_info,
+        "convidados": convidados,
         "jogadores": da_arca,
     }
 
@@ -434,9 +437,13 @@ def main():
                     datas[mid] = ini or ""
                 time.sleep(2)
             por_jogador.append(ids)
-        juntos = set.intersection(*por_jogador) if por_jogador and all(por_jogador) else set()
+        conta_ids = defaultdict(int)
+        for ids in por_jogador:
+            for mid in ids:
+                conta_ids[mid] += 1
+        juntos = {mid for mid, n in conta_ids.items() if n >= MINIMO_DA_ARCA}
         faltam = sorted((m for m in juntos if m not in partidas), key=lambda m: datas.get(m, ""), reverse=True)
-        print("Partidas com os %d juntos no histórico: %d (faltavam %d; buscando até %d)" % (len(JOGADORES), len(juntos), len(faltam), limite), flush=True)
+        print("Partidas com %d ou mais da Arca no histórico: %d (faltavam %d; buscando até %d)" % (MINIMO_DA_ARCA, len(juntos), len(faltam), limite), flush=True)
         for n, mid in enumerate(faltam[:limite], 1):
             try:
                 det = buscar_detalhe(mid, api_key)
