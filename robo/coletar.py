@@ -31,6 +31,7 @@ PLATAFORMA = "pc"
 MODO = "competitive"
 TAMANHO_PAGINA = 10             # a API limita em 10 por página
 MINIMO_DA_ARCA = 5              # só guarda partidas com os 5 da Arca juntos (use 2 para aceitar grupos menores)
+CONTA_FUNDO = ("Zonik44", "Zok44")  # conta usada para ir fundo no histórico
 JANELA_TRADE_MS = 5000          # morte vingada em até 5 s conta como trade
 VERSAO_RESUMO = 2               # sobe quando o formato do resumo muda (força recalcular)
 
@@ -366,6 +367,38 @@ def main():
 
     # --- histórico antigo: partidas em que as contas dos 5 aparecem juntas ---
     if os.environ.get("HISTORICO", "nao").strip().lower() in ("sim", "true", "1"):
+        # 1) Vai fundo no histórico da Riot por uma conta só: toda partida dos 5 juntos
+        #    aparece no histórico de qualquer um deles, com os dados de todos.
+        nome_f, tag_f = CONTA_FUNDO
+        max_pag = int(os.environ.get("PAGINAS_FUNDO", "40") or 40)
+        achadas = 0
+        print("Indo fundo no histórico de %s#%s (até %d páginas)..." % (nome_f, tag_f, max_pag), flush=True)
+        for pag in range(paginas, max_pag):
+            try:
+                lista = buscar(nome_f, tag_f, api_key, inicio=pag * TAMANHO_PAGINA)
+            except Exception as e:
+                print("  página %d: %s" % (pag + 1, e), flush=True)
+                break
+            if not lista:
+                print("  fim do histórico na página %d" % (pag + 1), flush=True)
+                break
+            for p in lista:
+                mid = (p.get("metadata") or {}).get("match_id")
+                if not mid or mid in partidas:
+                    continue
+                try:
+                    resumo = resumir(p)
+                except Exception:
+                    resumo = None
+                if resumo:
+                    partidas[mid] = resumo
+                    novas += 1
+                    achadas += 1
+            mais_antiga = min(((p.get("metadata") or {}).get("started_at") or "") for p in lista)
+            print("  página %d: %d partidas, mais antiga %s, %d novas dos 5 até agora" % (pag + 1, len(lista), mais_antiga[:10], achadas), flush=True)
+            time.sleep(2)
+
+        # 2) Também cruza o histórico guardado pela HenrikDev
         limite = int(os.environ.get("LIMITE_HISTORICO", "150") or 150)
         print("Buscando o histórico guardado de cada jogador...", flush=True)
         por_jogador = []
