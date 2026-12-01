@@ -1,5 +1,377 @@
 {
- "atualizado_em": null,
- "jogadores": ["João", "Dioninha", "Jamal", "Penhoto", "VYN1PK"],
- "partidas": {}
+ "atualizado_em": "2026-12-01T12:16:18Z",
+ "jogadores": [
+  "João",
+  "Dioninha",
+  "Jamal",
+  "Penhoto",
+  "VYN1PK"
+ ],
+ "partidas": {
+  "2bca1808-5c22-4594-950a-6cb3c4625173": {
+   "inicio": "2026-11-30T00:48:27.773Z",
+   "duracao_ms": 3730105,
+   "mapa": "Summit",
+   "rounds": 32,
+   "placar": [
+    15,
+    17
+   ],
+   "resultado": "D",
+   "jogadores": {
+    "VYN1PK": {
+     "conta": "VYN1PK#7361",
+     "agente": "Cypher",
+     "k": 16,
+     "d": 24,
+     "a": 11,
+     "score": 5289,
+     "hs": 16,
+     "tiros": 79,
+     "dano": 3930,
+     "acs": 165
+    },
+    "João": {
+     "conta": "lebr0nj4mesz#james",
+     "agente": "Jett",
+     "k": 25,
+     "d": 24,
+     "a": 13,
+     "score": 7154,
+     "hs": 16,
+     "tiros": 92,
+     "dano": 4935,
+     "acs": 224
+    },
+    "Penhoto": {
+     "conta": "Penhonho#1227",
+     "agente": "Miks",
+     "k": 11,
+     "d": 25,
+     "a": 15,
+     "score": 3441,
+     "hs": 9,
+     "tiros": 40,
+     "dano": 2110,
+     "acs": 108
+    },
+    "Jamal": {
+     "conta": "JAMAL#7109",
+     "agente": "Neon",
+     "k": 28,
+     "d": 23,
+     "a": 5,
+     "score": 7555,
+     "hs": 28,
+     "tiros": 79,
+     "dano": 4900,
+     "acs": 236
+    },
+    "Dioninha": {
+     "conta": "Zonik44#Zok44",
+     "agente": "Chamber",
+     "k": 32,
+     "d": 25,
+     "a": 5,
+     "score": 9709,
+     "hs": 20,
+     "tiros": 76,
+     "dano": 6356,
+     "acs": 303
+    }
+   }
+  },
+  "9beeef5b-2543-4b9f-9a6d-475892ef4873": {
+   "inicio": "2026-11-30T22:55:53.762Z",
+   "duracao_ms": 2349378,
+   "mapa": "Abyss",
+   "rounds": 22,
+   "placar": [
+    13,
+    9
+   ],
+   "resultado": "V",
+   "jogadores": {
+    "Dioninha": {
+     "conta": "Zonik44#Zok44",
+     "agente": "Chamber",
+     "k": 27,
+     "d": 14,
+     "a": 4,
+     "score": 7345,
+     "hs": 16,
+     "tiros": 64,
+     "dano": 4913,
+     "acs": 334
+    },
+    "VYN1PK": {
+     "conta": "VYN1PK#7361",
+     "agente": "Cypher",
+     "k": 16,
+     "d": 17,
+     "a": 4,
+     "score": 4508,
+     "hs": 6,
+     "tiros": 68,
+     "dano": 2686,
+     "acs": 205
+    },
+    "Jamal": {
+     "conta": "JAMAL#7109",
+     "agente": "Neon",
+     "k": 12,
+     "d": 21,
+     "a": 6,
+     "score": 3475,
+     "hs": 11,
+     "tiros": 51,
+     "dano": 2201,
+     "acs": 158
+    },
+    "João": {
+     "conta": "lebr0nj4mesz#james",
+     "agente": "Hush",
+     "k": 22,
+     "d": 16,
+     "a": 10,
+     "score": 6446,
+     "hs": 16,
+     "tiros": 81,
+     "dano": 4602,
+     "acs": 293
+    },
+    "Penhoto": {
+     "conta": "Penhonho#1227",
+     "agente": "Miks",
+     "k": 17,
+     "d": 16,
+     "a": 6,
+     "score": 4237,
+     "hs": 12,
+     "tiros": 41,
+     "dano": 2498,
+     "acs": 193
+    }
+   }
+  },
+  "5aa2af57-ab6e-4739-8a01-f072a668c15a": {
+   "inicio": "2026-11-30T23:37:28.367Z",
+   "duracao_ms": 1157955,
+   "mapa": "Lotus",
+   "rounds": 13,
+   "placar": [
+    4,
+    9
+   ],
+   "resultado": "D",
+   "jogadores": {
+    "João": {
+     "conta": "lebr0nj4mesz#james",
+     "agente": "Raze",
+     "k": 12,
+     "d": 10,
+     "a": 2,
+     "score": 3429,
+     "hs": 8,
+     "tiros": 37,
+     "dano": 1968,
+     "acs": 264
+    },
+    "Dioninha": {
+     "conta": "Zonik44#Zok44",
+     "agente": "Chamber",
+     "k": 11,
+     "d": 12,
+     "a": 1,
+     "score": 3425,
+     "hs": 7,
+     "tiros": 22,
+     "dano": 2198,
+     "acs": 263
+    },
+    "Jamal": {
+     "conta": "JAMAL#7109",
+     "agente": "Fade",
+     "k": 6,
+     "d": 10,
+     "a": 7,
+     "score": 2251,
+     "hs": 4,
+     "tiros": 30,
+     "dano": 1603,
+     "acs": 173
+    },
+    "Penhoto": {
+     "conta": "Penhonho#1227",
+     "agente": "Miks",
+     "k": 3,
+     "d": 11,
+     "a": 1,
+     "score": 633,
+     "hs": 0,
+     "tiros": 8,
+     "dano": 418,
+     "acs": 49
+    },
+    "VYN1PK": {
+     "conta": "VYN1PK#7361",
+     "agente": "Cypher",
+     "k": 1,
+     "d": 13,
+     "a": 3,
+     "score": 692,
+     "hs": 2,
+     "tiros": 16,
+     "dano": 562,
+     "acs": 53
+    }
+   }
+  },
+  "5cb31182-6a02-4dc2-b735-c8ee78f57ab6": {
+   "inicio": "2026-12-01T00:01:50.296Z",
+   "duracao_ms": 2467696,
+   "mapa": "Haven",
+   "rounds": 23,
+   "placar": [
+    13,
+    10
+   ],
+   "resultado": "V",
+   "jogadores": {
+    "Penhoto": {
+     "conta": "Penhonho#1227",
+     "agente": "Miks",
+     "k": 15,
+     "d": 20,
+     "a": 19,
+     "score": 4656,
+     "hs": 10,
+     "tiros": 55,
+     "dano": 3036,
+     "acs": 202
+    },
+    "Dioninha": {
+     "conta": "Zonik44#Zok44",
+     "agente": "Chamber",
+     "k": 23,
+     "d": 14,
+     "a": 3,
+     "score": 6302,
+     "hs": 14,
+     "tiros": 40,
+     "dano": 4393,
+     "acs": 274
+    },
+    "Jamal": {
+     "conta": "JAMAL#7109",
+     "agente": "Neon",
+     "k": 17,
+     "d": 18,
+     "a": 6,
+     "score": 4832,
+     "hs": 9,
+     "tiros": 63,
+     "dano": 2938,
+     "acs": 210
+    },
+    "João": {
+     "conta": "lebr0nj4mesz#james",
+     "agente": "Fade",
+     "k": 22,
+     "d": 17,
+     "a": 11,
+     "score": 6009,
+     "hs": 19,
+     "tiros": 55,
+     "dano": 3808,
+     "acs": 261
+    },
+    "VYN1PK": {
+     "conta": "VYN1PK#7361",
+     "agente": "Cypher",
+     "k": 12,
+     "d": 18,
+     "a": 5,
+     "score": 3302,
+     "hs": 7,
+     "tiros": 53,
+     "dano": 2400,
+     "acs": 144
+    }
+   }
+  },
+  "e0377717-ed96-4dd5-8863-b27f6173c585": {
+   "inicio": "2026-12-01T00:45:31.879Z",
+   "duracao_ms": 2386230,
+   "mapa": "Lotus",
+   "rounds": 23,
+   "placar": [
+    10,
+    13
+   ],
+   "resultado": "D",
+   "jogadores": {
+    "João": {
+     "conta": "lebr0nj4mesz#james",
+     "agente": "Fade",
+     "k": 21,
+     "d": 16,
+     "a": 7,
+     "score": 5666,
+     "hs": 14,
+     "tiros": 61,
+     "dano": 3285,
+     "acs": 246
+    },
+    "Penhoto": {
+     "conta": "Penhonho#1227",
+     "agente": "Miks",
+     "k": 19,
+     "d": 15,
+     "a": 14,
+     "score": 6073,
+     "hs": 18,
+     "tiros": 58,
+     "dano": 3956,
+     "acs": 264
+    },
+    "VYN1PK": {
+     "conta": "VYN1PK#7361",
+     "agente": "Cypher",
+     "k": 10,
+     "d": 19,
+     "a": 7,
+     "score": 2664,
+     "hs": 7,
+     "tiros": 37,
+     "dano": 1803,
+     "acs": 116
+    },
+    "Dioninha": {
+     "conta": "Zonik44#Zok44",
+     "agente": "Chamber",
+     "k": 24,
+     "d": 15,
+     "a": 6,
+     "score": 6976,
+     "hs": 21,
+     "tiros": 45,
+     "dano": 4659,
+     "acs": 303
+    },
+    "Jamal": {
+     "conta": "JAMAL#7109",
+     "agente": "Neon",
+     "k": 13,
+     "d": 19,
+     "a": 3,
+     "score": 3433,
+     "hs": 7,
+     "tiros": 45,
+     "dano": 2114,
+     "acs": 149
+    }
+   }
+  }
+ }
 }
