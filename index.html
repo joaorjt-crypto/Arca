@@ -212,8 +212,53 @@ body.recolhido #main{margin-left:64px}
 .ta-l{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--border)}
 .ta-pos{font-weight:800;color:var(--muted)}
 .ta-ag{font-weight:700}
-.ta-s{font-size:12px;color:var(--muted)}
+.ta-s{display:flex;gap:4px;white-space:nowrap}
+.ta-c{font:600 11.5px 'JetBrains Mono',monospace;border-radius:999px;padding:2px 7px;background:var(--card2);color:var(--muted)}
+.ta-c.bom{color:var(--vit)} .ta-c.ruim{color:var(--der)} .ta-c.nota{color:var(--area)}
 .barras.largas .barra-l{grid-template-columns:84px 1fr 86px}
+.painel.graf h3{margin-bottom:6px}
+.graf .rot-bar{fill:var(--text);font:700 12px 'JetBrains Mono',monospace}
+.graf .meio50{stroke-dasharray:4 5}
+.graf-duplo{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:20px}
+.resumo-time{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:stretch}
+.resumo-time .tiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;align-content:stretch}
+.resumo-time .tile{display:flex;flex-direction:column;justify-content:center;padding:18px 20px;border-radius:20px;position:relative;overflow:hidden}
+.resumo-time .tile::after{content:'';position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(var(--area-rgb),.18),transparent 70%)}
+.resumo-time .tile .l{font-size:13px}
+.resumo-time .tile .v{font-size:34px;margin:4px 0 2px}
+.resumo-time .tile .s{font-size:12.5px}
+.rt-rosca{display:flex;align-items:center;gap:18px;padding:16px 20px}
+.rosca-c{fill:var(--text);font:800 28px 'Archivo',sans-serif}
+.rosca-s{fill:var(--muted);font:600 12px 'Archivo',sans-serif}
+.rt-leg{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
+.rt-leg i,.ml2 > i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle;flex:none}
+.rt-leg b{color:var(--text);font-size:16px}
+.mapas-box{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.mapas-lista2{display:flex;flex-direction:column;gap:6px}
+.ml2{display:flex;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid var(--border)}
+.ml2:last-child{border-bottom:0}
+.ml2-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ml2-txt b{font-size:14px}
+.ml2-txt span{font-size:12px;color:var(--muted)}
+.anel-t{fill:var(--text);font:700 11px 'JetBrains Mono',monospace}
+.ag-lista{display:flex;flex-direction:column;gap:10px}
+.ag-l{display:grid;grid-template-columns:22px 1fr 54px;gap:10px;align-items:center}
+.ag-pos{font:800 14px 'Archivo',sans-serif;color:var(--muted);text-align:center}
+.ag-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.ag-top span{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px}
+.ag-trilho{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+.ag-trilho i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#2dd4bf)}
+.ag-vit{font:700 12px 'JetBrains Mono',monospace;text-align:center;border-radius:999px;padding:3px 0;border:1px solid currentColor}
+.ag-vit.bom{color:var(--vit)} .ag-vit.ruim{color:var(--der)}
+@media (max-width:1100px){ .graf-duplo{grid-template-columns:1fr} }
+@media (max-width:900px){
+  .resumo-time{grid-template-columns:1fr}
+  .resumo-time .tiles{grid-template-columns:1fr 1fr}
+  .resumo-time .tile .v{font-size:26px}
+  .rt-rosca{justify-content:center}
+  .mapas-box{grid-template-columns:1fr;justify-items:center}
+  .mapas-lista2{width:100%}
+}
 .jog-nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1100px){
   .hero{grid-template-columns:1fr auto}
@@ -1279,42 +1324,56 @@ function renderPartidas() {
   ps.forEach(function (p) { if (p.resultado === 'V') v++; else if (p.resultado === 'D') d++; if (p.placar) { rg += p.placar[0]; rp += p.placar[1]; } });
   var seq = sequencia();
 
-  var h = seletorPeriodo() + '<div class="tiles">' + [
+  var e = ps.length - v - d;
+  var h = seletorPeriodo() + '<div class="resumo-time"><div class="painel rt-rosca">' +
+    rosca([{rot: 'Vitórias', v: v, cor: '#22c55e'}, {rot: 'Derrotas', v: d, cor: '#ef4444'}, {rot: 'Empates', v: e, cor: '#9aa1b2'}], 150, 16, pct(v, ps.length), 'vitórias') +
+    '<div class="rt-leg"><div><i style="background:#22c55e"></i><b>' + v + '</b> vitórias</div><div><i style="background:#ef4444"></i><b>' + d + '</b> derrotas</div>' +
+    (e ? '<div><i style="background:#9aa1b2"></i><b>' + e + '</b> ' + (e === 1 ? 'empate' : 'empates') + '</div>' : '') + '</div></div>' +
+    '<div class="tiles">' + [
     ['Partidas', String(ps.length), v + ' vitórias e ' + d + ' derrotas'],
-    ['Vitórias', pct(v, ps.length), 'aproveitamento no período', true],
     ['Rounds ganhos', pct(rg, rg + rp), rg + ' de ' + (rg + rp) + ' rounds'],
-    ['Sequência atual', seq.txt, seq.sub]
+    ['Sequência atual', seq.txt, seq.sub],
+    ['Melhor noite', (function () { var b = null; var pn = {}; ps.forEach(function (p) { var x = pn[p.noite] || (pn[p.noite] = {v: 0, n: 0}); x.n++; if (p.resultado === 'V') x.v++; }); Object.keys(pn).forEach(function (k) { if (!b || pn[k].v > pn[b].v) b = k; }); return b ? diaCurto(b) : '–'; })(), 'mais vitórias numa noite']
   ].map(function (x) {
     return '<div class="tile' + (x[3] ? ' forte' : '') + '"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="s">' + esc(x[2]) + '</div></div>';
-  }).join('') + '</div>';
+  }).join('') + '</div></div>';
 
   // vitórias e derrotas por noite
   var porNoite = {}, noites = [];
   ps.forEach(function (p) { if (!porNoite[p.noite]) { porNoite[p.noite] = {v: 0, d: 0, e: 0}; noites.push(p.noite); } var x = porNoite[p.noite]; if (p.resultado === 'V') x.v++; else if (p.resultado === 'D') x.d++; else x.e++; });
   var temEmpate = noites.some(function (n) { return porNoite[n].e; });
-  h += '<div class="sec-tit">Vitórias e derrotas por noite<span>' + noites.length + (noites.length === 1 ? ' noite' : ' noites') + '</span></div>' +
-    '<div class="painel graf">' + grafBarrasNoites(noites.map(function (n) { return {rot: diaCurto(n), v: porNoite[n].v, d: porNoite[n].d, e: porNoite[n].e}; })) +
-    '<div class="leg-graf"><span><i style="background:var(--vit)"></i>Vitórias</span><span><i style="background:var(--der)"></i>Derrotas</span>' +
-    (temEmpate ? '<span><i style="background:var(--emp)"></i>Empates</span>' : '') + '</div></div>';
+  var accV = 0, accN = 0;
+  var serieAcc = noites.map(function (n) { accV += porNoite[n].v; accN += porNoite[n].v + porNoite[n].d + porNoite[n].e; return {rot: diaCurto(n), y: accN ? accV / accN : 0}; });
+  h += '<div class="graf-duplo"><div class="painel graf"><h3>Vitórias e derrotas por noite</h3>' +
+    grafDivergente(noites.map(function (n) { return {rot: diaCurto(n), v: porNoite[n].v, d: porNoite[n].d, e: porNoite[n].e}; })) +
+    '<div class="leg-graf"><span><i style="background:#22c55e"></i>Vitórias (para cima)</span><span><i style="background:#ef4444"></i>Derrotas (para baixo)</span>' +
+    (temEmpate ? '<span><i style="background:var(--emp)"></i>Empates</span>' : '') + '</div></div>' +
+    '<div class="painel graf"><h3>Aproveitamento acumulado</h3>' + grafArea(serieAcc) +
+    '<div class="leg-graf"><span>Porcentagem de vitórias somando todas as noites até cada data. A linha tracejada marca 50%.</span></div></div></div>';
 
   // mapas
   var mapas = {};
   ps.forEach(function (p) { var m = mapas[p.mapa || '?'] || (mapas[p.mapa || '?'] = {nome: p.mapa || '?', n: 0, v: 0, d: 0}); m.n++; if (p.resultado === 'V') m.v++; else if (p.resultado === 'D') m.d++; });
   var lm = Object.keys(mapas).map(function (k) { return mapas[k]; }).sort(function (a, b) { return b.n - a.n; });
-  h += '<div class="duas" style="margin-top:16px"><div class="painel"><h3>Mapas do time</h3><div class="mapas-lista">' + lm.map(function (m) {
-    var w = Math.round(100 * m.n / ps.length);
-    return '<div class="mapa-l"><div class="ml-top"><b>' + esc(m.nome) + '</b><span>' + w + '% das partidas</span></div>' +
-      '<div class="ml-barra"><i class="vv" style="width:' + (100 * m.v / m.n) + '%"></i><i class="dd" style="width:' + (100 * m.d / m.n) + '%"></i></div>' +
-      '<div class="ml-pe"><span>' + m.n + (m.n === 1 ? ' partida' : ' partidas') + '</span><span>' + m.v + 'V ' + m.d + 'D · <b>' + pct(m.v, m.n) + '</b> de vitórias</span></div></div>';
-  }).join('') + '</div></div>';
+  var segsM = lm.slice(0, 7).map(function (m, i) { return {rot: m.nome, v: m.n, cor: PALETA[i % PALETA.length]}; });
+  var outros = lm.slice(7).reduce(function (s, m) { return s + m.n; }, 0);
+  if (outros) segsM.push({rot: 'Outros', v: outros, cor: '#6b7280'});
+  h += '<div class="duas" style="margin-top:16px"><div class="painel"><h3>Mapas do time</h3><div class="mapas-box">' +
+    '<div class="mb-rosca">' + rosca(segsM, 170, 26, String(lm.length), lm.length === 1 ? 'mapa' : 'mapas') + '</div>' +
+    '<div class="mapas-lista2">' + lm.map(function (m, i) {
+      var cor = i < 7 ? PALETA[i % PALETA.length] : '#6b7280';
+      return '<div class="ml2"><i style="background:' + cor + '"></i><div class="ml2-txt"><b>' + esc(m.nome) + '</b><span>' + pct(m.n, ps.length) + ' das partidas · ' + m.v + 'V ' + m.d + 'D</span></div>' + anel(m.v / m.n, 38) + '</div>';
+    }).join('') + '</div></div><div class="desc" style="font-size:11.5px;color:var(--muted);margin-top:10px">O anel mostra a porcentagem de vitórias em cada mapa: verde a partir de 50%, vermelho abaixo.</div></div>';
 
   // agentes mais usados pelo time
   var agT = {};
   ps.forEach(function (p) { Object.keys(p.jogadores || {}).forEach(function (n) { var ag = p.jogadores[n].agente; if (!ag) return; var x = agT[ag] || (agT[ag] = {nome: ag, n: 0, v: 0}); x.n++; if (p.resultado === 'V') x.v++; }); });
   var la = Object.keys(agT).map(function (k) { return agT[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
   var maxA = la.length ? la[0].n : 1;
-  h += '<div class="painel"><h3>Agentes mais usados pelo time</h3><div class="barras largas">' + la.map(function (x, i) {
-    return '<div class="barra-l' + (i === 0 ? ' top' : '') + '"><span class="n">' + esc(x.nome) + '</span><span class="trilho"><i style="width:' + Math.round(100 * x.n / maxA) + '%"></i></span><span class="v">' + x.n + 'x · ' + pct(x.v, x.n) + '</span></div>';
+  h += '<div class="painel"><h3>Agentes mais usados pelo time</h3><div class="ag-lista">' + la.map(function (x, i) {
+    return '<div class="ag-l"><span class="ag-pos">' + (i + 1) + '</span><div class="ag-meio"><div class="ag-top"><b>' + esc(x.nome) + '</b><span>' + x.n + 'x</span></div>' +
+      '<div class="ag-trilho"><i style="width:' + Math.round(100 * x.n / maxA) + '%"></i></div></div>' +
+      '<span class="ag-vit ' + (x.v / x.n >= 0.5 ? 'bom' : 'ruim') + '">' + pct(x.v, x.n) + '</span></div>';
   }).join('') + '</div><div class="desc" style="font-size:11.5px;color:var(--muted);margin-top:10px">Vezes que o agente foi escolhido por alguém da Arca e o aproveitamento nessas partidas.</div></div></div>';
 
   // top agentes de cada jogador
@@ -1324,7 +1383,7 @@ function renderPartidas() {
     return '<div class="painel ta"><div class="ta-top"><span class="avatar">' + esc(a.nome.charAt(0)) + '</span><b>' + esc(a.nome) + '</b><span class="ta-n">' + a.jogos + ' partidas</span></div>' +
       lista.map(function (g, i) {
         return '<div class="ta-l"><span class="ta-pos">' + (i + 1) + '</span><span class="ta-ag">' + esc(g.nome) + '</span>' +
-          '<span class="ta-s mono">' + g.jogos + 'x · ' + pct(g.v, g.jogos) + ' · nota ' + dec2(g.nota) + '</span></div>';
+          '<span class="ta-s"><span class="ta-c">' + g.jogos + 'x</span><span class="ta-c ' + (g.v / g.jogos >= 0.5 ? 'bom' : 'ruim') + '">' + pct(g.v, g.jogos) + '</span><span class="ta-c nota">' + dec2(g.nota) + '</span></span></div>';
       }).join('') + '</div>';
   }).join('') + '</div>';
 
@@ -1351,6 +1410,108 @@ function renderPartidas() {
   if (resto > 0) h += '<button class="mais" onclick="mostrarMais()">Mostrar mais (' + resto + (resto === 1 ? ' noite' : ' noites') + ')</button>';
   document.getElementById('conteudo').innerHTML = h +
     '<p class="legenda">Em cada jogador: abates, mortes e assistências, os pontos (ACS) e a nota da partida. A estrela marca o MVP da partida.</p>';
+}
+
+var PALETA = ['#8b5cf6', '#2dd4bf', '#f472b6', '#60a5fa', '#a3e635', '#c084fc', '#22d3ee', '#fb7185'];
+
+/* Rosca (donut): segs = [{rot, v, cor}] */
+function rosca(segs, tam, esp, centro, sub) {
+  var r = (tam - esp) / 2, c = 2 * Math.PI * r, tot = 0;
+  segs.forEach(function (s) { tot += s.v; });
+  var g = '<svg class="rosca" viewBox="0 0 ' + tam + ' ' + tam + '" width="' + tam + '" height="' + tam + '" role="img">' +
+    '<circle cx="' + tam / 2 + '" cy="' + tam / 2 + '" r="' + r + '" fill="none" stroke="var(--card2)" stroke-width="' + esp + '"/>';
+  var acum = 0, folga = segs.length > 1 ? 3 : 0;
+  segs.forEach(function (s) {
+    if (!s.v) return;
+    var comp = c * s.v / tot;
+    g += '<circle cx="' + tam / 2 + '" cy="' + tam / 2 + '" r="' + r + '" fill="none" stroke="' + s.cor + '" stroke-width="' + esp + '" stroke-linecap="butt"' +
+      ' stroke-dasharray="' + Math.max(0.1, comp - folga) + ' ' + (c - Math.max(0.1, comp - folga)) + '" stroke-dashoffset="' + (-acum) + '" transform="rotate(-90 ' + tam / 2 + ' ' + tam / 2 + ')"><title>' + esc(s.rot) + ': ' + s.v + '</title></circle>';
+    acum += comp;
+  });
+  if (centro !== undefined) g += '<text x="50%" y="' + (sub ? '47%' : '53%') + '" text-anchor="middle" class="rosca-c">' + centro + '</text>';
+  if (sub) g += '<text x="50%" y="63%" text-anchor="middle" class="rosca-s">' + sub + '</text>';
+  return g + '</svg>';
+}
+
+/* Anel de porcentagem pequeno */
+function anel(frac, tam) {
+  var esp = 4, r = (tam - esp) / 2, c = 2 * Math.PI * r, f = isFinite(frac) ? Math.max(0, Math.min(1, frac)) : 0;
+  var cor = f >= 0.5 ? 'var(--vit)' : 'var(--der)';
+  return '<svg class="anel" viewBox="0 0 ' + tam + ' ' + tam + '" width="' + tam + '" height="' + tam + '">' +
+    '<circle cx="' + tam / 2 + '" cy="' + tam / 2 + '" r="' + r + '" fill="none" stroke="var(--card2)" stroke-width="' + esp + '"/>' +
+    '<circle cx="' + tam / 2 + '" cy="' + tam / 2 + '" r="' + r + '" fill="none" stroke="' + cor + '" stroke-width="' + esp + '" stroke-linecap="round"' +
+    (f > 0 ? ' stroke-dasharray="' + (c * f) + ' ' + c + '"' : ' stroke-opacity="0"') + ' transform="rotate(-90 ' + tam / 2 + ' ' + tam / 2 + ')"/>' +
+    '<text x="50%" y="55%" text-anchor="middle" class="anel-t">' + Math.round(f * 100) + '</text></svg>';
+}
+
+/* Barras divergentes: vitórias para cima, derrotas para baixo */
+function largColuna(fracao) {
+  var cw = document.getElementById('conteudo').clientWidth || 640;
+  var w = cw > 1100 ? (cw - 16) * fracao : cw;
+  return Math.max(300, Math.min(1600, w - 34));
+}
+function grafDivergente(serie) {
+  var W = largColuna(1.4 / 2.4), H = W < 500 ? 230 : 270, ml = 10, mr = 10, mt = 22, mb = 34;
+  var max = 1;
+  serie.forEach(function (s) { max = Math.max(max, s.v, s.d + (s.e || 0)); });
+  var meio = mt + (H - mt - mb) / 2, esc1 = (H - mt - mb) / 2 / max;
+  var n = serie.length, slot = (W - ml - mr) / n, bw = Math.max(10, Math.min(46, slot * 0.5));
+  var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Vitórias e derrotas por noite"><defs>' +
+    '<linearGradient id="gV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/></linearGradient>' +
+    '<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>' +
+    '<line class="eixo" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + meio + '" y2="' + meio + '"/>';
+  var passo = Math.ceil(n / Math.max(1, Math.floor((W - ml) / 56)));
+  serie.forEach(function (s, i) {
+    var cx = ml + slot * i + slot / 2, x0 = cx - bw / 2, rr = Math.min(8, bw / 2);
+    if (s.v) {
+      var hv = s.v * esc1;
+      g += '<path d="M' + x0 + ',' + meio + ' V' + (meio - hv + rr) + ' Q' + x0 + ',' + (meio - hv) + ' ' + (x0 + rr) + ',' + (meio - hv) + ' H' + (x0 + bw - rr) + ' Q' + (x0 + bw) + ',' + (meio - hv) + ' ' + (x0 + bw) + ',' + (meio - hv + rr) + ' V' + meio + ' Z" fill="url(#gV)"><title>' + s.rot + ': ' + s.v + ' vitórias</title></path>' +
+        '<text class="rot-bar" x="' + cx + '" y="' + (meio - hv - 6) + '" text-anchor="middle">' + s.v + '</text>';
+    }
+    var dd = s.d + (s.e || 0);
+    if (dd) {
+      var hd = dd * esc1;
+      g += '<path d="M' + x0 + ',' + meio + ' V' + (meio + hd - rr) + ' Q' + x0 + ',' + (meio + hd) + ' ' + (x0 + rr) + ',' + (meio + hd) + ' H' + (x0 + bw - rr) + ' Q' + (x0 + bw) + ',' + (meio + hd) + ' ' + (x0 + bw) + ',' + (meio + hd - rr) + ' V' + meio + ' Z" fill="' + (s.d ? 'url(#gD)' : 'var(--emp)') + '"><title>' + s.rot + ': ' + s.d + ' derrotas' + (s.e ? ', ' + s.e + ' empate' : '') + '</title></path>' +
+        '<text class="rot-bar" x="' + cx + '" y="' + (meio + hd + 14) + '" text-anchor="middle">' + dd + '</text>';
+    }
+    if (i % passo === 0 || i === n - 1) g += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + s.rot + '</text>';
+  });
+  return g + '</svg>';
+}
+
+/* Área suave do aproveitamento acumulado */
+function grafArea(serie) {
+  var W = largColuna(1 / 2.4), H = W < 500 ? 230 : 270, ml = 36, mr = 14, mt = 14, mb = 26;
+  var n = serie.length;
+  function x(i) { return ml + (n === 1 ? (W - ml - mr) / 2 : i * (W - ml - mr) / (n - 1)); }
+  function y(v) { return mt + (1 - v) * (H - mt - mb); }
+  var pts = serie.map(function (s, i) { return [x(i), y(s.y)]; });
+  function curva(p) {
+    if (p.length < 2) return 'M' + p[0][0] + ',' + p[0][1];
+    var d = 'M' + p[0][0] + ',' + p[0][1];
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ' C' + c1x + ',' + c1y + ' ' + c2x + ',' + c2y + ' ' + p2[0] + ',' + p2[1];
+    }
+    return d;
+  }
+  var linha = curva(pts);
+  var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Aproveitamento acumulado"><defs>' +
+    '<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="gL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>';
+  [0, 0.5, 1].forEach(function (v) {
+    g += '<line class="eixo' + (v === 0.5 ? ' meio50' : '') + '" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + Math.round(v * 100) + '%</text>';
+  });
+  g += '<path d="' + linha + ' L' + pts[pts.length - 1][0] + ',' + y(0) + ' L' + pts[0][0] + ',' + y(0) + ' Z" fill="url(#gA)"/>' +
+    '<path d="' + linha + '" fill="none" stroke="url(#gL)" stroke-width="3" stroke-linecap="round"/>';
+  var ult = pts[pts.length - 1];
+  g += '<circle cx="' + ult[0] + '" cy="' + ult[1] + '" r="5" fill="#2dd4bf" stroke="var(--card)" stroke-width="2"/>' +
+    '<text class="rot-bar" x="' + (ult[0] - 8) + '" y="' + (ult[1] - 10) + '" text-anchor="end">' + Math.round(serie[n - 1].y * 100) + '%</text>';
+  var passo = Math.ceil(n / Math.max(1, Math.floor((W - ml) / 56)));
+  serie.forEach(function (s, i) { if (i % passo === 0 || i === n - 1) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + s.rot + '</text>'; });
+  return g + '</svg>';
 }
 
 function grafBarrasNoites(serie) {
