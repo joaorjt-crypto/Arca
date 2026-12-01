@@ -245,6 +245,7 @@ body.recolhido #main{margin-left:64px}
 .tile .s{font-size:11.5px;color:var(--muted)}
 .tile.forte .v{color:var(--area)}
 .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.painel + .duas{margin-top:16px}
 .painel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
 .painel h3{margin:0 0 10px;font-size:15px;font-weight:800}
 .mini{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -593,7 +594,7 @@ function render() {
     titulo('Arca', 'Nenhuma partida coletada ainda');
     document.getElementById('conteudo').innerHTML =
       '<div class="vazio"><h3>Nenhuma partida do time ainda</h3>' +
-      '<p>O robô busca as partidas competitivas a cada hora e guarda as que tiverem pelo menos dois jogadores da Arca.</p>' +
+      '<p>O robô busca as partidas competitivas a cada hora e guarda só as que tiveram os cinco da Arca juntos.</p>' +
       '<p>Para rodar agora: no GitHub, abra Actions, escolha "Coletar partidas" e clique em Run workflow.</p></div>';
     return;
   }
@@ -958,8 +959,26 @@ function renderAnalises() {
     }).join('') + '</tbody></table></div>';
 
   h += '<div class="duas">';
-  // com e sem cada jogador
   var nomes = agregar(ps).map(function (a) { return a.nome; });
+  var tam = {};
+  ps.forEach(function (p) { var n = Object.keys(p.jogadores || {}).length; var o = tam[n] || (tam[n] = {n: 0, v: 0}); o.n++; if (p.resultado === 'V') o.v++; });
+  var grupoVaria = Object.keys(tam).length > 1;
+
+  // composições de agentes do time
+  var comps = {};
+  ps.forEach(function (p) {
+    var ags = Object.keys(p.jogadores || {}).map(function (n) { return p.jogadores[n].agente || '?'; }).sort();
+    var k = ags.join(', ');
+    var c = comps[k] || (comps[k] = {nome: k, n: 0, v: 0});
+    c.n++; if (p.resultado === 'V') c.v++;
+  });
+  var lc = Object.keys(comps).map(function (k) { return comps[k]; }).sort(function (a, b) { return b.n - a.n || b.v - a.v; });
+  h += '<div class="painel"><h3>Composições do time</h3><table class="mini"><thead><tr><th>Agentes</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody>' +
+    lc.slice(0, 8).map(function (c) { return '<tr><td style="font-weight:600">' + esc(c.nome) + '</td><td>' + c.n + '</td><td class="forte">' + pct(c.v, c.n) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>';
+
+  if (grupoVaria) {
+  // com e sem cada jogador
   h += '<div class="painel"><h3>Com e sem cada jogador</h3><table class="mini"><thead><tr><th>Jogador</th><th>Vitórias com</th><th>Jogos</th><th>Sem</th><th>Jogos</th></tr></thead><tbody>' +
     nomes.map(function (n) {
       var com = ps.filter(function (p) { return p.jogadores[n]; }), sem = ps.filter(function (p) { return !p.jogadores[n]; });
@@ -978,21 +997,22 @@ function renderAnalises() {
     duplas.slice(0, 10).map(function (d) { return '<tr><td>' + esc(d.a) + ' e ' + esc(d.b) + '</td><td>' + d.n + '</td><td class="forte">' + pct(d.v, d.n) + '</td></tr>'; }).join('') +
     '</tbody></table>' : '<p class="vazio-p">Aparece quando uma dupla tiver jogado junta pelo menos 2 vezes.</p>') + '</div>';
 
+  }
+
   // ordem da partida na noite (cansaço)
   var ordem = {};
   DIAS.forEach(function (d) {
     var pd = ps.filter(function (p) { return p.noite === d; });
     pd.forEach(function (p, k) { var c = Math.min(k + 1, 4); var o = ordem[c] || (ordem[c] = {n: 0, v: 0}); o.n++; if (p.resultado === 'V') o.v++; });
   });
+
   h += '<div class="painel"><h3>Ordem da partida na noite</h3><table class="mini"><thead><tr><th>Partida</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody>' +
     [1, 2, 3, 4].filter(function (c) { return ordem[c]; }).map(function (c) {
       return '<tr><td>' + (c < 4 ? c + 'ª da noite' : '4ª em diante') + '</td><td>' + ordem[c].n + '</td><td class="forte">' + pct(ordem[c].v, ordem[c].n) + '</td></tr>';
     }).join('') + '</tbody></table></div>';
 
-  // tamanho do grupo
-  var tam = {};
-  ps.forEach(function (p) { var n = Object.keys(p.jogadores || {}).length; var o = tam[n] || (tam[n] = {n: 0, v: 0}); o.n++; if (p.resultado === 'V') o.v++; });
-  h += '<div class="painel"><h3>Quantos da Arca na partida</h3><table class="mini"><thead><tr><th>Jogadores</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody>' +
+  // tamanho do grupo (só faz sentido se o robô aceitar grupos menores)
+  if (grupoVaria) h += '<div class="painel"><h3>Quantos da Arca na partida</h3><table class="mini"><thead><tr><th>Jogadores</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody>' +
     Object.keys(tam).sort().map(function (n) { return '<tr><td>' + n + ' da Arca</td><td>' + tam[n].n + '</td><td class="forte">' + pct(tam[n].v, tam[n].n) + '</td></tr>'; }).join('') +
     '</tbody></table></div>';
   h += '</div>';
