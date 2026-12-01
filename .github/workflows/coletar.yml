@@ -40,8 +40,15 @@ jobs:
           git add data/partidas.json
           if git diff --cached --quiet; then
             echo "Nada novo."
-          else
-            git commit -m "Partidas atualizadas"
-            git pull --rebase --autostash
-            git push
+            exit 0
           fi
+          git commit -m "Partidas atualizadas"
+          # Se alguém mexeu no repositório enquanto o robô rodava, junta as mudanças.
+          # Em conflito no partidas.json vale a versão do robô (ele já parte do arquivo anterior).
+          for tentativa in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Não foi possível salvar depois de 3 tentativas."
+          exit 1
