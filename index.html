@@ -150,6 +150,87 @@ body.recolhido #main{margin-left:64px}
 .erro{border-color:var(--der)}
 .erro h3{color:var(--der)}
 
+/* ---------- v3: tela Noite enfeitada e Dados do time ---------- */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:22px;align-items:center;
+  border:1px solid var(--border);border-radius:24px;padding:22px 24px;margin-bottom:20px;
+  background:radial-gradient(600px 260px at 0% 0%,rgba(var(--area-rgb),.28),transparent 70%),radial-gradient(420px 220px at 100% 100%,rgba(45,212,191,.12),transparent 70%),var(--card)}
+.hero-marca{position:absolute;right:-40px;top:-60px;width:300px;opacity:.06;pointer-events:none;border-radius:40px}
+.hero-esq{display:flex;align-items:center;gap:16px;position:relative}
+.hero-logo{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px rgba(var(--area-rgb),.35);flex:none}
+.hero-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pts)}
+.hero h2{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.01em}
+.hero-data{color:var(--muted)}
+.hero-placar{position:relative;text-align:center;padding:0 10px}
+.hp-num{font:800 46px 'Archivo',sans-serif;line-height:1;letter-spacing:-.02em}
+.hp-v{color:var(--vit)} .hp-d{color:var(--der)} .hp-x{color:var(--muted);margin:0 8px;font-weight:600}
+.hp-rot{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.hp-mapas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.hp-m{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:3px 9px;background:var(--card2)}
+.hp-m i{width:7px;height:7px;border-radius:50%;background:var(--emp)}
+.hp-m.V i{background:var(--vit)} .hp-m.D i{background:var(--der)}
+.hero .acoes{position:relative;min-width:0}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+.pcard{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 14px 12px 18px;overflow:hidden}
+.pcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--emp)}
+.pcard.V::before{background:var(--vit)} .pcard.D::before{background:var(--der)}
+.pc-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);gap:6px}
+.pc-mapa{font:800 19px 'Archivo',sans-serif;margin-top:4px}
+.pc-placar{font-size:18px;font-weight:700}
+.pc-placar small{color:var(--muted);font-weight:400;font-size:13px}
+.destaques-noite{display:grid;grid-template-columns:minmax(280px,1.2fr) 2fr;gap:12px;margin-bottom:8px;align-items:stretch}
+.destaques-noite .momentos{margin-bottom:0;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.mvp{border-radius:20px;padding:16px 18px;border:1px solid rgba(var(--area-rgb),.55);
+  background:linear-gradient(135deg,rgba(var(--area-rgb),.30),rgba(45,212,191,.10) 70%),var(--card)}
+.mvp-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pts)}
+.mvp-linha{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+.mvp-nome{font:800 24px 'Archivo',sans-serif}
+.mvp-ag{font-size:12.5px;color:var(--muted)}
+.mvp-nota{margin-left:auto;text-align:right}
+.mvp-nota span{display:block;font:800 34px 'Archivo',sans-serif;color:var(--area);line-height:1}
+.mvp-nota small{font-size:11.5px;color:var(--muted)}
+.mvp-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid rgba(var(--area-rgb),.35);padding-top:10px}
+.mvp-nums b{display:block;font:800 17px 'JetBrains Mono',monospace}
+.mvp-nums small{font-size:11px;color:var(--muted)}
+.avatar{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;flex:none;font:800 14px 'Archivo',sans-serif;
+  color:#fff;background:linear-gradient(135deg,var(--area),#2dd4bf)}
+.avatar.grande{width:48px;height:48px;font-size:22px}
+.jog-id{display:flex;align-items:center;gap:10px;min-width:0}
+.jog-id > span:last-child{display:flex;flex-direction:column;min-width:0}
+.jog-ag{font-size:11.5px;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jog-mvp{border-color:rgba(var(--area-rgb),.6);box-shadow:0 0 0 1px rgba(var(--area-rgb),.25),0 10px 30px rgba(var(--area-rgb),.12)}
+.mapas-lista{display:flex;flex-direction:column;gap:12px}
+.ml-top,.ml-pe{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+.ml-top b{font-size:14px}
+.ml-top span,.ml-pe span{color:var(--muted)}
+.ml-pe b{color:var(--text)}
+.ml-barra{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--card2);margin:5px 0}
+.ml-barra .vv{background:var(--vit)} .ml-barra .dd{background:var(--der);opacity:.85}
+.top-ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ta-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ta-top b{font-size:16px}
+.ta-n{margin-left:auto;font-size:12px;color:var(--muted)}
+.ta-l{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--border)}
+.ta-pos{font-weight:800;color:var(--muted)}
+.ta-ag{font-weight:700}
+.ta-s{font-size:12px;color:var(--muted)}
+.barras.largas .barra-l{grid-template-columns:84px 1fr 86px}
+.jog-nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr auto}
+  .hero .acoes{grid-column:1 / -1}
+  .destaques-noite{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:18px 16px}
+  .hero-esq{flex-direction:column;gap:10px}
+  .hero-marca{display:none}
+  .pcards{grid-template-columns:1fr 1fr}
+  .mvp-nums{grid-template-columns:repeat(2,1fr)}
+  .jog .destaque{display:none}
+  .jog .avatar{width:26px;height:26px;font-size:12px}
+  .jog-id{gap:7px}
+}
+
 /* ---------- celular ---------- */
 #topo-m,#barra{display:none}
 @media (max-width:900px){
@@ -307,7 +388,7 @@ details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:va
   </button>
   <div class="m-sec">Time</div>
   <button class="m-item" data-tela="noite" onclick="irPara('noite')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="m-txt">Noite</span></button>
-  <button class="m-item" data-tela="partidas" onclick="irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="m-txt">Partidas</span></button>
+  <button class="m-item" data-tela="partidas" onclick="irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="m-txt">Dados do time</span></button>
   <div class="m-sec">Estatísticas</div>
   <button class="m-item" data-tela="destaques" onclick="irPara('destaques')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span class="m-txt">Destaques</span></button>
   <button class="m-item" data-tela="jogador" onclick="irPara('jogador')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="m-txt">Jogador</span></button>
@@ -353,7 +434,7 @@ details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:va
 <div id="mais-fundo" onclick="fecharMais()"></div>
 <div id="mais" role="dialog" aria-label="Mais telas">
   <div class="mais-alca"></div>
-  <button class="mais-item" onclick="fecharMais(); irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Partidas</button>
+  <button class="mais-item" onclick="fecharMais(); irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Dados do time</button>
   <button class="mais-item" onclick="fecharMais(); irPara('incompleta')"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="18" cy="9" r="2.5" stroke-dasharray="2.5 2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5" stroke-dasharray="2.5 2.5"/></svg>Arca incompleta</button>
 </div>
 <script>
@@ -673,7 +754,9 @@ function tabelasDoDia(partidas) {
     var linhas = [];
     partidas.forEach(function (p) { var j = p.jogadores && p.jogadores[a.nome]; if (j) linhas.push([j.k || 0, j.d || 0, j.acs || 0]); });
     var s = 0; linhas.forEach(function (l) { s += l[2]; });
-    return {nome: a.nome, linhas: linhas, k: a.k, d: a.d, s: s, kd: kdTxt(a.k, a.d), media: Math.round(s / linhas.length), nota: a.nota, agg: a};
+    var agentes = [];
+    partidas.forEach(function (p) { var j = p.jogadores && p.jogadores[a.nome]; if (j && j.agente && agentes.indexOf(j.agente) < 0) agentes.push(j.agente); });
+    return {nome: a.nome, linhas: linhas, k: a.k, d: a.d, s: s, kd: kdTxt(a.k, a.d), media: Math.round(s / linhas.length), nota: a.nota, agg: a, agentes: agentes};
   });
 }
 
@@ -723,6 +806,8 @@ function renderNoite() {
   var tabelas = tabelasDoDia(partidas);
   var top = null;
   tabelas.forEach(function (t) { var v = isFinite(t.nota) ? t.nota : (t.d ? t.k / t.d : t.k); if (!top || v > top.v) top = {t: t, v: v}; });
+  var nv = 0, nd = 0;
+  partidas.forEach(function (p) { if (p.resultado === 'V') nv++; else if (p.resultado === 'D') nd++; });
 
   titulo('Noite de ' + diaCurto(diaAtual), placarResumo(partidas));
 
@@ -730,14 +815,21 @@ function renderNoite() {
     return '<option value="' + k + '"' + (k === diaAtual ? ' selected' : '') + '>' + diaBR(k) + '</option>';
   }).join('');
 
-  var h = '<section class="saudacao">' +
-    '<div class="saud-txt"><h2>' + saudacao() + ', Arca</h2><div>' + cap(diaExtenso(diaAtual)) + '</div></div>' +
+  var h = '<section class="hero">' +
+    '<img class="hero-marca" src="logo.jpg" alt="">' +
+    '<div class="hero-esq"><img class="hero-logo" src="logo.jpg" alt="">' +
+      '<div><div class="hero-kicker">Noite de ' + diaCurto(diaAtual) + '</div><h2>' + saudacao() + ', Arca</h2><div class="hero-data">' + cap(diaExtenso(diaAtual)) + '</div></div></div>' +
+    '<div class="hero-placar"><div class="hp-num"><span class="hp-v">' + nv + '</span><span class="hp-x">–</span><span class="hp-d">' + nd + '</span></div>' +
+      '<div class="hp-rot">vitórias e derrotas na noite</div>' +
+      '<div class="hp-mapas">' + partidas.map(function (p) {
+        return '<span class="hp-m ' + esc(p.resultado || '') + '" title="' + esc((p.mapa || '?') + ' ' + (p.placar ? p.placar.join('–') : '')) + '"><i></i>' + esc(p.mapa || '?') + '</span>';
+      }).join('') + '</div></div>' +
     '<div class="acoes"><div class="ac-aba"><span>Noite de <b>' + diaCurto(diaAtual) + '</b></span><span>' + partidas.length + (partidas.length === 1 ? ' partida' : ' partidas') + ' ›</span></div>' +
     '<div class="ac-lista">' +
       '<button class="ac-b prim" onclick="compartilharNoite()"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></span>Compartilhar</button>' +
       '<button class="ac-b" onclick="mudarDia(-1)"' + (idx <= 0 ? ' disabled' : '') + '><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>Noite anterior</button>' +
       '<button class="ac-b" onclick="irPara(\'destaques\')"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg></span>Destaques</button>' +
-      '<button class="ac-b" onclick="irPara(\'analises\')"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Análises</button>' +
+      '<button class="ac-b" onclick="irPara(\'partidas\')"><span class="bola"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Dados do time</button>' +
     '</div></div></section>';
 
   h += '<div class="navnoite">' +
@@ -745,27 +837,47 @@ function renderNoite() {
     '<select aria-label="Escolher noite" onchange="escolherDia(this.value)">' + opcoes + '</select>' +
     '<button class="seta" onclick="mudarDia(1)" aria-label="Próxima noite"' + (idx >= DIAS.length - 1 ? ' disabled' : '') + '>›</button></div>';
 
-  h += '<div class="chips">' + partidas.map(function (p) {
-    return '<div class="chip"><span class="hora mono">' + fmtHora.format(new Date(p.inicio)) + '</span>' +
-      '<span class="mapa">' + esc(p.mapa || '?') + '</span>' +
-      '<span class="placar mono">' + (p.placar ? p.placar[0] + '–' + p.placar[1] : '') + '</span>' + rotulo(p.resultado) + '</div>';
+  h += '<div class="pcards">' + partidas.map(function (p, i) {
+    return '<div class="pcard ' + esc(p.resultado || '') + '"><div class="pc-top"><span class="mono">' + (i + 1) + 'ª · ' + fmtHora.format(new Date(p.inicio)) + '</span>' + rotulo(p.resultado) + '</div>' +
+      '<div class="pc-mapa">' + esc(p.mapa || '?') + '</div>' +
+      '<div class="pc-placar mono">' + (p.placar ? p.placar[0] + ' <small>×</small> ' + p.placar[1] : '') + '</div></div>';
   }).join('') + '</div>';
 
-  var mom = momentosDaNoite(partidas, tabelas);
+  // MVP da noite + momentos
+  var mom = momentosDaNoite(partidas, tabelas).filter(function (m) { return m.t !== 'Melhor nota'; });
+  var mvp = top && top.t;
+  h += '<div class="destaques-noite">';
+  if (mvp) {
+    var a = mvp.agg;
+    var ags = mvp.agentes.length ? mvp.agentes.join(', ') : '';
+    h += '<div class="mvp"><div class="mvp-kicker">MVP da noite</div>' +
+      '<div class="mvp-linha"><span class="avatar grande">' + esc(mvp.nome.charAt(0)) + '</span>' +
+      '<div><div class="mvp-nome">' + esc(mvp.nome) + '</div><div class="mvp-ag">' + esc(ags) + '</div></div>' +
+      '<div class="mvp-nota"><span>' + dec2(isFinite(mvp.nota) ? mvp.nota : NaN) + '</span><small>Nota</small></div></div>' +
+      '<div class="mvp-nums">' +
+        '<div><b>' + a.k + '/' + a.d + '/' + a.a + '</b><small>K / D / A</small></div>' +
+        '<div><b>' + mvp.kd + '</b><small>K/D</small></div>' +
+        '<div><b>' + mvp.media + '</b><small>Pts médio</small></div>' +
+        '<div><b>' + a.fk + '</b><small>First kills</small></div>' +
+      '</div></div>';
+  }
   if (mom.length) h += '<div class="momentos">' + mom.map(function (m) {
     return '<div class="momento"><div class="t">' + esc(m.t) + '</div><div class="q">' + esc(m.q) + '</div><div class="d">' + esc(m.d) + '</div></div>';
   }).join('') + '</div>';
+  h += '</div>';
 
-  h += '<div class="grade">' + tabelas.map(function (t) { return cartaoJogador(t, top && t === top.t && tabelas.length > 1); }).join('') + '</div>';
+  h += '<div class="sec-tit">Jogadores<span>Uma linha por partida, na ordem da noite</span></div>';
+  h += '<div class="grade">' + tabelas.map(function (t) { return cartaoJogador(t, mvp && t === mvp && tabelas.length > 1); }).join('') + '</div>';
   h += '<p class="legenda">Cada linha é uma partida da noite, na ordem em que foram jogadas: abates (K), mortes (D) e pontos (ACS, a pontuação média por round). ' +
-    'O destaque vai para a melhor nota da noite.</p>';
+    'O MVP é quem teve a melhor nota da noite.</p>';
   document.getElementById('conteudo').innerHTML = h;
 }
 
 function cartaoJogador(t, destaque) {
   var linhas = t.linhas.map(function (l) { return '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td></tr>'; }).join('');
-  return '<article class="jog"><div class="jog-top"><span class="jog-nome">' + esc(t.nome) + '</span>' +
-    (destaque ? '<span class="destaque">Destaque</span>' : '') + '</div>' +
+  return '<article class="jog' + (destaque ? ' jog-mvp' : '') + '"><div class="jog-top"><span class="jog-id"><span class="avatar">' + esc(t.nome.charAt(0)) + '</span>' +
+    '<span><span class="jog-nome">' + esc(t.nome) + '</span><span class="jog-ag">' + esc(t.agentes.join(', ')) + '</span></span></span>' +
+    (destaque ? '<span class="destaque">MVP</span>' : '') + '</div>' +
     '<table class="tk"><thead><tr><th>K</th><th>D</th><th class="pts">Pts</th></tr></thead><tbody>' + linhas +
     '<tr class="tot"><td>' + t.k + '</td><td>' + t.d + '</td><td>' + t.s + '</td></tr></tbody></table>' +
     '<div class="jog-pe tres"><div><span class="v">' + t.kd + '</span><span class="l">K/D</span></div>' +
@@ -1159,17 +1271,72 @@ function renderIncompleta() {
 /* ---------- tela Partidas ---------- */
 
 function renderPartidas() {
-  var todas = listaPartidas();
-  var porDia = {};
-  todas.forEach(function (p) { (porDia[p.noite] = porDia[p.noite] || []).push(p); });
-  var dias = DIAS.slice().reverse();
-  var mostrar = dias.slice(0, noitesVisiveis);
-  titulo('Partidas', todas.length + ' partidas em ' + DIAS.length + (DIAS.length === 1 ? ' noite' : ' noites'));
+  var ps = partidasDoPeriodo();
+  titulo('Dados do time', ps.length + ' partidas ' + rotuloFormacao() + ' no período');
+  if (!ps.length) { document.getElementById('conteudo').innerHTML = semDadosPeriodo(); return; }
 
-  var h = mostrar.map(function (dia) {
-    var ps = porDia[dia] || [];
-    return '<section class="grupo"><div class="grupo-tit">' + cap(diaExtenso(dia)) + '<span>' + placarResumo(ps) + '</span></div>' +
-      ps.map(function (p) {
+  var v = 0, d = 0, rg = 0, rp = 0;
+  ps.forEach(function (p) { if (p.resultado === 'V') v++; else if (p.resultado === 'D') d++; if (p.placar) { rg += p.placar[0]; rp += p.placar[1]; } });
+  var seq = sequencia();
+
+  var h = seletorPeriodo() + '<div class="tiles">' + [
+    ['Partidas', String(ps.length), v + ' vitórias e ' + d + ' derrotas'],
+    ['Vitórias', pct(v, ps.length), 'aproveitamento no período', true],
+    ['Rounds ganhos', pct(rg, rg + rp), rg + ' de ' + (rg + rp) + ' rounds'],
+    ['Sequência atual', seq.txt, seq.sub]
+  ].map(function (x) {
+    return '<div class="tile' + (x[3] ? ' forte' : '') + '"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="s">' + esc(x[2]) + '</div></div>';
+  }).join('') + '</div>';
+
+  // vitórias e derrotas por noite
+  var porNoite = {}, noites = [];
+  ps.forEach(function (p) { if (!porNoite[p.noite]) { porNoite[p.noite] = {v: 0, d: 0, e: 0}; noites.push(p.noite); } var x = porNoite[p.noite]; if (p.resultado === 'V') x.v++; else if (p.resultado === 'D') x.d++; else x.e++; });
+  var temEmpate = noites.some(function (n) { return porNoite[n].e; });
+  h += '<div class="sec-tit">Vitórias e derrotas por noite<span>' + noites.length + (noites.length === 1 ? ' noite' : ' noites') + '</span></div>' +
+    '<div class="painel graf">' + grafBarrasNoites(noites.map(function (n) { return {rot: diaCurto(n), v: porNoite[n].v, d: porNoite[n].d, e: porNoite[n].e}; })) +
+    '<div class="leg-graf"><span><i style="background:var(--vit)"></i>Vitórias</span><span><i style="background:var(--der)"></i>Derrotas</span>' +
+    (temEmpate ? '<span><i style="background:var(--emp)"></i>Empates</span>' : '') + '</div></div>';
+
+  // mapas
+  var mapas = {};
+  ps.forEach(function (p) { var m = mapas[p.mapa || '?'] || (mapas[p.mapa || '?'] = {nome: p.mapa || '?', n: 0, v: 0, d: 0}); m.n++; if (p.resultado === 'V') m.v++; else if (p.resultado === 'D') m.d++; });
+  var lm = Object.keys(mapas).map(function (k) { return mapas[k]; }).sort(function (a, b) { return b.n - a.n; });
+  h += '<div class="duas" style="margin-top:16px"><div class="painel"><h3>Mapas do time</h3><div class="mapas-lista">' + lm.map(function (m) {
+    var w = Math.round(100 * m.n / ps.length);
+    return '<div class="mapa-l"><div class="ml-top"><b>' + esc(m.nome) + '</b><span>' + w + '% das partidas</span></div>' +
+      '<div class="ml-barra"><i class="vv" style="width:' + (100 * m.v / m.n) + '%"></i><i class="dd" style="width:' + (100 * m.d / m.n) + '%"></i></div>' +
+      '<div class="ml-pe"><span>' + m.n + (m.n === 1 ? ' partida' : ' partidas') + '</span><span>' + m.v + 'V ' + m.d + 'D · <b>' + pct(m.v, m.n) + '</b> de vitórias</span></div></div>';
+  }).join('') + '</div></div>';
+
+  // agentes mais usados pelo time
+  var agT = {};
+  ps.forEach(function (p) { Object.keys(p.jogadores || {}).forEach(function (n) { var ag = p.jogadores[n].agente; if (!ag) return; var x = agT[ag] || (agT[ag] = {nome: ag, n: 0, v: 0}); x.n++; if (p.resultado === 'V') x.v++; }); });
+  var la = Object.keys(agT).map(function (k) { return agT[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
+  var maxA = la.length ? la[0].n : 1;
+  h += '<div class="painel"><h3>Agentes mais usados pelo time</h3><div class="barras largas">' + la.map(function (x, i) {
+    return '<div class="barra-l' + (i === 0 ? ' top' : '') + '"><span class="n">' + esc(x.nome) + '</span><span class="trilho"><i style="width:' + Math.round(100 * x.n / maxA) + '%"></i></span><span class="v">' + x.n + 'x · ' + pct(x.v, x.n) + '</span></div>';
+  }).join('') + '</div><div class="desc" style="font-size:11.5px;color:var(--muted);margin-top:10px">Vezes que o agente foi escolhido por alguém da Arca e o aproveitamento nessas partidas.</div></div></div>';
+
+  // top agentes de cada jogador
+  var agg = agregar(ps);
+  h += '<div class="sec-tit">Top agentes de cada jogador<span>Os 3 mais jogados no período</span></div><div class="top-ag">' + agg.map(function (a) {
+    var lista = Object.keys(a.agentes).map(function (k) { return derivar(a.agentes[k]); }).sort(function (x, y) { return y.jogos - x.jogos || y.v - x.v; }).slice(0, 3);
+    return '<div class="painel ta"><div class="ta-top"><span class="avatar">' + esc(a.nome.charAt(0)) + '</span><b>' + esc(a.nome) + '</b><span class="ta-n">' + a.jogos + ' partidas</span></div>' +
+      lista.map(function (g, i) {
+        return '<div class="ta-l"><span class="ta-pos">' + (i + 1) + '</span><span class="ta-ag">' + esc(g.nome) + '</span>' +
+          '<span class="ta-s mono">' + g.jogos + 'x · ' + pct(g.v, g.jogos) + ' · nota ' + dec2(g.nota) + '</span></div>';
+      }).join('') + '</div>';
+  }).join('') + '</div>';
+
+  // lista de partidas
+  var porDia = {}, dias = [];
+  ps.forEach(function (p) { if (!porDia[p.noite]) { porDia[p.noite] = []; dias.push(p.noite); } porDia[p.noite].push(p); });
+  dias.reverse();
+  var mostrar = dias.slice(0, noitesVisiveis);
+  h += '<div class="sec-tit">Partidas<span>Mais recentes primeiro</span></div>' + mostrar.map(function (dia) {
+    var pd = porDia[dia] || [];
+    return '<section class="grupo"><div class="grupo-tit">' + cap(diaExtenso(dia)) + '<span>' + placarResumo(pd) + '</span></div>' +
+      pd.map(function (p) {
         var jog = Object.keys(p.jogadores || {}).map(function (n) {
           var j = p.jogadores[n], np = notaPartida(j, p);
           return '<div class="pt-j"><b>' + esc(n) + (p.mvp === n ? ' ★' : '') + '</b><span class="mono">' + (j.k || 0) + '/' + (j.d || 0) + '/' + (j.a || 0) + '  ' + (j.acs || 0) + ' pts' + (isFinite(np.nota) ? '  ' + dec2(np.nota) : '') + '</span></div>';
@@ -1184,6 +1351,28 @@ function renderPartidas() {
   if (resto > 0) h += '<button class="mais" onclick="mostrarMais()">Mostrar mais (' + resto + (resto === 1 ? ' noite' : ' noites') + ')</button>';
   document.getElementById('conteudo').innerHTML = h +
     '<p class="legenda">Em cada jogador: abates, mortes e assistências, os pontos (ACS) e a nota da partida. A estrela marca o MVP da partida.</p>';
+}
+
+function grafBarrasNoites(serie) {
+  var larg = (document.getElementById('conteudo').clientWidth || 640) - 34;
+  var W = Math.max(300, Math.min(1600, larg)), H = W < 500 ? 190 : 230, ml = 28, mr = 10, mt = 16, mb = 28;
+  var max = 1;
+  serie.forEach(function (s) { var t = s.v + s.d + (s.e || 0); if (t > max) max = t; });
+  var n = serie.length, slot = (W - ml - mr) / n, bw = Math.max(6, Math.min(34, slot * 0.6));
+  function y(v) { return mt + (1 - v / max) * (H - mt - mb); }
+  var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Vitórias e derrotas por noite">';
+  for (var k = 0; k <= max; k += Math.max(1, Math.ceil(max / 4))) {
+    g += '<line class="eixo" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(k) + '" y2="' + y(k) + '"/><text x="' + (ml - 6) + '" y="' + (y(k) + 4) + '" text-anchor="end">' + k + '</text>';
+  }
+  var passo = Math.ceil(n / Math.max(1, Math.floor((W - ml) / 52)));
+  serie.forEach(function (s, i) {
+    var cx = ml + slot * i + slot / 2, x0 = cx - bw / 2;
+    if (s.v) g += '<rect x="' + x0 + '" y="' + y(s.v) + '" width="' + bw + '" height="' + (y(0) - y(s.v)) + '" rx="3" fill="var(--vit)"><title>' + s.rot + ': ' + s.v + ' vitórias</title></rect>';
+    if (s.d) g += '<rect x="' + x0 + '" y="' + y(s.v + s.d) + '" width="' + bw + '" height="' + (y(s.v) - y(s.v + s.d)) + '" rx="3" fill="var(--der)" opacity=".85"><title>' + s.rot + ': ' + s.d + ' derrotas</title></rect>';
+    if (s.e) g += '<rect x="' + x0 + '" y="' + y(s.v + s.d + s.e) + '" width="' + bw + '" height="' + (y(s.v + s.d) - y(s.v + s.d + s.e)) + '" rx="3" fill="var(--emp)"><title>' + s.rot + ': ' + s.e + (s.e === 1 ? ' empate' : ' empates') + '</title></rect>';
+    if (i % passo === 0 || i === n - 1) g += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + s.rot + '</text>';
+  });
+  return g + '</svg>';
 }
 function mostrarMais() { noitesVisiveis += 8; render(); }
 
