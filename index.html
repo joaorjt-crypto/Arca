@@ -274,7 +274,17 @@ details.como summary{cursor:pointer;font-weight:700}
 details.como p{color:var(--muted);margin:8px 0}
 details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text)}
 
+.pt-falta{font-size:12.5px;color:var(--muted);margin:-2px 0 8px}
+.pt-falta b{color:var(--text);font-weight:700}
+#mais,#mais-fundo{display:none}
 @media (max-width:900px){
+  #mais-fundo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+  #mais{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-top:1px solid var(--border);border-radius:22px 22px 0 0;
+    padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:6px}
+  body.mais-aberto #mais{display:flex}
+  body.mais-aberto #mais-fundo{display:block}
+  .mais-alca{width:40px;height:4px;border-radius:4px;background:var(--border);margin:0 auto 8px}
+  .mais-item{display:flex;align-items:center;gap:14px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
   .lideres{grid-template-columns:1fr}
   .tiles{grid-template-columns:1fr 1fr}
   .duas{grid-template-columns:1fr}
@@ -300,6 +310,7 @@ details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:va
   <button class="m-item" data-tela="destaques" onclick="irPara('destaques')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span class="m-txt">Destaques</span></button>
   <button class="m-item" data-tela="jogador" onclick="irPara('jogador')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="m-txt">Jogador</span></button>
   <button class="m-item" data-tela="analises" onclick="irPara('analises')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="m-txt">Análises</span></button>
+  <button class="m-item" data-tela="incompleta" onclick="irPara('incompleta')"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="18" cy="9" r="2.5" stroke-dasharray="2.5 2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5" stroke-dasharray="2.5 2.5"/></svg><span class="m-txt">Arca incompleta</span></button>
   <div class="m-rodape">
     <div class="m-dados" id="mDados">Carregando…</div>
     <button class="m-recolher" id="btnRecolher" onclick="alternarMenu()" title="Encolher menu" aria-label="Encolher menu">⇤</button>
@@ -335,14 +346,20 @@ details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:va
   <button class="b-item" data-tela="destaques" onclick="irPara('destaques')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Destaq.</span></button>
   <button class="b-item" data-tela="jogador" onclick="irPara('jogador')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Jogador</span></button>
   <button class="b-item" data-tela="analises" onclick="irPara('analises')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Análises</span></button>
-  <button class="b-item" data-tela="partidas" onclick="irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Partidas</span></button>
+  <button class="b-item" id="bMais" onclick="abrirMais()" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Mais</span></button>
 </nav>
+<div id="mais-fundo" onclick="fecharMais()"></div>
+<div id="mais" role="dialog" aria-label="Mais telas">
+  <div class="mais-alca"></div>
+  <button class="mais-item" onclick="fecharMais(); irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Partidas</button>
+  <button class="mais-item" onclick="fecharMais(); irPara('incompleta')"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="18" cy="9" r="2.5" stroke-dasharray="2.5 2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5" stroke-dasharray="2.5 2.5"/></svg>Arca incompleta</button>
+</div>
 <script>
 var DADOS = null;
 var DIAS = [];
 var diaAtual = null;
 var tela = 'noite';
-var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas'];
+var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas', 'incompleta'];
 var periodo = '30';
 var jogadorSel = null;
 var NOMES_J = [];
@@ -444,7 +461,7 @@ function prepararDias() {
 }
 
 var _cacheLista = null, _cacheRef = null;
-function listaPartidas() {
+function listaTodas() {
   if (_cacheRef === DADOS && _cacheLista) return _cacheLista;
   var lista = [];
   var ps = (DADOS && DADOS.partidas) || {};
@@ -456,6 +473,11 @@ function listaPartidas() {
   _cacheLista = lista; _cacheRef = DADOS;
   return lista;
 }
+function completa(p) { return Object.keys(p.jogadores || {}).length >= 5; }
+/* Arca completa: as telas principais só usam partidas com os 5 juntos */
+function listaPartidas() { return listaTodas().filter(completa); }
+/* Arca incompleta: 4 da Arca e um convidado */
+function listaIncompletas() { return listaTodas().filter(function (p) { return !completa(p); }); }
 
 function diaDeJogo(iso) { return fmtDia.format(new Date(new Date(iso).getTime() - CORTE_HORAS * 3600000)); }
 function partes(chave) { var p = chave.split('-'); return {a: +p[0], m: +p[1], d: +p[2]}; }
@@ -468,8 +490,8 @@ function diaExtenso(chave) {
 }
 function kdTxt(k, d) { return d ? (k / d).toFixed(2).replace('.', ',') : '–'; }
 
-function partidasDoPeriodo() {
-  var lista = listaPartidas();
+function partidasDoPeriodo(base) {
+  var lista = base || listaPartidas();
   if (periodo === 'tudo') return lista;
   var dias = +periodo;
   var corte = fmtDia.format(new Date(Date.now() - CORTE_HORAS * 3600000 - (dias - 1) * 86400000));
@@ -581,7 +603,11 @@ function marcarAtivo() {
     els[i].classList.toggle('ativo', on);
     if (on) els[i].setAttribute('aria-current', 'page'); else els[i].removeAttribute('aria-current');
   }
+  var bm = document.getElementById('bMais');
+  if (bm) bm.classList.toggle('ativo', tela === 'partidas' || tela === 'incompleta');
 }
+function abrirMais() { document.body.classList.add('mais-aberto'); }
+function fecharMais() { document.body.classList.remove('mais-aberto'); }
 function titulo(t, s) {
   document.getElementById('titulo').textContent = t;
   document.getElementById('subtitulo').textContent = s;
@@ -591,6 +617,7 @@ function render() {
   marcarAtivo();
   document.body.classList.toggle('tela-noite', tela === 'noite');
   if (!DADOS) return;
+  if (tela === 'incompleta') { renderIncompleta(); return; }
   if (!DIAS.length) {
     titulo('Arca', 'Nenhuma partida coletada ainda');
     document.getElementById('conteudo').innerHTML =
@@ -742,8 +769,14 @@ function renderDestaques() {
   titulo('Destaques', ps.length + ' partidas no período');
   if (!ps.length) { document.getElementById('conteudo').innerHTML = semDadosPeriodo(); return; }
   var agg = agregar(ps);
+  var h = seletorPeriodo() + painelLideres(agg);
+  h += '<div class="sec-tit">Tabela completa<span>Toque no título de uma coluna para ordenar</span></div>' + tabelaCompleta(agg);
+  h += explicacaoFormulas();
+  document.getElementById('conteudo').innerHTML = h;
+}
 
-  var h = seletorPeriodo() + '<div class="lideres">' + METRICAS.map(function (m) {
+function painelLideres(agg) {
+  return '<div class="lideres">' + METRICAS.map(function (m) {
     var lista = agg.filter(function (a) { return isFinite(m.f(a)); }).sort(function (x, y) { return m.f(y) - m.f(x); });
     if (!lista.length) return '';
     if (lista.length > 1 && lista.every(function (a) { return m.fmt(m.f(a)) === m.fmt(m.f(lista[0])); })) return '';
@@ -757,10 +790,6 @@ function renderDestaques() {
       }).join('') + '</div>' +
       '<div class="desc">' + esc(m.desc) + (m.sub ? '. Líder: ' + esc(m.sub(lid)) : '') + '</div></div>';
   }).join('') + '</div>';
-
-  h += '<div class="sec-tit">Tabela completa<span>Toque no título de uma coluna para ordenar</span></div>' + tabelaCompleta(agg);
-  h += explicacaoFormulas();
-  document.getElementById('conteudo').innerHTML = h;
 }
 
 var COLUNAS = [
@@ -1028,6 +1057,83 @@ function sequencia() {
   for (var i = l.length - 1; i >= 0 && l[i].resultado === ult; i--) n++;
   var nome = ult === 'V' ? (n === 1 ? 'vitória' : 'vitórias') : (ult === 'D' ? (n === 1 ? 'derrota' : 'derrotas') : (n === 1 ? 'empate' : 'empates'));
   return {txt: n + ' ' + nome, sub: 'considerando todas as partidas'};
+}
+
+/* ---------- tela Arca incompleta ---------- */
+
+function renderIncompleta() {
+  var todas = listaIncompletas();
+  var ps = partidasDoPeriodo(todas);
+  titulo('Arca incompleta', ps.length + ' partidas com 4 da Arca no período');
+  if (!todas.length) {
+    document.getElementById('conteudo').innerHTML =
+      '<div class="vazio"><h3>Nenhuma partida com 4 da Arca ainda</h3>' +
+      '<p>Aqui entram as partidas em que 4 jogadores da Arca jogaram juntos com um convidado no lugar do quinto.</p>' +
+      '<p>Para buscar as antigas: no GitHub, abra Actions, escolha "Coletar partidas", marque "sim" em buscar partidas antigas e clique em Run workflow.</p></div>';
+    return;
+  }
+  if (!ps.length) { document.getElementById('conteudo').innerHTML = semDadosPeriodo(); return; }
+
+  var agg = agregar(ps);
+  var v = ps.filter(function (p) { return p.resultado === 'V'; }).length;
+  var comp = partidasDoPeriodo(listaPartidas());
+  var vc = comp.filter(function (p) { return p.resultado === 'V'; }).length;
+  var membros = (DADOS.jogadores || []).slice();
+
+  var falta = {}, conv = {};
+  ps.forEach(function (p) {
+    membros.forEach(function (n) {
+      if (!p.jogadores[n]) { var f = falta[n] || (falta[n] = {n: 0, v: 0}); f.n++; if (p.resultado === 'V') f.v++; }
+    });
+    (p.convidados || []).forEach(function (c) {
+      var nome = c.split('#')[0];
+      var x = conv[nome] || (conv[nome] = {nome: nome, n: 0, v: 0}); x.n++; if (p.resultado === 'V') x.v++;
+    });
+  });
+  var lc = Object.keys(conv).map(function (k) { return conv[k]; }).sort(function (a, b) { return b.n - a.n; });
+
+  var h = seletorPeriodo() + '<div class="tiles">' + [
+    ['Partidas', String(ps.length), 'com 4 da Arca e 1 convidado', false],
+    ['Vitórias', pct(v, ps.length), v + ' de ' + ps.length, true],
+    ['Arca completa', pct(vc, comp.length), 'vitórias com os 5 no mesmo período'],
+    ['Convidado mais frequente', lc[0] ? lc[0].nome : '–', lc[0] ? lc[0].n + ' partidas' : '']
+  ].map(function (x) {
+    return '<div class="tile' + (x[3] ? ' forte' : '') + '"><div class="l">' + x[0] + '</div><div class="v">' + esc(x[1]) + '</div><div class="s">' + esc(x[2]) + '</div></div>';
+  }).join('') + '</div>';
+
+  h += '<div class="sec-tit">Destaques da Arca incompleta</div>' + painelLideres(agg);
+  h += '<div class="sec-tit">Tabela completa<span>Toque no título de uma coluna para ordenar</span></div>' + tabelaCompleta(agg);
+
+  h += '<div class="duas" style="margin-top:16px">';
+  h += '<div class="painel"><h3>Quem faltou</h3><table class="mini"><thead><tr><th>Jogador</th><th>Faltou</th><th>Vitórias sem ele</th></tr></thead><tbody>' +
+    membros.filter(function (n) { return falta[n]; }).sort(function (a, b) { return falta[b].n - falta[a].n; }).map(function (n) {
+      return '<tr><td>' + esc(n) + '</td><td>' + falta[n].n + '</td><td class="forte">' + pct(falta[n].v, falta[n].n) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  h += '<div class="painel"><h3>Convidados</h3>' + (lc.length ? '<table class="mini"><thead><tr><th>Convidado</th><th>Partidas</th><th>Vitórias</th></tr></thead><tbody>' +
+    lc.slice(0, 10).map(function (c) { return '<tr><td>' + esc(c.nome) + '</td><td>' + c.n + '</td><td class="forte">' + pct(c.v, c.n) + '</td></tr>'; }).join('') +
+    '</tbody></table>' : '<p class="vazio-p">O nome do convidado aparece nas partidas coletadas a partir de agora.</p>') + '</div>';
+  h += '</div>';
+
+  // partidas, por noite
+  var porDia = {}, dias = [];
+  ps.forEach(function (p) { if (!porDia[p.noite]) { porDia[p.noite] = []; dias.push(p.noite); } porDia[p.noite].push(p); });
+  h += '<div class="sec-tit">Partidas</div>' + dias.reverse().map(function (dia) {
+    return '<section class="grupo"><div class="grupo-tit">' + cap(diaExtenso(dia)) + '<span>' + placarResumo(porDia[dia]) + '</span></div>' +
+      porDia[dia].map(function (p) {
+        var faltou = membros.filter(function (n) { return !p.jogadores[n]; });
+        var jog = Object.keys(p.jogadores || {}).map(function (n) {
+          var j = p.jogadores[n], np = notaPartida(j, p);
+          return '<div class="pt-j"><b>' + esc(n) + '</b><span class="mono">' + (j.k || 0) + '/' + (j.d || 0) + '/' + (j.a || 0) + '  ' + (j.acs || 0) + ' pts' + (isFinite(np.nota) ? '  ' + dec2(np.nota) : '') + '</span></div>';
+        }).join('');
+        return '<article class="pt"><div class="pt-top"><span class="hora mono">' + fmtHora.format(new Date(p.inicio)) + '</span>' +
+          '<span class="mapa">' + esc(p.mapa || '?') + '</span>' + rotulo(p.resultado) +
+          '<span class="placar mono">' + (p.placar ? p.placar[0] + '–' + p.placar[1] : '') + '</span></div>' +
+          '<div class="pt-falta">Faltou: <b>' + esc(faltou.join(', ') || '–') + '</b>' +
+          ((p.convidados || []).length ? '. Convidado: <b>' + esc(p.convidados.map(function (c) { return c.split('#')[0]; }).join(', ')) + '</b>' : '') + '</div>' +
+          '<div class="pt-jog">' + jog + '</div></article>';
+      }).join('') + '</section>';
+  }).join('');
+  document.getElementById('conteudo').innerHTML = h;
 }
 
 /* ---------- tela Partidas ---------- */
