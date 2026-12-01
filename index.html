@@ -204,6 +204,8 @@ body.recolhido #main{margin-left:64px}
 
 /* ---------- v2: painéis ---------- */
 .periodo{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.filtros{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:flex-start}
+.filtros .periodo{margin-bottom:18px}
 .periodo button{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;color:var(--muted)}
 .periodo button[aria-pressed="true"]{background:var(--area);border-color:var(--area);color:var(--area-txt)}
 .sec-tit{font-size:17px;font-weight:800;margin:28px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -361,6 +363,7 @@ var diaAtual = null;
 var tela = 'noite';
 var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas', 'incompleta'];
 var periodo = '30';
+var formacao = 'completa';   // completa | incompleta | tudo
 var jogadorSel = null;
 var NOMES_J = [];
 var ordemTabela = 'nota';
@@ -490,8 +493,16 @@ function diaExtenso(chave) {
 }
 function kdTxt(k, d) { return d ? (k / d).toFixed(2).replace('.', ',') : '–'; }
 
+function listaBase() {
+  if (formacao === 'tudo') return listaTodas();
+  if (formacao === 'incompleta') return listaIncompletas();
+  return listaPartidas();
+}
+function rotuloFormacao() {
+  return formacao === 'tudo' ? 'da Arca, completa e incompleta,' : (formacao === 'incompleta' ? 'da Arca incompleta' : 'da Arca completa');
+}
 function partidasDoPeriodo(base) {
-  var lista = base || listaPartidas();
+  var lista = base || listaBase();
   if (periodo === 'tudo') return lista;
   var dias = +periodo;
   var corte = fmtDia.format(new Date(Date.now() - CORTE_HORAS * 3600000 - (dias - 1) * 86400000));
@@ -635,10 +646,17 @@ function render() {
 
 function seletorPeriodo() {
   var ops = [['7', '7 dias'], ['30', '30 dias'], ['tudo', 'Tudo']];
-  return '<div class="periodo" role="group" aria-label="Período">' + ops.map(function (o) {
+  var per = '<div class="periodo" role="group" aria-label="Período">' + ops.map(function (o) {
     return '<button aria-pressed="' + (periodo === o[0]) + '" onclick="mudarPeriodo(\'' + o[0] + '\')">' + o[1] + '</button>';
   }).join('') + '</div>';
+  if (tela === 'incompleta') return per;
+  var fs = [['completa', 'Arca completa'], ['incompleta', 'Arca incompleta'], ['tudo', 'Todas']];
+  var form = '<div class="periodo" role="group" aria-label="Formação do time">' + fs.map(function (o) {
+    return '<button aria-pressed="' + (formacao === o[0]) + '" onclick="mudarFormacao(\'' + o[0] + '\')">' + o[1] + '</button>';
+  }).join('') + '</div>';
+  return '<div class="filtros">' + form + per + '</div>';
 }
+function mudarFormacao(f) { formacao = f; render(); }
 function mudarPeriodo(p) { periodo = p; render(); }
 
 function semDadosPeriodo() {
@@ -766,7 +784,7 @@ function escolherDia(v) { diaAtual = v; render(); }
 
 function renderDestaques() {
   var ps = partidasDoPeriodo();
-  titulo('Destaques', ps.length + ' partidas no período');
+  titulo('Destaques', ps.length + ' partidas ' + rotuloFormacao() + ' no período');
   if (!ps.length) { document.getElementById('conteudo').innerHTML = semDadosPeriodo(); return; }
   var agg = agregar(ps);
   var h = seletorPeriodo() + painelLideres(agg);
@@ -847,7 +865,7 @@ function renderJogador() {
   listaPartidas().forEach(function (p) { Object.keys(p.jogadores || {}).forEach(function (n) { if (nomes.indexOf(n) < 0) nomes.push(n); }); });
   if (!jogadorSel || nomes.indexOf(jogadorSel) < 0) jogadorSel = nomes[0];
   var minhas = ps.filter(function (p) { return p.jogadores && p.jogadores[jogadorSel]; });
-  titulo('Jogador', minhas.length + ' partidas de ' + jogadorSel + ' no período');
+  titulo('Jogador', minhas.length + ' partidas de ' + jogadorSel + ' ' + rotuloFormacao() + ' no período');
 
   NOMES_J = nomes;
   var h = '<div class="jogs" role="group" aria-label="Escolher jogador">' + nomes.map(function (n, i) {
@@ -956,7 +974,7 @@ function grafLinha(serie) {
 
 function renderAnalises() {
   var ps = partidasDoPeriodo();
-  titulo('Análises', ps.length + ' partidas no período');
+  titulo('Análises', ps.length + ' partidas ' + rotuloFormacao() + ' no período');
   if (!ps.length) { document.getElementById('conteudo').innerHTML = semDadosPeriodo(); return; }
 
   var v = 0; ps.forEach(function (p) { if (p.resultado === 'V') v++; });
@@ -1032,7 +1050,9 @@ function renderAnalises() {
 
   // ordem da partida na noite (cansaço)
   var ordem = {};
-  DIAS.forEach(function (d) {
+  var noitesPs = [];
+  ps.forEach(function (p) { if (noitesPs.indexOf(p.noite) < 0) noitesPs.push(p.noite); });
+  noitesPs.forEach(function (d) {
     var pd = ps.filter(function (p) { return p.noite === d; });
     pd.forEach(function (p, k) { var c = Math.min(k + 1, 4); var o = ordem[c] || (ordem[c] = {n: 0, v: 0}); o.n++; if (p.resultado === 'V') o.v++; });
   });
