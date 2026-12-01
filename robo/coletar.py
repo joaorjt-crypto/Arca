@@ -54,36 +54,59 @@ for _j in JOGADORES:
 # ---------------------------------------------------------------------------
 # Acesso à API, respeitando o limite da chave
 # ---------------------------------------------------------------------------
-def buscar(nome, tag, api_key, inicio=0):
-    url = "%s/%s/%s/%s/%s?mode=%s&size=%d&start=%d" % (
-        BASE, REGIAO, PLATAFORMA,
-        urllib.parse.quote(nome, safe=""), urllib.parse.quote(tag, safe=""),
-        MODO, TAMANHO_PAGINA, inicio,
-    )
+def http_get(url, api_key, rotulo=""):
+    """GET na HenrikDev respeitando o limite da chave. Devolve o JSON ou levanta erro."""
     for tentativa in range(4):
         req = urllib.request.Request(url, headers={"Authorization": api_key, "User-Agent": "arca-robo"})
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 corpo = json.loads(resp.read().decode("utf-8"))
                 restante = resp.headers.get("X-RateLimit-Remaining")
                 reset = resp.headers.get("X-RateLimit-Reset")
                 if restante is not None and reset is not None and int(restante) < 12:
                     espera = int(reset) + 1
-                    print("  pausa de %ss para respeitar o limite (restam %s)" % (espera, restante))
+                    print("  pausa de %ss para respeitar o limite (restam %s)" % (espera, restante), flush=True)
                     time.sleep(espera)
-                return corpo.get("data") or []
+                return corpo
         except urllib.error.HTTPError as e:
-            corpo = e.read().decode("utf-8", "replace")[:300]
+            txt = e.read().decode("utf-8", "replace")[:300]
             if e.code == 429 and tentativa < 3:
                 espera = int(e.headers.get("Retry-After") or e.headers.get("X-RateLimit-Reset") or 60)
-                print("  limite atingido, aguardando %ss" % espera)
+                print("  limite atingido, aguardando %ss" % espera, flush=True)
                 time.sleep(espera + 1)
                 continue
             if e.code in (500, 502, 503, 504) and tentativa < 3:
                 time.sleep(20)
                 continue
-            raise RuntimeError("HTTP %s em %s#%s: %s" % (e.code, nome, tag, corpo))
-    return []
+            raise RuntimeError("HTTP %s em %s: %s" % (e.code, rotulo or url, txt))
+    return {}
+
+
+def q(x):
+    return urllib.parse.quote(x, safe="")
+
+
+def buscar(nome, tag, api_key, inicio=0):
+    """Últimas partidas competitivas da conta, com todos os detalhes."""
+    url = "%s/%s/%s/%s/%s?mode=%s&size=%d&start=%d" % (
+        BASE, REGIAO, PLATAFORMA, q(nome), q(tag), MODO, TAMANHO_PAGINA, inicio)
+    return http_get(url, api_key, "%s#%s" % (nome, tag)).get("data") or []
+
+
+def buscar_armazenadas(nome, tag, api_key):
+    """Lista (leve) de todas as partidas competitivas da conta guardadas na HenrikDev."""
+    url = "https://api.henrikdev.xyz/valorant/v1/stored-matches/%s/%s/%s?mode=%s" % (REGIAO, q(nome), q(tag), MODO)
+    dados = http_get(url, api_key, "histórico de %s#%s" % (nome, tag)).get("data") or []
+    return [((d.get("meta") or {}).get("id"), (d.get("meta") or {}).get("started_at")) for d in dados if (d.get("meta") or {}).get("id")]
+
+
+def buscar_detalhe(match_id, api_key):
+    """Partida completa (com os eventos de abate) pelo id."""
+    url = "https://api.henrikdev.xyz/valorant/v4/match/%s/%s" % (REGIAO, q(match_id))
+    d = http_get(url, api_key, "partida %s" % match_id).get("data")
+    if isinstance(d, list):
+        d = d[0] if d else None
+    return d
 
 
 # ---------------------------------------------------------------------------
@@ -306,7 +329,7 @@ def main():
             contas += 1
             ok = False
             for pag in range(paginas):
-                print("Buscando %s#%s (página %d)..." % (nome, tag, pag + 1))
+                print("Buscando %s#%s (página %d)..." % (nome, tag, pag + 1), flush=True)
                 try:
                     lista = buscar(nome, tag, api_key, inicio=pag * TAMANHO_PAGINA)
                 except Exception as e:
@@ -340,6 +363,43 @@ def main():
     if falhas == contas:
         print("ERRO: nenhuma conta respondeu. Verifique a chave e os Riot IDs.")
         sys.exit(1)
+
+    # --- histórico antigo: partidas em que as contas dos 5 aparecem juntas ---
+    if os.environ.get("HISTORICO", "nao").strip().lower() in ("sim", "true", "1"):
+        limite = int(os.environ.get("LIMITE_HISTORICO", "150") or 150)
+        print("Buscando o histórico guardado de cada jogador...", flush=True)
+        por_jogador = []
+        datas = {}
+        for j in JOGADORES:
+            ids = set()
+            for nome, tag in j["contas"]:
+                try:
+                    lista = buscar_armazenadas(nome, tag, api_key)
+                except Exception as e:
+                    print("  FALHA no histórico de %s#%s: %s" % (nome, tag, e), flush=True)
+                    continue
+                print("  %s#%s: %d partidas no histórico" % (nome, tag, len(lista)), flush=True)
+                for mid, ini in lista:
+                    ids.add(mid)
+                    datas[mid] = ini or ""
+                time.sleep(2)
+            por_jogador.append(ids)
+        juntos = set.intersection(*por_jogador) if por_jogador and all(por_jogador) else set()
+        faltam = sorted((m for m in juntos if m not in partidas), key=lambda m: datas.get(m, ""), reverse=True)
+        print("Partidas com os %d juntos no histórico: %d (faltavam %d; buscando até %d)" % (len(JOGADORES), len(juntos), len(faltam), limite), flush=True)
+        for n, mid in enumerate(faltam[:limite], 1):
+            try:
+                det = buscar_detalhe(mid, api_key)
+                resumo = resumir(det) if det else None
+            except Exception as e:
+                print("  partida %s: %s" % (mid, e), flush=True)
+                continue
+            if resumo:
+                partidas[mid] = resumo
+                novas += 1
+            if n % 10 == 0:
+                print("  %d de %d partidas antigas processadas" % (n, min(len(faltam), limite)), flush=True)
+            time.sleep(1)
 
     saida = {
         "atualizado_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
