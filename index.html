@@ -540,6 +540,8 @@ var diaAtual = null;
 var tela = 'noite';
 var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas', 'incompleta', 'robo'];
 var periodo = '30';
+var formNoite = 'tudo';       // formação mostrada na tela Noite: completa | incompleta | tudo
+try { var _fn = localStorage.getItem('arca-form-noite'); if (_fn === 'completa' || _fn === 'incompleta' || _fn === 'tudo') formNoite = _fn; } catch (e) {}
 var formacao = 'completa';   // completa | incompleta | tudo
 var jogadorSel = null;
 var NOMES_J = [];
@@ -629,7 +631,7 @@ function carregar() {
 function prepararDias() {
   var vistos = {};
   DIAS = [];
-  listaPartidas().forEach(function (p) {
+  listaNoite().forEach(function (p) {
     var k = diaDeJogo(p.inicio);
     if (!vistos[k]) { vistos[k] = true; DIAS.push(k); }
   });
@@ -657,6 +659,7 @@ function listaTodas() {
 function completa(p) { return Object.keys(p.jogadores || {}).length >= 5; }
 /* Arca completa: as telas principais só usam partidas com os 5 juntos */
 function listaPartidas() { return listaTodas().filter(completa); }
+function listaNoite() { return formNoite === 'tudo' ? listaTodas() : (formNoite === 'incompleta' ? listaIncompletas() : listaPartidas()); }
 /* Arca incompleta: 4 da Arca e um convidado */
 function listaIncompletas() { return listaTodas().filter(function (p) { return !completa(p); }); }
 
@@ -844,7 +847,7 @@ function semDadosPeriodo() {
 
 /* ---------- tela Noite ---------- */
 
-function partidasDoDia(dia) { return listaPartidas().filter(function (p) { return p.noite === dia; }); }
+function partidasDoDia(dia) { return listaNoite().filter(function (p) { return p.noite === dia; }); }
 
 function tabelasDoDia(partidas) {
   var agg = agregar(partidas);
@@ -935,6 +938,10 @@ function renderNoite() {
     '<select aria-label="Escolher noite" onchange="escolherDia(this.value)">' + opcoes + '</select>' +
     '<button class="seta" onclick="mudarDia(1)" aria-label="Próxima noite"' + (idx >= DIAS.length - 1 ? ' disabled' : '') + '>›</button></div>';
 
+  h += '<div class="periodo" role="group" aria-label="Formação do time">' + [['completa', 'Arca completa'], ['incompleta', 'Arca incompleta'], ['tudo', 'Todas']].map(function (o) {
+    return '<button aria-pressed="' + (formNoite === o[0]) + '" onclick="mudarFormNoite(\'' + o[0] + '\')">' + o[1] + '</button>';
+  }).join('') + '</div>';
+
   h += '<div class="pcards">' + partidas.map(function (p, i) {
     return '<div class="pcard ' + esc(p.resultado || '') + '"><div class="pc-top"><span class="mono">' + (i + 1) + 'ª · ' + fmtHora.format(new Date(p.inicio)) + '</span>' + rotulo(p.resultado) + '</div>' +
       '<div class="pc-mapa">' + esc(p.mapa || '?') + '</div>' +
@@ -989,6 +996,13 @@ function rotulo(r) {
 }
 function mudarDia(passo) { var i = DIAS.indexOf(diaAtual) + passo; if (i >= 0 && i < DIAS.length) { diaAtual = DIAS[i]; render(); } }
 function escolherDia(v) { diaAtual = v; render(); }
+function mudarFormNoite(f) {
+  formNoite = f;
+  try { localStorage.setItem('arca-form-noite', f); } catch (e) {}
+  var antes = diaAtual;
+  prepararDias();
+  render();
+}
 
 /* ---------- tela Destaques ---------- */
 
