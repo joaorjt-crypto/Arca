@@ -425,6 +425,50 @@ details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:va
   .b-item{padding:7px 10px}
   .mini td,.mini th{padding-left:4px;padding-right:4px}
 }
+
+/* ---------- tela Atualizar ---------- */
+.rb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.rb-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px}
+.rb-card h3{margin:0 0 4px;font-size:17px}
+.rb-card .rb-sub{margin:0 0 14px;color:var(--muted);font-size:13px}
+.rb-tit{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.rb-tit .ic{color:var(--area)}
+.rb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;min-height:42px}
+.rb-btn:hover{border-color:var(--area)}
+.rb-btn.prim{background:var(--area);border-color:var(--area);color:var(--area-txt);box-shadow:var(--prim-sombra)}
+.rb-btn[disabled]{opacity:.55;cursor:default}
+.rb-btn.mini{flex:none;width:auto;padding:6px 10px;min-height:32px;font-size:13px;border-radius:10px}
+.rb-in{width:100%;height:42px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:0 12px;font:600 16px 'Archivo',sans-serif}
+.rb-in:focus{outline:2px solid var(--area);outline-offset:1px}
+.rb-lab{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px;font-weight:600}
+.rb-modos{display:grid;gap:8px;margin:4px 0 14px}
+.rb-modo{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer}
+.rb-modo input{margin-top:3px;accent-color:var(--area)}
+.rb-modo b{display:block;font-size:14px}
+.rb-modo span{color:var(--muted);font-size:12.5px}
+.rb-modo.on{border-color:var(--area)}
+.rb-aviso{margin-top:14px;border-radius:12px;padding:11px 13px;font-size:13.5px;border:1px solid var(--border);background:var(--card2)}
+.rb-aviso.ok{border-color:var(--vit);color:var(--vit)}
+.rb-aviso.erro{border-color:var(--der);color:var(--der)}
+.rb-aviso.info{border-color:var(--area)}
+.rb-runs{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.rb-runs li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card2);border-radius:11px;padding:8px 12px;font-size:13px}
+.rb-runs .st{font-weight:800;min-width:92px}
+.rb-runs .st.ok{color:var(--vit)} .rb-runs .st.er{color:var(--der)} .rb-runs .st.an{color:var(--area)}
+.rb-runs .qd{margin-left:auto;white-space:nowrap;font-size:12.5px;color:var(--muted);text-align:right}
+.rb-passos{margin:0 0 12px;padding-left:20px;color:var(--muted);font-size:13px;display:grid;gap:5px}
+.rb-passos b{color:var(--text)}
+.rb-passos a{color:var(--area)}
+.rb-regras{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.rb-regras li{display:flex;flex-direction:row;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px}
+.rb-regras .rb-tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.rb-regras code,.rb-cod{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--card);border:1px solid var(--border);border-radius:7px;padding:1px 6px}
+.rb-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rb-sug button{background:var(--card2);border:1px dashed var(--border);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.rb-sug button:hover{border-color:var(--area)}
+.rb-fixas{color:var(--muted);font-size:12.5px;display:grid;gap:3px;margin-top:6px}
+.rb-lin{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+@media (max-width:760px){.rb-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -443,6 +487,8 @@ details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:va
   <button class="m-item" data-tela="jogador" onclick="irPara('jogador')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="m-txt">Jogador</span></button>
   <button class="m-item" data-tela="analises" onclick="irPara('analises')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="m-txt">Análises</span></button>
   <button class="m-item" data-tela="incompleta" onclick="irPara('incompleta')"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="18" cy="9" r="2.5" stroke-dasharray="2.5 2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5" stroke-dasharray="2.5 2.5"/></svg><span class="m-txt">Arca incompleta</span></button>
+  <div class="m-sec">Sistema</div>
+  <button class="m-item" data-tela="robo" onclick="irPara('robo')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span class="m-txt">Atualizar</span></button>
   <div class="m-rodape">
     <div class="m-dados" id="mDados">Carregando…</div>
     <button class="m-recolher" id="btnRecolher" onclick="alternarMenu()" title="Encolher menu" aria-label="Encolher menu">⇤</button>
@@ -485,13 +531,14 @@ details.como code{font-family:'JetBrains Mono',monospace;font-size:12px;color:va
   <div class="mais-alca"></div>
   <button class="mais-item" onclick="fecharMais(); irPara('partidas')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Dados do time</button>
   <button class="mais-item" onclick="fecharMais(); irPara('incompleta')"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="18" cy="9" r="2.5" stroke-dasharray="2.5 2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5" stroke-dasharray="2.5 2.5"/></svg>Arca incompleta</button>
+  <button class="mais-item" onclick="fecharMais(); irPara('robo')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Atualizar dados</button>
 </div>
 <script>
 var DADOS = null;
 var DIAS = [];
 var diaAtual = null;
 var tela = 'noite';
-var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas', 'incompleta'];
+var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas', 'incompleta', 'robo'];
 var periodo = '30';
 var formacao = 'completa';   // completa | incompleta | tudo
 var jogadorSel = null;
@@ -569,6 +616,7 @@ function carregar() {
     .then(function (d) { DADOS = d; prepararDias(); render(); })
     .catch(function (e) {
       DADOS = null;
+      if (tela === 'robo') { renderRobo(); return; }
       document.getElementById('titulo').textContent = 'Arca';
       document.getElementById('subtitulo').textContent = 'Os dados não carregaram';
       document.getElementById('mDados').textContent = 'Dados não carregaram';
@@ -745,7 +793,7 @@ function marcarAtivo() {
     if (on) els[i].setAttribute('aria-current', 'page'); else els[i].removeAttribute('aria-current');
   }
   var bm = document.getElementById('bMais');
-  if (bm) bm.classList.toggle('ativo', tela === 'partidas' || tela === 'incompleta');
+  if (bm) bm.classList.toggle('ativo', tela === 'partidas' || tela === 'incompleta' || tela === 'robo');
 }
 function abrirMais() { document.body.classList.add('mais-aberto'); }
 function fecharMais() { document.body.classList.remove('mais-aberto'); }
@@ -757,6 +805,7 @@ function titulo(t, s) {
 function render() {
   marcarAtivo();
   document.body.classList.toggle('tela-noite', tela === 'noite');
+  if (tela === 'robo') { renderRobo(); return; }
   if (!DADOS) return;
   if (tela === 'incompleta') { renderIncompleta(); return; }
   if (!DIAS.length) {
@@ -764,7 +813,7 @@ function render() {
     document.getElementById('conteudo').innerHTML =
       '<div class="vazio"><h3>Nenhuma partida do time ainda</h3>' +
       '<p>O robô busca as partidas competitivas a cada hora e guarda só as que tiveram os cinco da Arca juntos.</p>' +
-      '<p>Para rodar agora: no GitHub, abra Actions, escolha "Coletar partidas" e clique em Run workflow.</p></div>';
+      '<p>Para rodar agora, abra a tela Atualizar no menu e clique em Atualizar agora.</p></div>';
     return;
   }
   if (tela === 'destaques') renderDestaques();
@@ -1543,6 +1592,317 @@ function grafBarrasNoites(serie) {
   });
   return g + '</svg>';
 }
+/* ---------- tela Atualizar: robô e de-para ---------- */
+
+var REPO = 'joaorjt-crypto/Arca';
+var ROBO_INTERVALO = 6000;
+var ROBO_MODOS = {
+  rapido: {nome: 'Rápido', txt: 'Últimas 10 partidas de cada conta. Leva 1 a 2 minutos. Use no dia a dia.', paginas: 1, historico: 'nao'},
+  medio: {nome: 'Médio', txt: 'Últimas 50 partidas de cada conta. Use depois de mudar o de-para.', paginas: 5, historico: 'nao'},
+  fundo: {nome: 'Histórico completo', txt: 'Vai fundo no histórico e recupera partidas antigas. Pode levar bastante tempo.', paginas: 5, historico: 'sim'}
+};
+var roboModo = 'rapido';
+var roboRegras = null, roboSujo = false, roboRuns = [], roboTimer = null;
+var roboRunsBuscados = false, roboBase = 0, roboAlvo = null, roboOcupado = false, roboAviso = null, roboTestando = false;
+var roboForm = {conta: '', vira: '', outro: '', junto: ''};
+var ROBO_FIXAS = [['Zowick', 'lebr0nj4mesz#james, Zowick4#zowk'], ['Dioninha', 'Zonik44#Zok44'], ['Jamal', 'JAMAL#7109'], ['Penhoto', 'Penhonho#1227'], ['VYN1PK', 'VYN1PK#7361']];
+var DEPARA_PADRAO = [
+  {conta: 'zonik77', nome: 'Dioninha'},
+  {conta: 'zonik44#zok44', nome: 'Zowick', junto: 'zonik77'},
+  {conta: 'piuco#piu', nome: 'Dioninha'},
+  {conta: 'zonik44#zok44', nome: 'Marreco', junto: 'piuco#piu'}
+];
+
+function roboToken() { try { return localStorage.getItem('arca-gh') || ''; } catch (e) { return ''; } }
+function roboGuardar(t) { try { if (t) localStorage.setItem('arca-gh', t); else localStorage.removeItem('arca-gh'); } catch (e) {} }
+function nomesArca() { return (DADOS && DADOS.jogadores && DADOS.jogadores.length) ? DADOS.jogadores.slice() : ['Zowick', 'Dioninha', 'Jamal', 'Penhoto', 'VYN1PK']; }
+
+function erroGh(status, msg) {
+  if (status === 401) return 'A chave do GitHub não foi aceita (errada ou vencida). Gere outra e cole de novo.';
+  if (status === 403) return 'A chave não tem permissão. Confira se "Actions" e "Contents" estão como "Read and write".';
+  if (status === 404) return 'Não encontrei o repositório Arca. A chave precisa ter acesso a ele.';
+  return msg || ('Erro ' + status + ' no GitHub.');
+}
+
+/* chamada ao GitHub; devolve o texto da resposta (ou null quando vem vazia) */
+function gh(metodo, caminho, corpo, aceita) {
+  var tk = roboToken();
+  if (!tk) return Promise.reject(new Error('Falta conectar a chave do GitHub (primeiro quadro desta tela).'));
+  var h = {'Authorization': 'Bearer ' + tk, 'Accept': aceita || 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'};
+  var op = {method: metodo, headers: h};
+  if (corpo) { h['Content-Type'] = 'application/json'; op.body = JSON.stringify(corpo); }
+  return fetch('https://api.github.com/repos/' + REPO + caminho, op).then(function (r) {
+    return r.text().then(function (t) {
+      if (!r.ok) {
+        var m = ''; try { m = JSON.parse(t).message; } catch (e) {}
+        var er = new Error(erroGh(r.status, m)); er.status = r.status; throw er;
+      }
+      return t || null;
+    });
+  }, function () { throw new Error('Sem conexão com o GitHub. Confira a internet e tente de novo.'); });
+}
+
+function b64(s) { return btoa(unescape(encodeURIComponent(s))); }
+
+function renderRobo() {
+  titulo('Atualizar', 'Rode o robô e ajuste as contas sem precisar do GitHub');
+  var tk = roboToken();
+  var at = DADOS && DADOS.atualizado_em ? new Date(DADOS.atualizado_em) : null;
+  var h = '<div class="rb-grid">';
+
+  /* 1) atualizar agora */
+  h += '<div class="rb-card"><div class="rb-tit"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><h3>Atualizar agora</h3></div>' +
+    '<p class="rb-sub">O robô roda sozinho a cada hora. Aqui você pede uma rodada na hora' +
+    (at ? '. Últimos dados: <b>' + diaCurto(fmtDia.format(at)) + ' às ' + fmtHora.format(at) + '</b>' : '') + '.</p>';
+  h += '<div class="rb-modos" role="radiogroup" aria-label="Quanto buscar">' + Object.keys(ROBO_MODOS).map(function (k) {
+    var m = ROBO_MODOS[k];
+    return '<label class="rb-modo' + (roboModo === k ? ' on' : '') + '"><input type="radio" name="rbmodo" value="' + k + '"' + (roboModo === k ? ' checked' : '') + ' onchange="roboEscolherModo(\'' + k + '\')"><div><b>' + m.nome + '</b><span>' + m.txt + '</span></div></label>';
+  }).join('') + '</div>';
+  h += '<div class="rb-lin" style="margin-top:0"><button class="rb-btn prim" id="rbgo" onclick="roboRodar(roboModo)"' + (roboOcupado || !tk ? ' disabled' : '') + '>' + (roboOcupado ? 'Robô trabalhando…' : 'Atualizar agora') + '</button>' +
+    '<button class="rb-btn" onclick="roboRecarregarDados()"' + (!tk ? ' disabled' : '') + '>Só recarregar os dados</button></div>';
+  if (!tk) h += '<div class="rb-aviso info">Conecte a chave do GitHub no quadro ao lado para liberar os botões.</div>';
+  h += '<div id="rbstatus">' + roboHtmlStatus() + '</div>';
+  h += '</div>';
+
+  /* 2) conectar */
+  h += '<div class="rb-card"><div class="rb-tit"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Conexão com o GitHub</h3></div>';
+  if (tk) {
+    h += '<p class="rb-sub">Chave guardada só neste aparelho (final <span class="rb-cod">…' + esc(tk.slice(-4)) + '</span>). Sem ela o app só mostra os dados, não consegue mandar o robô rodar.</p>' +
+      '<div class="rb-lin" style="margin-top:0"><button class="rb-btn" onclick="roboTestar()"' + (roboTestando ? ' disabled' : '') + '>Testar conexão</button><button class="rb-btn" onclick="roboTrocarChave()">Trocar chave</button><button class="rb-btn" onclick="roboRemoverChave()">Remover</button></div>';
+  } else {
+    h += '<p class="rb-sub">Para o app poder acionar o robô, ele precisa de uma chave do seu GitHub. Faça isso uma vez só:</p>' +
+      '<ol class="rb-passos">' +
+      '<li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (entre com a conta joaorjt-crypto).</li>' +
+      '<li>Em <b>Token name</b> escreva <b>Arca app</b> e em <b>Expiration</b> escolha o prazo mais longo.</li>' +
+      '<li>Em <b>Repository access</b> marque <b>Only select repositories</b> e escolha <b>Arca</b>.</li>' +
+      '<li>Em <b>Permissions → Repository permissions</b>, ponha <b>Actions</b> e <b>Contents</b> como <b>Read and write</b>.</li>' +
+      '<li>Clique em <b>Generate token</b>, copie o código (começa com <span class="rb-cod">github_pat_</span>) e cole abaixo.</li></ol>' +
+      '<label class="rb-lab" for="rbchave">Chave do GitHub</label><input class="rb-in" id="rbchave" type="password" autocomplete="off" placeholder="github_pat_…">' +
+      '<div class="rb-lin"><button class="rb-btn prim" onclick="roboSalvarChave()">Guardar chave</button></div>';
+  }
+  h += '</div></div>';
+
+  /* 3) de-para */
+  h += '<div class="rb-card" style="margin-top:16px" id="rbdepara"><div class="rb-tit"><svg class="ic" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><h3>De-para de contas</h3></div>' +
+    '<p class="rb-sub">Quando alguém joga com outra conta, ligue a conta ao jogador certo. Se o nome não for de ninguém da Arca, a pessoa entra como convidada com esse nome (ex.: Marreco).</p>';
+  h += '<div id="rbregras">' + (roboRegras === null ? '<p class="rb-sub">Carregando regras…</p>' : roboListaRegras()) + '</div>';
+  h += roboFormRegra();
+  h += '<div class="rb-fixas"><b style="color:var(--text)">Contas já cadastradas no robô</b>' + ROBO_FIXAS.map(function (c) { return '<span>' + esc(c[0]) + ': ' + esc(c[1]) + '</span>'; }).join('') + '</div>';
+  h += '<div class="rb-lin"><button class="rb-btn prim" id="rbsave" onclick="roboSalvarRegras()"' + (roboOcupado || !tk || roboRegras === null ? ' disabled' : '') + '>Salvar e atualizar</button>' +
+    (roboSujo ? '<span class="vazio-p">Há mudanças ainda não salvas.</span>' : '') + '</div>';
+  h += '<p class="vazio-p" style="margin:10px 0 0">Ao salvar, o robô roda no modo Médio para recalcular as partidas recentes com as regras novas. Partidas mais antigas só mudam no modo Histórico completo.</p></div>';
+
+  document.getElementById('conteudo').innerHTML = h;
+  if (roboRegras === null) roboCarregarRegras();
+  if (!roboRunsBuscados && tk) { roboRunsBuscados = true; roboAtualizarRuns(); }
+}
+
+function roboHtmlStatus() {
+  var h = '';
+  if (roboAviso) h += '<div class="rb-aviso ' + roboAviso.t + '" role="status">' + esc(roboAviso.m) + '</div>';
+  if (roboRuns.length) {
+    h += '<ul class="rb-runs">' + roboRuns.map(function (r) {
+      var st = r.status !== 'completed' ? (r.status === 'queued' ? ['na fila', 'an'] : ['rodando…', 'an']) : (r.conclusion === 'success' ? ['concluído', 'ok'] : (r.conclusion === 'cancelled' ? ['cancelado', 'er'] : ['deu erro', 'er']));
+      var d = new Date(r.created_at);
+      var dur = (r.status === 'completed' && r.run_started_at) ? Math.max(1, Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 1000)) : 0;
+      return '<li><span class="st ' + st[1] + '">' + st[0] + '</span><span>' + (r.event === 'schedule' ? 'automático' : 'manual') + '</span>' +
+        '<span class="qd">' + diaCurto(fmtDia.format(d)) + ' ' + fmtHora.format(d) + (dur ? ' · ' + (dur >= 60 ? Math.floor(dur / 60) + ' min ' + (dur % 60) + ' s' : dur + ' s') : '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  return h;
+}
+
+function roboPintarStatus() {
+  if (tela !== 'robo') return;
+  var e = document.getElementById('rbstatus');
+  if (e) e.innerHTML = roboHtmlStatus();
+  var tk = roboToken();
+  var g = document.getElementById('rbgo');
+  if (g) { g.disabled = roboOcupado || !tk; g.textContent = roboOcupado ? 'Robô trabalhando…' : 'Atualizar agora'; }
+  var v = document.getElementById('rbsave');
+  if (v) v.disabled = roboOcupado || !tk || roboRegras === null;
+}
+
+function roboEscolherModo(k) { roboModo = k; var ls = document.querySelectorAll('.rb-modo'); var ks = Object.keys(ROBO_MODOS); for (var i = 0; i < ls.length; i++) ls[i].classList.toggle('on', ks[i] === k); }
+
+function roboSalvarChave() {
+  var v = (document.getElementById('rbchave').value || '').trim();
+  if (v.length < 20) { roboAviso = {t: 'erro', m: 'Cole o código completo da chave.'}; renderRobo(); return; }
+  roboGuardar(v); roboAviso = null; roboRuns = []; roboRunsBuscados = false; roboRegras = null;
+  renderRobo(); roboTestar();
+}
+function roboTrocarChave() { roboGuardar(''); roboAviso = null; renderRobo(); }
+function roboRemoverChave() { roboGuardar(''); roboAviso = {t: 'info', m: 'Chave removida deste aparelho.'}; roboRuns = []; roboRunsBuscados = false; renderRobo(); }
+function roboTestar() {
+  roboTestando = true; roboAviso = {t: 'info', m: 'Testando a conexão…'}; renderRobo();
+  gh('GET', '/actions/workflows/coletar.yml/runs?per_page=6').then(function (t) {
+    roboRuns = (JSON.parse(t).workflow_runs || []);
+    return gh('GET', '/contents/data/depara.json?ref=main').catch(function (e) { if (e.status !== 404) throw e; });
+  }).then(function () {
+    roboTestando = false; roboAviso = {t: 'ok', m: 'Conectado. A chave tem acesso ao robô e aos arquivos do app.'}; renderRobo();
+  }).catch(function (e) { roboTestando = false; roboAviso = {t: 'erro', m: e.message}; renderRobo(); });
+}
+
+function roboAtualizarRuns() {
+  return gh('GET', '/actions/workflows/coletar.yml/runs?per_page=6').then(function (t) {
+    roboRuns = (JSON.parse(t).workflow_runs || []);
+    roboPintarStatus();
+    return roboRuns;
+  }).catch(function (e) { if (!roboAviso) { roboAviso = {t: 'erro', m: e.message}; roboPintarStatus(); } return roboRuns; });
+}
+function renderRoboSemPiscar(usarMemoria) {
+  var y = window.scrollY;
+  var f = usarMemoria ? roboForm : roboLerForm();
+  renderRobo();
+  roboForm = f; roboPreencherForm();
+  window.scrollTo(0, y);
+}
+
+function roboRodar(modo, depois) {
+  var m = ROBO_MODOS[modo];
+  if (roboOcupado) return Promise.resolve();
+  roboOcupado = true; roboAviso = {t: 'info', m: 'Avisando o robô…'}; roboPintarStatus();
+  return gh('GET', '/actions/workflows/coletar.yml/runs?per_page=1').then(function (t) {
+    var r = (JSON.parse(t).workflow_runs || [])[0];
+    roboBase = r ? r.run_number : 0;
+    return gh('POST', '/actions/workflows/coletar.yml/dispatches', {ref: 'main', inputs: {paginas: String(m.paginas), historico: m.historico}});
+  }).then(function () {
+    roboAlvo = null;
+    roboAviso = {t: 'info', m: 'Pedido enviado. O robô leva de 1 a 3 minutos (no modo Histórico completo, bem mais).'};
+    roboPintarStatus();
+    roboAcompanhar(Date.now());
+  }).catch(function (e) { roboOcupado = false; roboAviso = {t: 'erro', m: e.message}; roboPintarStatus(); });
+}
+
+function roboAcompanhar(inicio) {
+  if (roboTimer) clearInterval(roboTimer);
+  roboTimer = setInterval(function () {
+    if (Date.now() - inicio > 45 * 60 * 1000) { clearInterval(roboTimer); roboTimer = null; roboOcupado = false; roboAviso = {t: 'erro', m: 'O robô está demorando demais. Veja a aba Actions no GitHub.'}; roboPintarStatus(); return; }
+    roboAtualizarRuns().then(function (runs) {
+      var alvo = null;
+      for (var i = 0; i < runs.length; i++) if (runs[i].run_number > roboBase && runs[i].event === 'workflow_dispatch') alvo = runs[i];
+      if (!alvo) return;
+      if (alvo.status !== 'completed') {
+        roboAviso = {t: 'info', m: alvo.status === 'queued' ? 'Robô na fila…' : 'Robô rodando… buscando as partidas.'};
+        roboPintarStatus();
+        return;
+      }
+      clearInterval(roboTimer); roboTimer = null; roboOcupado = false;
+      if (alvo.conclusion === 'success') {
+        roboAviso = {t: 'info', m: 'Robô terminou. Trazendo os dados novos…'}; roboPintarStatus();
+        roboRecarregarDados();
+      } else {
+        roboAviso = {t: 'erro', m: 'O robô terminou com erro. Abra a aba Actions no GitHub para ver o motivo (' + alvo.html_url + ').'};
+        roboPintarStatus();
+      }
+    });
+  }, ROBO_INTERVALO);
+}
+
+/* traz o partidas.json direto da API (sem esperar o site atualizar) */
+function roboRecarregarDados() {
+  roboAviso = {t: 'info', m: 'Trazendo os dados…'}; roboPintarStatus();
+  return gh('GET', '/contents/data/partidas.json?ref=main', null, 'application/vnd.github.raw+json').then(function (t) {
+    var d = JSON.parse(t);
+    DADOS = d; prepararDias();
+    var n = Object.keys(d.partidas || {}).length;
+    roboAviso = {t: 'ok', m: 'Pronto! Dados atualizados: ' + n + ' partidas no total.'};
+    if (tela === 'robo') renderRoboSemPiscar(); else render();
+  }).catch(function (e) { roboAviso = {t: 'erro', m: e.message}; roboPintarStatus(); });
+}
+
+/* ----- de-para ----- */
+
+function roboCarregarRegras() {
+  var tk = roboToken();
+  var p = tk ? gh('GET', '/contents/data/depara.json?ref=main', null, 'application/vnd.github.raw+json').then(JSON.parse)
+    : fetch('data/depara.json?t=' + Date.now()).then(function (r) { if (!r.ok) { var e = new Error('x'); e.status = r.status; throw e; } return r.json(); });
+  p.then(function (j) { return (j && j.regras) || (Array.isArray(j) ? j : DEPARA_PADRAO); })
+    .catch(function (e) { if (e && e.status && e.status !== 404 && tk) { roboAviso = {t: 'erro', m: e.message}; } return DEPARA_PADRAO; })
+    .then(function (regras) { roboRegras = regras.map(function (r) { return {conta: r.conta, nome: r.nome, junto: r.junto || ''}; }); roboSujo = false; if (tela === 'robo') renderRoboSemPiscar(); });
+}
+
+function roboListaRegras() {
+  if (!roboRegras.length) return '<p class="rb-sub">Nenhuma regra ainda.</p>';
+  return '<ul class="rb-regras">' + roboRegras.map(function (r, i) {
+    return '<li><div class="rb-tx"><code>' + esc(r.conta) + '</code> vira <b>' + esc(r.nome) + '</b>' +
+      (r.junto ? ' <span class="vazio-p">quando <code>' + esc(r.junto) + '</code> está no time</span>' : '') + '</div>' +
+      '<button class="rb-btn mini" onclick="roboRemover(' + i + ')" aria-label="Apagar regra">Apagar</button></li>';
+  }).join('') + '</ul>';
+}
+
+function roboSugestoes() {
+  var cont = {}, ps = (DADOS && DADOS.partidas) || {};
+  Object.keys(ps).forEach(function (k) { ((ps[k] || {}).convidados || []).forEach(function (c) { if (c.indexOf('#') > 0) cont[c] = (cont[c] || 0) + 1; }); });
+  var usadas = {};
+  (roboRegras || []).forEach(function (r) { usadas[r.conta] = 1; });
+  return Object.keys(cont).filter(function (c) { return !usadas[c.toLowerCase()]; }).sort(function (a, b) { return cont[b] - cont[a]; }).slice(0, 8).map(function (c) { return [c, cont[c]]; });
+}
+
+function roboFormRegra() {
+  var nomes = nomesArca();
+  var sug = roboSugestoes();
+  var f = roboForm;
+  var h = '<div style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px"><b style="font-size:14px">Nova regra</b>' +
+    '<label class="rb-lab" for="rbconta">Conta que apareceu na partida</label><input class="rb-in" id="rbconta" autocomplete="off" autocapitalize="off" placeholder="nome#tag (ou só o nome)" value="' + esc(f.conta) + '">';
+  if (sug.length) h += '<div class="rb-sug" aria-label="Contas desconhecidas vistas nas partidas">' + sug.map(function (s) {
+    return '<button onclick="roboUsarSugestao(this.getAttribute(\'data-c\'))" data-c="' + esc(s[0]) + '">' + esc(s[0]) + ' · ' + s[1] + '</button>';
+  }).join('') + '</div>';
+  h += '<label class="rb-lab" for="rbvira">Essa conta é de quem?</label><select class="rb-in" id="rbvira" onchange="roboMudouVira()">' +
+    '<option value="">Escolha…</option>' + nomes.map(function (n) { return '<option value="' + esc(n) + '"' + (f.vira === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') +
+    '<option value="__outro"' + (f.vira === '__outro' ? ' selected' : '') + '>Convidado (outro nome)…</option></select>' +
+    '<div id="rboutrow" style="display:' + (f.vira === '__outro' ? 'block' : 'none') + '"><label class="rb-lab" for="rboutro">Nome do convidado</label><input class="rb-in" id="rboutro" autocomplete="off" placeholder="ex.: Marreco" value="' + esc(f.outro) + '"></div>' +
+    '<label class="rb-lab" for="rbjunto">Só quando esta conta estiver no mesmo time (opcional)</label><input class="rb-in" id="rbjunto" autocomplete="off" autocapitalize="off" placeholder="nome#tag (deixe vazio para valer sempre)" value="' + esc(f.junto) + '">' +
+    '<div class="rb-lin"><button class="rb-btn" onclick="roboAdicionar()">Adicionar regra</button></div><div id="rberro" class="rb-aviso erro" style="display:none"></div></div>';
+  return h;
+}
+function roboLerForm() {
+  var g = function (id) { var e = document.getElementById(id); return e ? e.value : ''; };
+  return {conta: g('rbconta'), vira: g('rbvira'), outro: g('rboutro'), junto: g('rbjunto')};
+}
+function roboPreencherForm() {
+  var s = function (id, v) { var e = document.getElementById(id); if (e) e.value = v; };
+  s('rbconta', roboForm.conta); s('rbvira', roboForm.vira); s('rboutro', roboForm.outro); s('rbjunto', roboForm.junto);
+  var r = document.getElementById('rboutrow'); if (r) r.style.display = roboForm.vira === '__outro' ? 'block' : 'none';
+}
+function roboMudouVira() { var v = document.getElementById('rbvira').value; document.getElementById('rboutrow').style.display = v === '__outro' ? 'block' : 'none'; }
+function roboUsarSugestao(c) { document.getElementById('rbconta').value = c; document.getElementById('rbvira').focus(); }
+
+function roboNormConta(s) { return (s || '').trim().replace(/\s*#\s*/, '#').toLowerCase(); }
+function roboAdicionar() {
+  var f = roboLerForm();
+  var conta = roboNormConta(f.conta), junto = roboNormConta(f.junto);
+  var nome = f.vira === '__outro' ? (f.outro || '').trim() : f.vira;
+  var erro = '';
+  if (!conta) erro = 'Escreva a conta que apareceu na partida.';
+  else if (conta.indexOf('#') === 0 || conta.lastIndexOf('#') === conta.length - 1) erro = 'A conta tem que ser "nome#tag" ou só o nome, sem deixar um lado vazio.';
+  else if (!nome) erro = 'Escolha de quem é a conta (ou escreva o nome do convidado).';
+  else if (junto && (junto.indexOf('#') === 0 || junto.lastIndexOf('#') === junto.length - 1)) erro = 'A conta do campo "só quando" está incompleta.';
+  else if (roboRegras.some(function (r) { return r.conta === conta && r.junto === junto; })) erro = 'Já existe uma regra igual para essa conta.';
+  if (erro) { var e = document.getElementById('rberro'); e.textContent = erro; e.style.display = 'block'; return; }
+  roboRegras.push({conta: conta, nome: nome, junto: junto});
+  roboSujo = true; roboForm = {conta: '', vira: '', outro: '', junto: ''}; roboAviso = null;
+  renderRoboSemPiscar(true);
+}
+function roboRemover(i) { roboRegras.splice(i, 1); roboSujo = true; renderRoboSemPiscar(); }
+
+function roboSalvarRegras() {
+  if (roboOcupado) return;
+  roboOcupado = true; roboAviso = {t: 'info', m: 'Salvando as regras…'}; roboPintarStatus();
+  var conteudo = JSON.stringify({regras: roboRegras.map(function (r) { var o = {conta: r.conta, nome: r.nome}; if (r.junto) o.junto = r.junto; return o; })}, null, 2) + '\n';
+  gh('GET', '/contents/data/depara.json?ref=main').then(function (t) { return JSON.parse(t).sha; }, function (e) { if (e.status === 404) return null; throw e; })
+    .then(function (sha) {
+      var corpo = {message: 'De-para atualizado pelo app', content: b64(conteudo), branch: 'main'};
+      if (sha) corpo.sha = sha;
+      return gh('PUT', '/contents/data/depara.json', corpo);
+    }).then(function () {
+      roboSujo = false; roboOcupado = false;
+      renderRoboSemPiscar();
+      roboAviso = {t: 'info', m: 'Regras salvas. Chamando o robô para recalcular…'};
+      return roboRodar('medio');
+    }).catch(function (e) { roboOcupado = false; roboAviso = {t: 'erro', m: e.message}; roboPintarStatus(); });
+}
+
 function mostrarMais() { noitesVisiveis += 8; render(); }
 
 /* ---------- imagem para o grupo ---------- */
