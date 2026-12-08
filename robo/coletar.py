@@ -33,10 +33,16 @@ TAMANHO_PAGINA = 10             # a API limita em 10 por página
 MINIMO_DA_ARCA = 4              # guarda partidas com 4 ou 5 da Arca (o app separa a Arca completa da incompleta)
 CONTA_FUNDO = ("JAMAL", "7109")  # conta usada para ir fundo no histórico (o Jamal está em toda partida do time)
 
-# Contas conhecidas só pelo nome (sem a tag), valendo para quem está no mesmo time
-CONTAS_SO_NOME = {"zonik77": "Dioninha"}
-# Troca de contas: quando o Zonik77 aparece junto, o Dioninha está nele e o Zowick está no Zonik44
-TROCAS = [{"se_aparecer": "zonik77", "conta": "zonik44#zok44", "passa_a_ser": "Zowick"}]
+# De-para de contas (quem jogou com outra conta). Fica em data/depara.json e é editado pela tela
+# "Atualizar" do app. Cada regra diz: a conta X vira o jogador Y (opcionalmente só quando a conta Z
+# está no mesmo time). Se Y não for da Arca, a pessoa entra como convidada com esse nome.
+# "conta" e "junto" aceitam "nome#tag" ou só o nome. Se o arquivo não existir, valem as regras abaixo.
+DEPARA_PADRAO = [
+    {"conta": "zonik77", "nome": "Dioninha"},
+    {"conta": "zonik44#zok44", "nome": "Zowick", "junto": "zonik77"},
+    {"conta": "piuco#piu", "nome": "Dioninha"},
+    {"conta": "zonik44#zok44", "nome": "Marreco", "junto": "piuco#piu"},
+]
 JANELA_TRADE_MS = 5000          # morte vingada em até 5 s conta como trade
 VERSAO_RESUMO = 2               # sobe quando o formato do resumo muda (força recalcular)
 
@@ -45,6 +51,7 @@ RENOMEAR = {"João": "Zowick"}
 
 BASE = "https://api.henrikdev.xyz/valorant/v4/matches"
 ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "partidas.json")
+ARQUIVO_DEPARA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "depara.json")
 
 
 def chave_conta(nome, tag):
@@ -55,6 +62,42 @@ MAPA_CONTAS = {}
 for _j in JOGADORES:
     for _n, _t in _j["contas"]:
         MAPA_CONTAS[chave_conta(_n, _t)] = _j["nome"]
+NOMES_ARCA = {_j["nome"].lower(): _j["nome"] for _j in JOGADORES}
+
+
+def carregar_depara():
+    """Lê data/depara.json (ou usa o padrão) e devolve a lista de regras já normalizada."""
+    bruto = DEPARA_PADRAO
+    try:
+        with open(ARQUIVO_DEPARA, encoding="utf-8") as f:
+            lido = json.load(f)
+        bruto = lido.get("regras") if isinstance(lido, dict) else lido
+        if not isinstance(bruto, list):
+            raise ValueError("formato inesperado")
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        print("Aviso: data/depara.json inválido (%s); usando as regras padrão." % e)
+        bruto = DEPARA_PADRAO
+    regras = []
+    for r in bruto:
+        conta = (r.get("conta") or "").strip().lower()
+        nome = (r.get("nome") or "").strip()
+        junto = (r.get("junto") or "").strip().lower()
+        if conta and nome:
+            regras.append({"conta": conta, "nome": NOMES_ARCA.get(nome.lower(), nome), "junto": junto})
+    return regras
+
+
+REGRAS = carregar_depara()
+
+
+def conta_bate(jogador, ref):
+    """A conta do jogador é a indicada? ref = "nome#tag" ou só "nome"."""
+    nome = (jogador.get("name") or "").strip().lower()
+    if "#" in ref:
+        return nome + "#" + (jogador.get("tag") or "").strip().lower() == ref
+    return nome == ref
 
 
 # ---------------------------------------------------------------------------
@@ -131,20 +174,28 @@ def resumir(partida):
 
     time_de = {}
     nome_de = {}       # puuid -> nome na Arca
-    chave_de = {}
+    alias_de = {}      # puuid -> nome de convidado dado pelo de-para
     for p in jogadores:
         time_de[p.get("puuid")] = p.get("team_id")
-        chave = chave_conta(p.get("name"), p.get("tag"))
-        chave_de[p.get("puuid")] = chave
-        quem = MAPA_CONTAS.get(chave) or CONTAS_SO_NOME.get((p.get("name") or "").strip().lower())
+        quem = MAPA_CONTAS.get(chave_conta(p.get("name"), p.get("tag")))
         if quem:
             nome_de[p.get("puuid")] = quem
-    for t in TROCAS:
-        times_gatilho = {time_de.get(p.get("puuid")) for p in jogadores
-                         if (p.get("name") or "").strip().lower() == t["se_aparecer"]}
-        for pid, chave in chave_de.items():
-            if chave == t["conta"] and time_de.get(pid) in times_gatilho:
-                nome_de[pid] = t["passa_a_ser"]
+    # de-para: as regras sem "junto" valem primeiro; as condicionais depois, e vencem
+    for r in sorted(REGRAS, key=lambda r: 1 if r["junto"] else 0):
+        for p in jogadores:
+            if not conta_bate(p, r["conta"]):
+                continue
+            if r["junto"]:
+                times_gatilho = {x.get("team_id") for x in jogadores if conta_bate(x, r["junto"])}
+                if p.get("team_id") not in times_gatilho:
+                    continue
+            pid = p.get("puuid")
+            if r["nome"].lower() in NOMES_ARCA:
+                nome_de[pid] = r["nome"]
+                alias_de.pop(pid, None)
+            else:
+                nome_de.pop(pid, None)
+                alias_de[pid] = r["nome"]
 
     if not nome_de:
         return None
@@ -300,7 +351,7 @@ def resumir(partida):
         resultado = "V" if nosso.get("won") or ganhos > perdidos else "D"
 
     mvp = nome_de.get(_pid(meta.get("mvp")))
-    convidados = ["%s#%s" % (p.get("name"), p.get("tag")) for p in jogadores
+    convidados = [alias_de.get(p.get("puuid")) or "%s#%s" % (p.get("name"), p.get("tag")) for p in jogadores
                   if p.get("team_id") == time_arca and p.get("puuid") not in nome_de]
     return {
         "v": VERSAO_RESUMO,
@@ -325,6 +376,7 @@ def main():
         print("ERRO: secret HENRIK_API_KEY não configurado no repositório.")
         sys.exit(1)
     paginas = max(1, min(5, int(os.environ.get("PAGINAS", "1") or 1)))
+    print("De-para: %d regras carregadas." % len(REGRAS), flush=True)
 
     try:
         with open(ARQUIVO, encoding="utf-8") as f:
@@ -367,6 +419,7 @@ def main():
                         print("  partida %s não pôde ser resumida: %s" % (mid, e))
                         continue
                     if resumo is None:
+                        partidas.pop(mid, None)   # deixou de valer (ex.: depois de mudar o de-para)
                         continue
                     if mid not in partidas:
                         novas += 1
