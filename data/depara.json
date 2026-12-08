@@ -1,0 +1,8 @@
+{
+  "regras": [
+    {"conta": "zonik77", "nome": "Dioninha"},
+    {"conta": "zonik44#zok44", "nome": "Zowick", "junto": "zonik77"},
+    {"conta": "piuco#piu", "nome": "Dioninha"},
+    {"conta": "zonik44#zok44", "nome": "Marreco", "junto": "piuco#piu"}
+  ]
+}
