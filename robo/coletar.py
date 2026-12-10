@@ -12,7 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # Jogadores da Arca. "nome" é como aparece no app; "contas" são os Riot IDs.
@@ -163,6 +163,21 @@ def buscar_detalhe(match_id, api_key):
 # ---------------------------------------------------------------------------
 def _pid(x):
     return (x or {}).get("puuid")
+
+
+def diagnostico(partida):
+    """Uma linha explicando por que a partida não entrou (quem da Arca estava no time e quem não é conhecido)."""
+    meta = partida.get("metadata") or {}
+    por_time = defaultdict(lambda: ([], []))
+    for p in partida.get("players") or []:
+        conta = "%s#%s" % (p.get("name"), p.get("tag"))
+        quem = MAPA_CONTAS.get(chave_conta(p.get("name"), p.get("tag")))
+        for r in REGRAS:
+            if conta_bate(p, r["conta"]):
+                quem = r["nome"]
+        por_time[p.get("team_id")][0 if quem else 1].append(quem or conta)
+    partes_t = ["%s: Arca=%s, outros=%s" % (t, ",".join(a) or "-", ",".join(o) or "-") for t, (a, o) in por_time.items()]
+    return "%s %s (%s) | %s" % (meta.get("started_at"), (meta.get("map") or {}).get("name"), meta.get("queue", {}).get("id") if isinstance(meta.get("queue"), dict) else meta.get("mode"), " || ".join(partes_t))
 
 
 def resumir(partida):
@@ -397,6 +412,7 @@ def main():
         print("Removidas %d partidas sem o time completo." % (antes - len(partidas)))
 
     novas, atualizadas, falhas, contas = 0, 0, 0, 0
+    descartadas = set()
     for j in JOGADORES:
         for nome, tag in j["contas"]:
             contas += 1
@@ -409,6 +425,8 @@ def main():
                     print("  FALHA: %s" % e)
                     break
                 ok = True
+                if lista:
+                    print("  mais recente na lista: %s" % max(((x.get("metadata") or {}).get("started_at") or "") for x in lista), flush=True)
                 for p in lista:
                     mid = (p.get("metadata") or {}).get("match_id")
                     if not mid:
@@ -420,6 +438,11 @@ def main():
                         continue
                     if resumo is None:
                         partidas.pop(mid, None)   # deixou de valer (ex.: depois de mudar o de-para)
+                        if mid not in descartadas:
+                            descartadas.add(mid)
+                            ini = (p.get("metadata") or {}).get("started_at") or ""
+                            if ini >= (datetime.now(timezone.utc) - timedelta(days=5)).strftime("%Y-%m-%dT%H:%M"):
+                                print("  descartada: " + diagnostico(p), flush=True)
                         continue
                     if mid not in partidas:
                         novas += 1
