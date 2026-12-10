@@ -660,7 +660,7 @@ function completa(p) { return Object.keys(p.jogadores || {}).length >= 5; }
 /* Arca completa: as telas principais só usam partidas com os 5 juntos */
 function listaPartidas() { return listaTodas().filter(completa); }
 function listaNoite() { return formNoite === 'tudo' ? listaTodas() : (formNoite === 'incompleta' ? listaIncompletas() : listaPartidas()); }
-/* Arca incompleta: 4 da Arca e um convidado */
+/* Arca incompleta: 3 ou 4 da Arca, com convidados no lugar dos outros */
 function listaIncompletas() { return listaTodas().filter(function (p) { return !completa(p); }); }
 
 function diaDeJogo(iso) { return fmtDia.format(new Date(new Date(iso).getTime() - CORTE_HORAS * 3600000)); }
@@ -1308,11 +1308,11 @@ function sequencia() {
 function renderIncompleta() {
   var todas = listaIncompletas();
   var ps = partidasDoPeriodo(todas);
-  titulo('Arca incompleta', ps.length + ' partidas com 4 da Arca no período');
+  titulo('Arca incompleta', ps.length + ' partidas com 3 ou 4 da Arca no período');
   if (!todas.length) {
     document.getElementById('conteudo').innerHTML =
-      '<div class="vazio"><h3>Nenhuma partida com 4 da Arca ainda</h3>' +
-      '<p>Aqui entram as partidas em que 4 jogadores da Arca jogaram juntos com um convidado no lugar do quinto.</p>' +
+      '<div class="vazio"><h3>Nenhuma partida com 3 ou 4 da Arca ainda</h3>' +
+      '<p>Aqui entram as partidas em que 3 ou 4 jogadores da Arca jogaram juntos, com convidados no lugar dos que faltaram.</p>' +
       '<p>Para buscar as antigas: no GitHub, abra Actions, escolha "Coletar partidas", marque "sim" em buscar partidas antigas e clique em Run workflow.</p></div>';
     return;
   }
@@ -1337,7 +1337,7 @@ function renderIncompleta() {
   var lc = Object.keys(conv).map(function (k) { return conv[k]; }).sort(function (a, b) { return b.n - a.n; });
 
   var h = seletorPeriodo() + '<div class="tiles">' + [
-    ['Partidas', String(ps.length), 'com 4 da Arca e 1 convidado', false],
+    ['Partidas', String(ps.length), 'com 3 ou 4 da Arca e convidados', false],
     ['Vitórias', pct(v, ps.length), v + ' de ' + ps.length, true],
     ['Arca completa', pct(vc, comp.length), 'vitórias com os 5 no mesmo período'],
     ['Convidado mais frequente', lc[0] ? lc[0].nome : '–', lc[0] ? lc[0].n + ' partidas' : '']
