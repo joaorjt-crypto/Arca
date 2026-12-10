@@ -30,7 +30,7 @@ REGIAO = "br"
 PLATAFORMA = "pc"
 MODO = "competitive"
 TAMANHO_PAGINA = 10             # a API limita em 10 por página
-MINIMO_DA_ARCA = 4              # guarda partidas com 4 ou 5 da Arca (o app separa a Arca completa da incompleta)
+MINIMO_DA_ARCA = 3              # guarda partidas com 3, 4 ou 5 da Arca (o app separa a Arca completa [5] da incompleta [3 ou mais])
 CONTA_FUNDO = ("JAMAL", "7109")  # conta usada para ir fundo no histórico (o Jamal está em toda partida do time)
 
 # De-para de contas (quem jogou com outra conta). Fica em data/depara.json e é editado pela tela
