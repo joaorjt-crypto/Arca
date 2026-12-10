@@ -173,6 +173,14 @@ body.recolhido #main{margin-left:64px}
 .pcard{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 14px 12px 18px;overflow:hidden}
 .pcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--emp)}
 .pcard.V::before{background:var(--vit)} .pcard.D::before{background:var(--der)}
+.pcard[role=button]{cursor:pointer;transition:opacity .15s,border-color .15s}
+.pcard[role=button]:hover{border-color:var(--area)}
+.pcard.fora{opacity:.42;filter:grayscale(.7)}
+.pcard.fora .pc-mapa,.pcard.fora .pc-placar{text-decoration:line-through}
+.pc-ck{position:absolute;right:8px;bottom:8px;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--area-txt)}
+.pcard:not(.fora) .pc-ck{background:var(--area);border-color:var(--area)}
+.pc-dica{margin:-8px 0 18px;font-size:12.5px;color:var(--muted)}
+.pc-lk{border:0;background:none;color:var(--area);font-weight:700;cursor:pointer;padding:0 0 0 6px;text-decoration:underline;font:inherit}
 .pc-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);gap:6px}
 .pc-mapa{font:800 19px 'Archivo',sans-serif;margin-top:4px}
 .pc-placar{font-size:18px;font-weight:700}
@@ -541,6 +549,8 @@ var tela = 'noite';
 var TELAS = ['noite', 'destaques', 'jogador', 'analises', 'partidas', 'incompleta', 'robo'];
 var periodo = '30';
 var formNoite = 'tudo';       // formação mostrada na tela Noite: completa | incompleta | tudo
+var foraNoite = {};            // partidas que o usuário tirou do cálculo da noite (id → true)
+try { foraNoite = JSON.parse(localStorage.getItem('arca-fora-noite') || '{}') || {}; } catch (e) { foraNoite = {}; }
 try { var _fn = localStorage.getItem('arca-form-noite'); if (_fn === 'completa' || _fn === 'incompleta' || _fn === 'tudo') formNoite = _fn; } catch (e) {}
 var formacao = 'completa';   // completa | incompleta | tudo
 var jogadorSel = null;
@@ -848,6 +858,18 @@ function semDadosPeriodo() {
 /* ---------- tela Noite ---------- */
 
 function partidasDoDia(dia) { return listaNoite().filter(function (p) { return p.noite === dia; }); }
+/* partidas da noite que entram no cálculo (as que o usuário não tirou) */
+function partidasSel(dia) { return partidasDoDia(dia).filter(function (p) { return !foraNoite[p.id]; }); }
+function alternarPartida(id) {
+  if (foraNoite[id]) delete foraNoite[id]; else foraNoite[id] = true;
+  try { localStorage.setItem('arca-fora-noite', JSON.stringify(foraNoite)); } catch (e) {}
+  render();
+}
+function incluirTodasNoite() {
+  partidasDoDia(diaAtual).forEach(function (p) { delete foraNoite[p.id]; });
+  try { localStorage.setItem('arca-fora-noite', JSON.stringify(foraNoite)); } catch (e) {}
+  render();
+}
 
 function tabelasDoDia(partidas) {
   var agg = agregar(partidas);
@@ -903,7 +925,8 @@ function momentosDaNoite(partidas, tabelas) {
 
 function renderNoite() {
   var idx = DIAS.indexOf(diaAtual);
-  var partidas = partidasDoDia(diaAtual);
+  var todasDoDia = partidasDoDia(diaAtual);
+  var partidas = partidasSel(diaAtual);
   var tabelas = tabelasDoDia(partidas);
   var top = null;
   tabelas.forEach(function (t) { var v = isFinite(t.nota) ? t.nota : (t.d ? t.k / t.d : t.k); if (!top || v > top.v) top = {t: t, v: v}; });
@@ -942,11 +965,24 @@ function renderNoite() {
     return '<button aria-pressed="' + (formNoite === o[0]) + '" onclick="mudarFormNoite(\'' + o[0] + '\')">' + o[1] + '</button>';
   }).join('') + '</div>';
 
-  h += '<div class="pcards">' + partidas.map(function (p, i) {
-    return '<div class="pcard ' + esc(p.resultado || '') + '"><div class="pc-top"><span class="mono">' + (i + 1) + 'ª · ' + fmtHora.format(new Date(p.inicio)) + '</span>' + rotulo(p.resultado) + '</div>' +
+  h += '<div class="pcards">' + todasDoDia.map(function (p, i) {
+    var fora = !!foraNoite[p.id];
+    return '<div class="pcard ' + esc(p.resultado || '') + (fora ? ' fora' : '') + '" role="button" tabindex="0" aria-pressed="' + (!fora) + '" ' +
+      'title="' + (fora ? 'Fora do cálculo. Toque para incluir.' : 'No cálculo. Toque para tirar.') + '" ' +
+      'onclick="alternarPartida(\'' + esc(p.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();alternarPartida(\'' + esc(p.id) + '\')}">' +
+      '<div class="pc-top"><span class="mono">' + (i + 1) + 'ª · ' + fmtHora.format(new Date(p.inicio)) + '</span>' + rotulo(p.resultado) + '</div>' +
       '<div class="pc-mapa">' + esc(p.mapa || '?') + '</div>' +
-      '<div class="pc-placar mono">' + (p.placar ? p.placar[0] + ' <small>×</small> ' + p.placar[1] : '') + '</div></div>';
+      '<div class="pc-placar mono">' + (p.placar ? p.placar[0] + ' <small>×</small> ' + p.placar[1] : '') + '</div>' +
+      '<span class="pc-ck" aria-hidden="true">' + (fora ? '' : '✓') + '</span></div>';
   }).join('') + '</div>';
+  var nFora = todasDoDia.length - partidas.length;
+  h += '<p class="pc-dica">Toque numa partida para tirar ou colocar no cálculo. Os números abaixo mudam junto.' +
+    (nFora ? ' <b>' + nFora + (nFora === 1 ? ' partida fora' : ' partidas fora') + '</b> <button class="pc-lk" onclick="incluirTodasNoite()">Incluir todas</button>' : '') + '</p>';
+  if (!partidas.length) {
+    h += '<div class="vazio"><h3>Nenhuma partida no cálculo</h3><p>Toque nas partidas acima para incluí-las de volta.</p></div>';
+    document.getElementById('conteudo').innerHTML = h;
+    return;
+  }
 
   // MVP da noite + momentos
   var mom = momentosDaNoite(partidas, tabelas).filter(function (m) { return m.t !== 'Melhor nota'; });
@@ -1933,7 +1969,8 @@ function carregarLogo() {
 
 function compartilharNoite() {
   if (!DADOS || !diaAtual) { alert('Ainda não há partidas para gerar a imagem.'); return; }
-  var tabelas = tabelasDoDia(partidasDoDia(diaAtual));
+  var tabelas = tabelasDoDia(partidasSel(diaAtual));
+  if (!tabelas.length) { alert('Nenhuma partida no cálculo. Inclua ao menos uma partida para gerar a imagem.'); return; }
   var dia = diaAtual;
   Promise.all([document.fonts ? document.fonts.ready : Promise.resolve(), carregarLogo()]).then(function (r) {
     var canvas = desenharImagem(tabelas, dia, r[1]);
