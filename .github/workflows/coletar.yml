@@ -1,8 +1,12 @@
 name: Coletar partidas
 
+# 28/12/2026: o agendamento de hora em hora foi retirado. Agora o robô só roda
+# quando você manda, pelo botão "Run workflow" na aba Actions do repositório.
+# Para voltar a rodar sozinho, basta descomentar as duas linhas do schedule.
+
 on:
-  schedule:
-    - cron: "17 * * * *"
+  # schedule:
+  #   - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       paginas:
